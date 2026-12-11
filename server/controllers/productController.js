@@ -23,6 +23,8 @@ function filterProductPayload(body) {
   if (typeof body.brand === 'string') allowed.brand = body.brand.trim().slice(0, 100);
   if (typeof body.description === 'string') allowed.description = sanitizeText(body.description, 3000);
   if (typeof body.descriptionAr === 'string') allowed.descriptionAr = sanitizeText(body.descriptionAr, 3000);
+  if (typeof body.shortDescription === 'string') allowed.shortDescription = sanitizeText(body.shortDescription, 120);
+  if (typeof body.shortDescriptionAr === 'string') allowed.shortDescriptionAr = sanitizeText(body.shortDescriptionAr, 120);
   if (typeof body.image === 'string') allowed.image = body.image.trim().slice(0, 500);
   if (Array.isArray(body.images)) {
     allowed.images = body.images

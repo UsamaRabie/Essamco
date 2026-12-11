@@ -24,14 +24,15 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
       href={`/${lang}/products/${product.slug}`}
       className="group flex h-full min-w-0 flex-col rounded-[16px] border border-[#e9eceb] bg-white p-2 transition-all duration-400 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_36px_rgba(16,24,40,0.12)]"
     >
-      {/* A tinted backdrop with multiply blending, so a pack photographed on white
-          still reads at card size instead of dissolving into the panel. */}
-      <div className="relative h-[180px] w-full overflow-hidden rounded-[12px] bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#eef5f3_55%,#dfe9e6_100%)]">
+      {/* The pack fills the whole image area: the pack shots are flattened onto
+          white, and any tinted box behind them shows its own edge as a pale
+          rectangle inside a whiter card. */}
+      <div className="relative h-[180px] w-full overflow-hidden bg-white">
         <img
           src={product.image}
           alt={name}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-contain p-3 mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.08]"
+          className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.06]"
         />
       </div>
       <div className="flex flex-1 flex-col px-2 pb-1 pt-3">

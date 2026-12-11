@@ -40,6 +40,8 @@ export default function ProductCrudModal({
     brand: 'essamco',
     description: '',
     descriptionAr: '',
+    shortDescription: '',
+    shortDescriptionAr: '',
     features: [''],
     featuresAr: [''],
     specifications: {
@@ -370,6 +372,28 @@ export default function ProductCrudModal({
                   className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
                   placeholder="Detailed description of product applications, formulation, and safety..."
                 />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">سطر الكارت (بالعربية)</label>
+                  <input
+                    value={formData.shortDescriptionAr || ''}
+                    onChange={(e) => setFormData({ ...formData, shortDescriptionAr: e.target.value })}
+                    className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
+                    placeholder="سطر واحد يظهر تحت اسم المنتج في الكارت"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">Card line (English)</label>
+                  <input
+                    dir="ltr"
+                    value={formData.shortDescription || ''}
+                    onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
+                    className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
+                    placeholder="One line shown under the product name on the card"
+                  />
+                </div>
               </div>
             </div>
           )}

@@ -114,6 +114,13 @@ export default function ProductDetailPage() {
   const sizes = product.packSizes || [];
   const sizesAr = product.packSizesAr || [];
   const sizeLabel = (i: number) => (isAr ? sizesAr[i] || sizes[i] : sizes[i]);
+  const specLabelsEn: Record<string, string> = {
+    phLevel: 'pH level',
+    dilution: 'Dilution',
+    color: 'Colour',
+    fragrance: 'Fragrance',
+    density: 'Density',
+  };
   const specLabels: Record<string, string> = {
     phLevel: 'الأس الهيدروجيني',
     dilution: 'التخفيف',
@@ -143,20 +150,14 @@ export default function ProductDetailPage() {
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
             <Reveal>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#fafaf8] ring-1 ring-[#e7e8eb]">
-                {brandLogo ? (
-                  <span className="absolute left-5 top-5 z-10 rounded-full bg-white px-3 py-1.5 shadow-sm">
-                    <img src={brandLogo} alt={product.brand} className="h-5 w-auto object-contain" />
-                  </span>
-                ) : null}
-                {/* The pack photograph fills the panel edge to edge. The pack shots are
-                    flattened onto the white they were photographed on, so any panel
-                    colour behind them would show as a pasted rectangle; full bleed
-                    leaves no edge to see and the crop runs off the bottom corner. */}
+              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[24px] bg-white p-8 ring-1 ring-[#e7e8eb]">
+                {/* Shown at close to its own pixel size so it stays sharp, with the
+                    whole pack in frame and air around it. The source is 322x243, so
+                    scaling it to fill a large panel only produced a blurred crop. */}
                 <img
                   src={product.image}
                   alt={name}
-                  className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+                  className="max-h-[240px] w-auto max-w-full select-none object-contain"
                 />
               </div>
             </Reveal>
@@ -273,11 +274,11 @@ export default function ProductDetailPage() {
           {showSpecs && (
             <section className="mt-14 rounded-[20px] border border-[#e7e8eb] p-6">
               <h2 className="text-[20px] font-bold">{isAr ? 'المواصفات' : 'Specifications'}</h2>
-              <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              <dl className="mt-4 grid grid-cols-1 gap-3">
                 {Object.entries((isAr ? product.specificationsAr : product.specifications) || {}).map(([k, v]) =>
                   v ? (
                     <div key={k} className="flex justify-between gap-4 border-b border-[#f0f1f3] pb-2 text-[13.5px]">
-                      <dt className="text-[#8a929a]">{isAr ? specLabels[k] || k : k}</dt>
+                      <dt className="text-[#8a929a]">{isAr ? specLabels[k] || specLabelsEn[k] || k : specLabelsEn[k] || k}</dt>
                       <dd className="font-medium text-[#171a1e]">{String(v)}</dd>
                     </div>
                   ) : null

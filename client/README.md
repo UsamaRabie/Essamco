@@ -42,6 +42,13 @@ upload preset `essamco_unsigned`, asset folder `essamco`). The files under
 `public/images` are kept only as the build-time source for the one-time upload
 of the defaults; nothing is served from them in a running site.
 
+The Cloudinary account is a dependency of this site. If it is unavailable, or the
+preset is rotated, dashboard uploads fail and the images already referenced stop
+resolving. The eleven catalogue pack shots are also committed under
+`server/seed-assets/pack-shots/` (byte for byte what the `PACK` map in
+`server/seed-products.js` points at) so a fresh install can be restored without the
+account; upload those, then replace the URLs with the returned `secure_url` values.
+
 An unsigned preset means anyone who knows the cloud name and the preset can
 upload into that folder. That is acceptable for an admin-only dashboard and
 would not be acceptable on a public form, so do not reuse this preset there.
