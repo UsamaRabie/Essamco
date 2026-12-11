@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { SiteContent } from '../types';
+import { getSiteContentOnce } from '../lib/siteContentOnce';
 
 interface NavbarProps {
   onOpenQuote: () => void;
@@ -20,6 +21,19 @@ export function Navbar({ onOpenQuote, branding, navSettings }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // The navbar renders on every page, so it loads the dashboard labels itself when
+  // the page does not hand them down.
+  const [loadedNav, setLoadedNav] = useState<SiteContent['navSettings']>(undefined);
+  useEffect(() => {
+    if (navSettings) return;
+    let alive = true;
+    getSiteContentOnce().then((c) => {
+      if (alive) setLoadedNav(c?.navSettings);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [navSettings]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -42,8 +56,9 @@ export function Navbar({ onOpenQuote, branding, navSettings }: NavbarProps) {
   const otherLang = isAr ? 'en' : 'ar';
 
   // every nav label comes from SiteContent.navSettings; the literals are only a fallback
+  const nav = navSettings || loadedNav;
   const label = (key: string, fallback: string) => {
-    const raw = (navSettings as unknown as Record<string, string | undefined>)?.[isAr ? `${key}Ar` : key];
+    const raw = (nav as unknown as Record<string, string | undefined>)?.[isAr ? `${key}Ar` : key];
     return raw?.trim() || fallback;
   };
 

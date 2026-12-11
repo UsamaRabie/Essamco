@@ -51,7 +51,6 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
     phone: '',
     company: '',
     sector: '',
-    quantityNeeded: 'Bulk Industrial Drums / IBC',
     message: '',
   });
 
@@ -75,7 +74,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
       company: formData.company,
       productId: product?.id,
       productName: productName || `Sector Inquiry: ${formData.sector}`,
-      quantityNeeded: formData.quantityNeeded,
+      sector: formData.sector,
       message:
         formData.message ||
         (productName

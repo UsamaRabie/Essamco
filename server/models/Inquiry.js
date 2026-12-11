@@ -33,6 +33,14 @@ const InquirySchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    sector: {
+      // The application sector the visitor picked in the quote form. Stored on its
+      // own field so the dashboard can show and filter it instead of it only
+      // surviving as text inside the message body.
+      type: String,
+      default: '',
+      trim: true,
+    },
     quantityNeeded: {
       type: String,
       default: 'Bulk / Commercial',

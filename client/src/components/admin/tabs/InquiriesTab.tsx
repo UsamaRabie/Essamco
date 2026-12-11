@@ -62,7 +62,7 @@ export default function InquiriesTab({
               <tr>
                 <th className="p-3.5">العميل وبيانات التواصل</th>
                 <th className="p-3.5">المتطلب / المنتج المطلوب</th>
-                <th className="p-3.5">الكمية التقديرية</th>
+                <th className="p-3.5">قطاع التطبيق</th>
                 <th className="p-3.5">حالة الطلب</th>
                 <th className="p-3.5 text-left">الإجراءات</th>
               </tr>
@@ -82,7 +82,7 @@ export default function InquiriesTab({
                     </span>
                     {inq.message && <p className="text-[#6b7480] text-[11px] line-clamp-2 mt-0.5">{inq.message}</p>}
                   </td>
-                  <td className="p-3.5 text-[#3c4653] font-medium">{inq.quantityNeeded || 'كميات تجارية'}</td>
+                  <td className="p-3.5 text-[#3c4653] font-medium">{inq.sector || '—'}</td>
                   <td className="p-3.5">
                     <select
                       value={inq.status}

@@ -7,7 +7,7 @@ const { isValidObjectId, sanitizeText } = require('../utils/sanitize');
 // @route   POST /api/inquiries
 exports.createInquiry = async (req, res) => {
   try {
-    const { fullName, email, phone, company, productName, productId, quantityNeeded, message } = req.body;
+    const { fullName, email, phone, company, productName, productId, quantityNeeded, sector, message } = req.body;
 
     if (
       typeof fullName !== 'string' ||
@@ -51,6 +51,7 @@ exports.createInquiry = async (req, res) => {
       productName: typeof productName === 'string' ? sanitizeText(productName, 200) : 'General Quotation Inquiry',
       productId: typeof productId === 'string' && isValidObjectId(productId) ? productId : '',
       quantityNeeded: typeof quantityNeeded === 'string' ? sanitizeText(quantityNeeded, 100) : 'Bulk',
+      sector: typeof sector === 'string' ? sanitizeText(sector, 120) : '',
       message: sanitizeText(message, 3000),
       status: 'pending', // Always default to pending
     });

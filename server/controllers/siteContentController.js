@@ -224,7 +224,7 @@ exports.getSiteContent = async (req, res, next) => {
  */
 exports.updateSiteContent = async (req, res, next) => {
   try {
-    const { hero, heroSlides, about, contactPage, quoteForm, infoPages, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, productDetail, branding, footerSettings, contactInfo, socialLinks, seo } = req.body;
+    const { hero, heroSlides, about, contactPage, quoteForm, infoPages, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, productDetail, branding, navSettings, footerSettings, contactInfo, socialLinks, seo } = req.body;
 
     let content = await SiteContent.findOne({ key: 'homepage' });
 
@@ -346,6 +346,33 @@ exports.updateSiteContent = async (req, res, next) => {
       });
       if (Array.isArray(branding.seals)) content.branding.seals = branding.seals;
       content.markModified('branding');
+    }
+
+    if (navSettings) {
+      if (!content.navSettings) content.navSettings = {};
+      [
+        'home',
+        'homeAr',
+        'products',
+        'productsAr',
+        'about',
+        'aboutAr',
+        'contact',
+        'contactAr',
+        'more',
+        'moreAr',
+        'careers',
+        'careersAr',
+        'faq',
+        'faqAr',
+        'blog',
+        'blogAr',
+        'quote',
+        'quoteAr',
+      ].forEach((field) => {
+        if (navSettings[field] !== undefined) content.navSettings[field] = navSettings[field];
+      });
+      content.markModified('navSettings');
     }
 
     if (footerSettings) {

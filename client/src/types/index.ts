@@ -67,6 +67,7 @@ export interface InquirySubmission {
   productName?: string;
   productId?: string;
   quantityNeeded?: string;
+  sector?: string;
   message: string;
 }
 
