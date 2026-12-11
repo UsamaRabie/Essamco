@@ -34,6 +34,8 @@ export default function ContactPage({ params }: PageProps) {
     });
   }, []);
 
+  const cp = siteContent?.contactPage;
+  const t = (en?: string, ar?: string) => (isAr ? ar || en || '' : en || '');
   const contact = siteContent?.contactInfo;
   const phone = contact?.phone || '';
   const email = contact?.email || '';
@@ -52,7 +54,7 @@ export default function ContactPage({ params }: PageProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.fullName.trim() || !form.email.trim() || !form.message.trim()) {
-      setError(isAr ? 'يرجى إكمال الحقول المطلوبة.' : 'Please fill in the required fields.');
+      setError(isAr ? cp?.requiredTextAr || '' : cp?.requiredText || '');
       return;
     }
     setSending(true);
@@ -70,7 +72,7 @@ export default function ContactPage({ params }: PageProps) {
       setSent(true);
       setForm({ fullName: '', email: '', phone: '', company: '', message: '' });
     } else {
-      setError(res.message || (isAr ? 'تعذر إرسال الرسالة.' : 'Could not send your message.'));
+      setError(res.message || (isAr ? cp?.errorTextAr || '' : cp?.errorText || ''));
     }
   };
 
@@ -87,10 +89,10 @@ export default function ContactPage({ params }: PageProps) {
           <div className="section-inner">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#1f3161] text-white text-[13px] px-5 h-11">
               <a href={`/${language}`} className="text-white/80 hover:text-white">
-                {isAr ? 'الرئيسية' : 'Home'}
+                {t(cp?.homeCrumb, cp?.homeCrumbAr)}
               </a>
               <Chevron className="w-4 h-4 text-white/60" />
-              <span className="font-semibold">{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
+              <span className="font-semibold">{t(cp?.currentCrumb, cp?.currentCrumbAr)}</span>
             </div>
           </div>
         </div>
@@ -98,10 +100,10 @@ export default function ContactPage({ params }: PageProps) {
         <section className="section-shell py-10">
           <div className="section-inner">
             <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.01em] text-[#171a1e]">
-              {isAr ? 'جاهز لمناقشة شراكة توريد' : 'Ready to discuss a supply partnership'}
+              {t(cp?.title, cp?.titleAr)}
             </h1>
             <p className="mt-2 text-[15px] text-[#3c4653]">
-              {isAr ? 'هل لديك مشروع في ذهنك؟ نحن مستعدون للمساعدة.' : "Have a project in mind? We're ready to help."}
+              {t(cp?.subtitle, cp?.subtitleAr)}
             </p>
 
             {/* Map */}
@@ -129,7 +131,7 @@ export default function ContactPage({ params }: PageProps) {
                   <Phone className="w-5 h-5" strokeWidth={2} />
                 </span>
                 <div className="text-start">
-                  <p className="text-[13px] text-[#9ba0a6]">{isAr ? 'الهاتف' : 'Phone'}</p>
+                  <p className="text-[13px] text-[#9ba0a6]">{t(cp?.phoneLabel, cp?.phoneLabelAr)}</p>
                   <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`} className="phone-ltr text-[15px] font-medium text-[#171a1e]">
                     {phone || '—'}
                   </a>
@@ -140,7 +142,7 @@ export default function ContactPage({ params }: PageProps) {
                   <Mail className="w-5 h-5" strokeWidth={2} />
                 </span>
                 <div className="text-start">
-                  <p className="text-[13px] text-[#9ba0a6]">{isAr ? 'البريد الإلكتروني' : 'Email'}</p>
+                  <p className="text-[13px] text-[#9ba0a6]">{t(cp?.emailLabel, cp?.emailLabelAr)}</p>
                   <a href={`mailto:${email}`} className="text-[15px] font-medium text-[#171a1e]">
                     {email || '—'}
                   </a>
@@ -151,7 +153,7 @@ export default function ContactPage({ params }: PageProps) {
                   <MapPin className="w-5 h-5" strokeWidth={2} />
                 </span>
                 <div className="text-start">
-                  <p className="text-[13px] text-[#9ba0a6]">{isAr ? 'العنوان' : 'Address'}</p>
+                  <p className="text-[13px] text-[#9ba0a6]">{t(cp?.addressLabel, cp?.addressLabelAr)}</p>
                   <p className="text-[15px] font-medium text-[#171a1e]">{address || '—'}</p>
                 </div>
               </div>
@@ -161,59 +163,52 @@ export default function ContactPage({ params }: PageProps) {
             <form onSubmit={handleSubmit} className="mt-8">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{isAr ? 'الاسم بالكامل' : 'Full Name'}</label>
+                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{t(cp?.nameLabel, cp?.nameLabelAr)}</label>
                   <input
                     className={inputClass}
                     value={form.fullName}
                     onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                    placeholder={isAr ? 'مثال: أحمد مصطفى' : 'e.g. Ahmed Mostafa'}
-                    required
+                    placeholder={t(cp?.namePlaceholder, cp?.namePlaceholderAr)}
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{isAr ? 'البريد الإلكتروني' : 'Email Address'}</label>
+                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{t(cp?.emailFieldLabel, cp?.emailFieldLabelAr)}</label>
                   <input
                     type="email"
                     className={inputClass}
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="you@company.com"
-                    required
+                    placeholder={t(cp?.emailPlaceholder, cp?.emailPlaceholderAr)}
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{isAr ? 'رقم الهاتف' : 'Phone Number'}</label>
+                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{t(cp?.phoneFieldLabel, cp?.phoneFieldLabelAr)}</label>
                   <input
                     type="tel"
                     className={inputClass}
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+20 100 000 0000"
+                    placeholder={t(cp?.phonePlaceholder, cp?.phonePlaceholderAr)}
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{isAr ? 'اسم الشركة' : 'Company Name'}</label>
+                  <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{t(cp?.companyLabel, cp?.companyLabelAr)}</label>
                   <input
                     className={inputClass}
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
-                    placeholder={isAr ? 'مثال: مجموعة فنادق النيل' : 'e.g. Nile Hotels Group'}
+                    placeholder={t(cp?.companyPlaceholder, cp?.companyPlaceholderAr)}
                   />
                 </div>
               </div>
 
               <div className="mt-4">
-                <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{isAr ? 'رسالتك' : 'Message'}</label>
+                <label className="block text-[13px] font-medium text-[#171a1e] mb-1.5">{t(cp?.messageLabel, cp?.messageLabelAr)}</label>
                 <textarea
                   className="w-full rounded-xl border border-[#e7e8eb] bg-white px-4 py-3 text-[15px] text-[#171a1e] placeholder:text-[#9ba0a6] focus:outline-none focus:border-[#1f3161] min-h-[120px]"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder={
-                    isAr
-                      ? 'أخبرنا بما تحتاجه — نوع المنتج، الكمية، أو أي تفاصيل تساعدنا في تجهيز عرض السعر.'
-                      : 'Tell us what you need — product type, quantity, or any details that help us prepare your quote.'
-                  }
-                  required
+                  placeholder={t(cp?.messagePlaceholder, cp?.messagePlaceholderAr)}
                 />
               </div>
 
@@ -221,13 +216,13 @@ export default function ContactPage({ params }: PageProps) {
               {sent && (
                 <p className="mt-3 inline-flex items-center gap-2 text-[13px] text-[#1f3161]">
                   <CheckCircle2 className="w-4 h-4" />
-                  {isAr ? 'شكرًا لك — تم استلام طلبك وسيتواصل معك فريقنا قريبًا.' : 'Thank you — your request has been received. Our team will get back to you shortly.'}
+                  {t(cp?.successText, cp?.successTextAr)}
                 </p>
               )}
 
               <button type="submit" disabled={sending} className="btn-navy mt-6 h-12 w-full text-sm disabled:opacity-70">
                 {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-                {isAr ? 'إرسال الطلب' : 'Send Request'}
+                {t(cp?.submitText, cp?.submitTextAr)}
               </button>
             </form>
           </div>

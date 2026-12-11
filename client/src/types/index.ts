@@ -201,6 +201,7 @@ export interface SiteContent {
   };
   heroSlides?: HeroSlide[];
   about?: AboutContent;
+  contactPage?: Record<string, string>;
   stats: {
     founded: string;
     foundedLabel: string;
