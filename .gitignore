@@ -48,3 +48,10 @@ Thumbs.db
 # Uploaded files
 uploads/
 */uploads/
+
+# local capture/scratch scripts
+*.mjs.tmp
+client/*.mjs
+!client/eslint.config.mjs
+!client/postcss.config.mjs
+!client/next.config.mjs

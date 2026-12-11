@@ -134,6 +134,64 @@ async function writeSiteContent(brandItems) {
   };
   content.markModified('contactPage');
 
+  content.quoteForm = {
+    ...(content.quoteForm?.toObject?.() || {}),
+    badge: 'Commercial Quotation Desk',
+    badgeAr: 'مكتب عروض الأسعار التجارية',
+    title: 'Request a Quote',
+    titleAr: 'اطلب عرض سعر',
+    subtitle:
+      'Request tailored bulk chemical formulations, institutional pricing, or OEM contract manufacturing directly from our plant.',
+    subtitleAr:
+      'اطلب تركيبات كيميائية مخصصة بالجملة، أو أسعارًا للمؤسسات، أو تصنيعًا بعقد OEM مباشرة من مصنعنا.',
+    nameLabel: 'Contact Person Full Name',
+    nameLabelAr: 'اسم مسؤول التواصل',
+    namePlaceholder: 'Contact Person Full Name',
+    namePlaceholderAr: 'اسم مسؤول التواصل',
+    emailLabel: 'Email',
+    emailLabelAr: 'البريد الإلكتروني',
+    emailPlaceholder: 'purchasing@company.com',
+    emailPlaceholderAr: 'purchasing@company.com',
+    phoneLabel: 'Phone',
+    phoneLabelAr: 'الهاتف',
+    phonePlaceholder: '+20 100 000 0000',
+    phonePlaceholderAr: '+20 100 000 0000',
+    companyLabel: 'Company',
+    companyLabelAr: 'الشركة',
+    companyPlaceholder: 'Hospital, Hotel, Fleet, Factory',
+    companyPlaceholderAr: 'مستشفى، فندق، أسطول، مصنع',
+    sectorLabel: 'Application Sector',
+    sectorLabelAr: 'قطاع التطبيق',
+    sectorPlaceholder: 'Select the application sector',
+    sectorPlaceholderAr: 'اختر قطاع التطبيق',
+    messageLabel: 'Required Quantity & Delivery Details',
+    messageLabelAr: 'الكمية المطلوبة وتفاصيل التسليم',
+    messagePlaceholder:
+      'Specify estimated monthly volume, delivery location, or custom chemical formulation requirements...',
+    messagePlaceholderAr: 'حدد الحجم الشهري التقديري، ومكان التسليم، أو متطلبات التركيبة الكيميائية المخصصة...',
+    submit: 'Send Quote Request',
+    submitAr: 'أرسل طلب عرض السعر',
+    successTitle: 'Quotation Request Received!',
+    successTitleAr: 'تم استلام طلب التسعير بنجاح',
+    successBody:
+      'Thank you, {name}. Our senior chemical account managers have received your specs and will dispatch technical documentation and commercial quotation to {email} within 24 business hours.',
+    successBodyAr:
+      'شكرًا لك {name}. استلم مديرو الحسابات الكيميائية لدينا مواصفاتك، وسيرسلون الوثائق الفنية وعرض السعر التجاري إلى {email} خلال 24 ساعة عمل.',
+    successClose: 'Return to Website',
+    successCloseAr: 'العودة للموقع',
+    errorText: 'Could not send your quote request. Please try again.',
+    errorTextAr: 'تعذر إرسال طلب عرض السعر. يرجى المحاولة مرة أخرى.',
+    sectors: [
+      { value: 'Hospital & Healthcare Disinfection', label: 'Hospital & Healthcare Disinfection', labelAr: 'تطهير المستشفيات والرعاية الصحية' },
+      { value: 'Car Care & Automotive Wash', label: 'Car Care & Automotive Wash', labelAr: 'العناية بالسيارات وغسيل المركبات' },
+      { value: 'Facility & Hotel Housekeeping', label: 'Facility & Hotel Housekeeping', labelAr: 'تدبير المنشآت والفنادق' },
+      { value: 'Commercial & Industrial Laundry', label: 'Commercial & Industrial Laundry', labelAr: 'المغاسل التجارية والصناعية' },
+      { value: 'Heavy Industrial Degreasing', label: 'Heavy Industrial Degreasing', labelAr: 'إزالة الشحوم الصناعية الثقيلة' },
+      { value: 'Private Label OEM Contract', label: 'Private Label OEM Contract', labelAr: 'عقد تصنيع للغير بعلامة خاصة' },
+    ],
+  };
+  content.markModified('quoteForm');
+
   content.about = {
     ...(content.about?.toObject?.() || {}),
     title: 'Who We Are',

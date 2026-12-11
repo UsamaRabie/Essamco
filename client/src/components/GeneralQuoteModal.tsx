@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { submitInquiry } from '../lib/api';
+import { submitInquiry, fetchSiteContent } from '../lib/api';
+import { SiteContent } from '../types';
 import { X, Send, CheckCircle2, ShieldAlert, Beaker, Building, Mail, Phone, User } from 'lucide-react';
 
 interface QuoteProduct {
@@ -18,8 +19,27 @@ interface GeneralQuoteModalProps {
   product?: QuoteProduct | null;
 }
 
+const FALLBACK_SECTORS = [
+  { value: 'Hospital & Healthcare Disinfection', label: 'Hospital & Healthcare Disinfection', labelAr: 'تطهير المستشفيات والرعاية الصحية' },
+  { value: 'Car Care & Automotive Wash', label: 'Car Care & Automotive Wash', labelAr: 'العناية بالسيارات وغسيل المركبات' },
+  { value: 'Facility & Hotel Housekeeping', label: 'Facility & Hotel Housekeeping', labelAr: 'تدبير المنشآت والفنادق' },
+  { value: 'Commercial & Industrial Laundry', label: 'Commercial & Industrial Laundry', labelAr: 'المغاسل التجارية والصناعية' },
+  { value: 'Heavy Industrial Degreasing', label: 'Heavy Industrial Degreasing', labelAr: 'إزالة الشحوم الصناعية الثقيلة' },
+  { value: 'Private Label OEM Contract', label: 'Private Label OEM Contract', labelAr: 'عقد تصنيع للغير بعلامة خاصة' },
+];
+
 export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, onClose, product = null }) => {
   const { t, language, direction } = useLanguage();
+  // Every string in this form comes from the dashboard, so a fresh install has
+  // no English baked into the component and Arabic is not a second code path.
+  const [content, setContent] = useState<SiteContent['quoteForm'] | null>(null);
+  useEffect(() => {
+    if (!isOpen || content) return;
+    fetchSiteContent().then((c) => setContent((c?.quoteForm as SiteContent['quoteForm']) || null));
+  }, [isOpen, content]);
+  const isAr = language === 'ar';
+  const q = (en: string, ar: string) => (isAr ? ar || en : en || ar);
+  const sectors = content?.sectors?.length ? content.sectors : FALLBACK_SECTORS;
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -61,7 +81,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
     if (res.success) {
       setSubmitted(true);
     } else {
-      setErrorMessage(res.message || 'Failed to submit quotation request. Please try again.');
+      setErrorMessage(res.message || q(content?.errorText || 'Could not send your quote request. Please try again.', content?.errorTextAr || ''));
     }
   };
 
@@ -74,13 +94,17 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-800/80 text-sky-300 text-xs font-bold mb-2">
               <Beaker className="w-3.5 h-3.5" />
-              <span>Commercial Quotation Desk</span>
+              <span>{q(content?.badge || 'Commercial Quotation Desk', content?.badgeAr || '')}</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black">
-              {t('nav.requestQuote')}
+              {q(content?.title || t('nav.requestQuote'), content?.titleAr || '')}
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-md">
-              Request tailored bulk chemical formulations, institutional pricing, or OEM contract manufacturing directly from our plant.
+              {q(
+                content?.subtitle ||
+                  'Request tailored bulk chemical formulations, institutional pricing, or OEM contract manufacturing directly from our plant.',
+                content?.subtitleAr || ''
+              )}
             </p>
           </div>
 
@@ -101,10 +125,31 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h3 className="text-xl font-bold text-[#171a1e]">
-                {language === 'ar' ? 'تم استلام طلب التسعير بنجاح' : 'Quotation Request Received!'}
+                {q(content?.successTitle || 'Quotation Request Received!', content?.successTitleAr || '')}
               </h3>
               <p className="text-sm text-[#3c4653] max-w-md mx-auto leading-relaxed">
-                Thank you, <strong className="text-[#171a1e]">{formData.fullName}</strong>. Our senior chemical account managers have received your specs and will dispatch technical documentation and commercial quotation to <strong className="text-[#171a1e]">{formData.email}</strong> within 24 business hours.
+                {(() => {
+                  const body = q(
+                    content?.successBody ||
+                      'Thank you, {name}. Our senior chemical account managers have received your specs and will dispatch technical documentation and commercial quotation to {email} within 24 business hours.',
+                    content?.successBodyAr || ''
+                  );
+                  return body.split(/(\{name\}|\{email\})/g).map((part, i) => {
+                    if (part === '{name}')
+                      return (
+                        <strong key={i} className="text-[#171a1e]">
+                          {formData.fullName}
+                        </strong>
+                      );
+                    if (part === '{email}')
+                      return (
+                        <strong key={i} className="text-[#171a1e]">
+                          {formData.email}
+                        </strong>
+                      );
+                    return <React.Fragment key={i}>{part}</React.Fragment>;
+                  });
+                })()}
               </p>
               <button
                 onClick={() => {
@@ -114,7 +159,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                 type="button"
                 className="mt-6 px-6 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-sm"
               >
-                {language === 'ar' ? 'العودة للموقع' : 'Return to Website'}
+                {q(content?.successClose || 'Return to Website', content?.successCloseAr || '')}
               </button>
             </div>
           ) : (
@@ -137,7 +182,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                     required
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    placeholder="Contact Person Full Name"
+                    placeholder={q(content?.namePlaceholder || 'Contact Person Full Name', content?.namePlaceholderAr || '')}
                     className={`w-full py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
                       direction === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'
                     }`}
@@ -197,7 +242,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      placeholder="Hospital, Hotel, Fleet, Factory"
+                      placeholder={q(content?.companyPlaceholder || 'Hospital, Hotel, Fleet, Factory', content?.companyPlaceholderAr || '')}
                       className={`w-full py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
                         direction === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'
                       }`}
@@ -207,7 +252,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
 
                 <div>
                   <label className="block text-xs font-bold text-[#3c4653] mb-1">
-                    Application Sector
+                    {q(content?.sectorLabel || 'Application Sector', content?.sectorLabelAr || '')}
                   </label>
                   <select
                     required
@@ -216,27 +261,30 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                     className="w-full px-3 py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none font-medium transition-all"
                   >
                     <option value="" disabled>
-                      Select the application sector
+                      {q(content?.sectorPlaceholder || 'Select the application sector', content?.sectorPlaceholderAr || '')}
                     </option>
-                    <option value="Hospital & Healthcare Disinfection">Hospital & Healthcare Disinfection</option>
-                    <option value="Car Care & Automotive Wash">Car Care & Automotive Wash</option>
-                    <option value="Facility & Hotel Housekeeping">Facility & Hotel Housekeeping</option>
-                    <option value="Commercial & Industrial Laundry">Commercial & Industrial Laundry</option>
-                    <option value="Heavy Industrial Degreasing">Heavy Industrial Degreasing</option>
-                    <option value="Private Label OEM Contract">Private Label OEM Contract</option>
+                    {sectors.map((s) => (
+                      <option key={s.value} value={s.value}>
+                        {q(s.label, s.labelAr || '')}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-[#3c4653] mb-1">
-                  Required Quantity & Delivery Details
+                  {q(content?.messageLabel || 'Required Quantity & Delivery Details', content?.messageLabelAr || '')}
                 </label>
                 <textarea
                   rows={3}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Specify estimated monthly volume, delivery location, or custom chemical formulation requirements..."
+                  placeholder={q(
+                    content?.messagePlaceholder ||
+                      'Specify estimated monthly volume, delivery location, or custom chemical formulation requirements...',
+                    content?.messagePlaceholderAr || ''
+                  )}
                   className="w-full px-3.5 py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all resize-none"
                 />
               </div>
@@ -252,7 +300,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>{t('modal.submitQuote')}</span>
+                      <span>{q(content?.submit || t('modal.submitQuote'), content?.submitAr || '')}</span>
                     </>
                   )}
                 </button>

@@ -63,6 +63,7 @@ import InstitutionalTab from '../../components/admin/tabs/InstitutionalTab';
 import PrivateLabelTab from '../../components/admin/tabs/PrivateLabelTab';
 import AboutTab from '../../components/admin/tabs/AboutTab';
 import ContactTab from '../../components/admin/tabs/ContactTab';
+import QuoteTab from '../../components/admin/tabs/QuoteTab';
 import PagesTab from '../../components/admin/tabs/PagesTab';
 import RetailTab from '../../components/admin/tabs/RetailTab';
 import CategoriesTab from '../../components/admin/tabs/CategoriesTab';
@@ -1054,6 +1055,13 @@ export default function AdminPage() {
       desc: 'نصوص النموذج والرسائل',
     },
     {
+      id: 'quote',
+      label: 'نموذج عرض السعر',
+      icon: Mail,
+      desc: 'نصوص نموذج طلب العرض',
+      count: siteContentData?.quoteForm?.sectors?.length || 0,
+    },
+    {
       id: 'about',
       label: 'صفحة من نحن',
       icon: FileText,
@@ -1193,6 +1201,10 @@ export default function AdminPage() {
 
           {activeTab === 'contact' && siteContentData && (
             <ContactTab siteContentData={siteContentData} setSiteContentData={setSiteContentData} />
+          )}
+
+          {activeTab === 'quote' && siteContentData && (
+            <QuoteTab siteContentData={siteContentData} setSiteContentData={setSiteContentData} />
           )}
 
           {activeTab === 'about' && siteContentData && (

@@ -11,6 +11,7 @@ export type AdminTab =
   | 'privateLabel'
   | 'about'
   | 'contact'
+  | 'quote'
   | 'pages'
   | 'siteContent'
   | 'seo'
