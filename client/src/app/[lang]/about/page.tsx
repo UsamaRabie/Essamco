@@ -61,8 +61,8 @@ export default function LocalizedAbout({ params }: PageProps) {
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-              <div className="absolute inset-0 about-wash" />
-              <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-24 max-w-[900px]">
+              <div className="absolute inset-0 about-wash" dir={isAr ? 'rtl' : 'ltr'} />
+              <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 max-w-[640px]">
                 <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-extrabold tracking-[-0.02em] text-[#171a1e]">
                   {t(about?.title, about?.titleAr)}
                 </h1>

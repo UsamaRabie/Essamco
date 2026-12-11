@@ -103,8 +103,8 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
             className="absolute inset-0"
             style={{
               background: isAr
-                ? 'linear-gradient(270deg, rgba(250,250,248,0.93) 0%, rgba(250,250,248,0.82) 40%, rgba(250,250,248,0.12) 72%, rgba(250,250,248,0) 88%)'
-                : 'linear-gradient(90deg, rgba(250,250,248,0.93) 0%, rgba(250,250,248,0.82) 40%, rgba(250,250,248,0.12) 72%, rgba(250,250,248,0) 88%)',
+                ? 'linear-gradient(270deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.96) 26%, rgba(250,250,248,0.86) 40%, rgba(250,250,248,0.58) 52%, rgba(250,250,248,0.22) 64%, rgba(250,250,248,0.04) 74%, rgba(250,250,248,0) 82%)'
+                : 'linear-gradient(90deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.96) 26%, rgba(250,250,248,0.86) 40%, rgba(250,250,248,0.58) 52%, rgba(250,250,248,0.22) 64%, rgba(250,250,248,0.04) 74%, rgba(250,250,248,0) 82%)',
             }}
           />
 

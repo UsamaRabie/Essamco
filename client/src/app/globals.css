@@ -530,10 +530,31 @@ input[name="phone"] {
 
 /* About hero: soft white wash under the "Who We Are" copy */
 .about-wash {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 35%,
-    rgba(255, 255, 255, 0.82) 62%,
-    rgba(255, 255, 255, 0.97) 100%
-  );
+  /* A scrim, not a flood: the copy sits on a light panel that fades to nothing
+     before the subject, so the photograph reads on the right and the paragraph
+     stays legible. Mirrored for Arabic by .about-wash[dir='rtl']. */
+  background:
+    linear-gradient(180deg, rgba(250, 250, 248, 0) 72%, rgba(250, 250, 248, 0.85) 100%),
+    linear-gradient(
+      90deg,
+      rgba(250, 250, 248, 0.97) 0%,
+      rgba(250, 250, 248, 0.95) 32%,
+      rgba(250, 250, 248, 0.84) 44%,
+      rgba(250, 250, 248, 0.5) 56%,
+      rgba(250, 250, 248, 0.16) 66%,
+      rgba(250, 250, 248, 0) 74%
+    );
+}
+.about-wash[dir='rtl'] {
+  background:
+    linear-gradient(180deg, rgba(250, 250, 248, 0) 72%, rgba(250, 250, 248, 0.85) 100%),
+    linear-gradient(
+      270deg,
+      rgba(250, 250, 248, 0.97) 0%,
+      rgba(250, 250, 248, 0.95) 32%,
+      rgba(250, 250, 248, 0.84) 44%,
+      rgba(250, 250, 248, 0.5) 56%,
+      rgba(250, 250, 248, 0.16) 66%,
+      rgba(250, 250, 248, 0) 74%
+    );
 }

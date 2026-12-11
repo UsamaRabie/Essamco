@@ -34,3 +34,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Images
+
+Every image the site serves comes from Cloudinary (cloud `tyxw5abu`, unsigned
+upload preset `essamco_unsigned`, asset folder `essamco`). The files under
+`public/images` are kept only as the build-time source for the one-time upload
+of the defaults; nothing is served from them in a running site.
+
+An unsigned preset means anyone who knows the cloud name and the preset can
+upload into that folder. That is acceptable for an admin-only dashboard and
+would not be acceptable on a public form, so do not reuse this preset there.
+
+The hero photographs are the sharpest real crops that exist for this project:
+the reference captures are 1280x720 and the facility files in the original repo
+were 50 to 110 pixel thumbnails. A 2600 pixel original does not exist anywhere
+we can reach. Both hero slots (home hero and the About hero) are editable from
+the dashboard, so drop the original photograph in there whenever the client
+supplies one and it will be served from Cloudinary at full size.
