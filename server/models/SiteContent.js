@@ -163,6 +163,36 @@ const siteContentSchema = new mongoose.Schema(
         },
       ],
     },
+    infoPages: {
+      type: [
+        new mongoose.Schema(
+          {
+            slug: { type: String, required: true },
+            title: { type: String, default: '' },
+            titleAr: { type: String, default: '' },
+            intro: { type: String, default: '' },
+            introAr: { type: String, default: '' },
+            image: { type: String, default: '' },
+            sections: {
+              type: [
+                new mongoose.Schema(
+                  {
+                    title: { type: String, default: '' },
+                    titleAr: { type: String, default: '' },
+                    body: { type: String, default: '' },
+                    bodyAr: { type: String, default: '' },
+                  },
+                  { _id: false }
+                ),
+              ],
+              default: [],
+            },
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+    },
     contactPage: {
       title: { type: String, default: 'Ready to discuss a supply partnership' },
       titleAr: { type: String, default: 'جاهز لمناقشة شراكة توريد' },

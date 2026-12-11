@@ -176,6 +176,65 @@ async function seedDemo() {
 
   const content = (await SiteContent.findOne({ key: 'homepage' })) || new SiteContent({ key: 'homepage' });
 
+  content.infoPages = [
+    {
+      slug: 'packaging',
+      title: 'Packaging & Private Label Formats',
+      titleAr: 'التعبئة وأشكال التصنيع للغير',
+      intro:
+        'Every product leaves the factory in a container that suits how it will be used: a trigger bottle for spot work, a jerrycan for a wash bay, a drum for a production line. These are the formats we stock and the ones we tool for.',
+      introAr:
+        'كل منتج يخرج من المصنع في عبوة تناسب طريقة استخدامه: بخاخ للعمل الموضعي، وجالون لصالة الغسيل، وبرميل لخط إنتاج. هذه هي الأشكال المتوفرة لدينا وتلك التي نصمم لها.',
+      image: '/images/ref/private-label/moq.jpg',
+      sections: [
+        { title: 'Stock formats', titleAr: 'الأشكال الجاهزة', body: 'Trigger sprays at 500 ml and 1 L, bottles at 1 L and 4 L, jerrycans at 20 L and drums at 200 L, plus 25 kg sacks and one tonne bulk bags for powders.', bodyAr: 'بخاخات 500 مل و1 لتر، عبوات 1 لتر و4 لتر، جالونات 20 لتر وبراميل 200 لتر، وشكائر 25 كجم وأكياس طن للمساحيق.' },
+        { title: 'Custom tooling', titleAr: 'قوالب مخصصة', body: 'We tool for bottle shapes, closure types and label layouts when the volume justifies it, usually from 5,000 units per run.', bodyAr: 'نصنع قوالب لأشكال العبوات وأنواع الأغطية وتخطيط الملصقات عندما يبرر الحجم ذلك، عادة من 5,000 وحدة للدفعة.' },
+        { title: 'Documentation', titleAr: 'المستندات', body: 'Every batch ships with a certificate of analysis, and safety data sheets are provided in Arabic and English for the full range.', bodyAr: 'كل دفعة تُشحن بشهادة تحليل، وتُقدم صحائف بيانات السلامة بالعربية والإنجليزية لكل المنتجات.' },
+      ],
+    },
+    {
+      slug: 'faq',
+      title: 'Frequently Asked Questions',
+      titleAr: 'الأسئلة الشائعة',
+      intro: 'The questions our sales desk answers most often about ordering, minimums, delivery and private label.',
+      introAr: 'أكثر ما يسأل عنه مكتب المبيعات حول الطلب والحد الأدنى والتسليم والتصنيع للغير.',
+      image: '/images/ref/institutional/safety-docs.jpg',
+      sections: [
+        { title: 'What is the minimum order?', titleAr: 'ما هو الحد الأدنى للطلب؟', body: 'One pallet for stock products, which is around 24 jerrycans or 12 drums depending on the pack. Private label runs start at 5,000 units.', bodyAr: 'طبليه واحدة للمنتجات الجاهزة، أي نحو 24 جالوناً أو 12 برميلاً حسب العبوة. أما التصنيع للغير فيبدأ من 5,000 وحدة.' },
+        { title: 'How long does delivery take?', titleAr: 'كم يستغرق التسليم؟', body: 'Stock orders leave the factory within three working days. Production runs take two to three weeks depending on the pack and the label.', bodyAr: 'طلبات المخزون تخرج من المصنع خلال ثلاثة أيام عمل. دفعات الإنتاج تستغرق من أسبوعين إلى ثلاثة حسب العبوة والملصق.' },
+        { title: 'Can you produce under our brand?', titleAr: 'هل تنتجون تحت علامتنا التجارية؟', body: 'Yes. We formulate, fill and label under your brand, and the formulation stays yours for the life of the agreement.', bodyAr: 'نعم. نصمم التركيبة ونعبئ ونلصق باسم علامتك، وتبقى التركيبة ملكك طوال مدة الاتفاق.' },
+        { title: 'Do you supply safety data sheets?', titleAr: 'هل توفرون صحائف بيانات السلامة؟', body: 'Every product ships with an SDS in Arabic and English, and a certificate of analysis per batch.', bodyAr: 'كل منتج يُشحن مع صحيفة بيانات سلامة بالعربية والإنجليزية، وشهادة تحليل لكل دفعة.' },
+      ],
+    },
+    {
+      slug: 'blog',
+      title: 'Notes from the Factory',
+      titleAr: 'ملاحظات من المصنع',
+      intro: 'Short pieces on dilution, dosing and getting more out of a drum than the label promises.',
+      introAr: 'مقالات قصيرة عن التخفيف والجرعات وكيف تحصل على أكثر مما يعد به الملصق.',
+      image: '/images/ref/hero/plant.jpg',
+      sections: [
+        { title: 'Dilution is the cheapest saving in the building', titleAr: 'التخفيف أرخص وسيلة توفير في المبنى', body: 'A dosing station that holds the ratio within five percent usually saves more in a month than switching supplier does in a year. Most overuse comes from hand pouring.', bodyAr: 'محطة جرعات تحافظ على النسبة في حدود خمسة بالمئة توفر في شهر أكثر مما يوفره تغيير المورد في سنة. أغلب الاستهلاك الزائد يأتي من الصب اليدوي.' },
+        { title: 'What a certificate of analysis actually tells you', titleAr: 'ما تخبرك به شهادة التحليل فعلاً', body: 'It is a record of the batch you received, not a promise about the next one. Ask for the batch number on the drum to match it.', bodyAr: 'هي سجل للدفعة التي استلمتها، وليست وعداً عن الدفعة القادمة. اطلب رقم الدفعة على البرميل لمطابقتها.' },
+        { title: 'Storage that keeps a drum usable to the last litre', titleAr: 'تخزين يبقي البرميل صالحاً حتى آخر لتر', body: 'Out of direct sun, off a concrete floor, lid closed and labelled with the opening date. A drum stored on its side in the sun loses its fragrance first.', bodyAr: 'بعيداً عن الشمس المباشرة، وعلى رف لا على الأرض، والغطاء مغلق ومكتوب عليه تاريخ الفتح. البرميل المخزن على جانبه في الشمس يفقد عطره أولاً.' },
+      ],
+    },
+    {
+      slug: 'careers',
+      title: 'Work at Essamco',
+      titleAr: 'اعمل في عصامكو',
+      intro: 'We hire chemists, production operators and sales engineers from the Fayoum area and further afield.',
+      introAr: 'نوظف كيميائيين ومشغلي إنتاج ومهندسي مبيعات من منطقة الفيوم وخارجها.',
+      image: '/images/ref/institutional/bulk-packaging.jpg',
+      sections: [
+        { title: 'Production operator', titleAr: 'مشغل إنتاج', body: 'Filling and packaging lines, three shifts. Experience with liquid filling is useful but we train.', bodyAr: 'خطوط التعبئة والتغليف، ثلاث ورديات. الخبرة في تعبئة السوائل مفيدة ونوفر التدريب.' },
+        { title: 'Laboratory chemist', titleAr: 'كيميائي مختبر', body: 'Formulation and quality control. A chemistry degree and two years in detergents or disinfectants.', bodyAr: 'التركيب ومراقبة الجودة. بكالوريوس كيمياء وسنتان في المنظفات أو المطهرات.' },
+        { title: 'Sales engineer, Delta', titleAr: 'مهندس مبيعات، الدلتا', body: 'Field visits to laundries, hotels and factories, with a company car. Arabic and English required.', bodyAr: 'زيارات ميدانية للمغاسل والفنادق والمصانع، مع سيارة الشركة. يلزم العربية والإنجليزية.' },
+      ],
+    },
+  ];
+  content.markModified('infoPages');
+
   content.privateLabel = {
     ...(content.privateLabel?.toObject?.() || {}),
     heroEyebrow: 'Contract Chemical Manufacturing & OEM Bottling',

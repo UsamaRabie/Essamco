@@ -202,6 +202,15 @@ export interface SiteContent {
   heroSlides?: HeroSlide[];
   about?: AboutContent;
   contactPage?: Record<string, string>;
+  infoPages?: Array<{
+    slug: string;
+    title: string;
+    titleAr: string;
+    intro: string;
+    introAr: string;
+    image: string;
+    sections: Array<{ title: string; titleAr: string; body: string; bodyAr: string }>;
+  }>;
   stats: {
     founded: string;
     foundedLabel: string;

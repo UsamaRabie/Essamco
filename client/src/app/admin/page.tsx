@@ -14,6 +14,7 @@ import {
   FolderTree,
   FileText,
   Mail,
+  FileStack,
 } from 'lucide-react';
 import {
   Product,
@@ -61,6 +62,7 @@ import InstitutionalTab from '../../components/admin/tabs/InstitutionalTab';
 import PrivateLabelTab from '../../components/admin/tabs/PrivateLabelTab';
 import AboutTab from '../../components/admin/tabs/AboutTab';
 import ContactTab from '../../components/admin/tabs/ContactTab';
+import PagesTab from '../../components/admin/tabs/PagesTab';
 import RetailTab from '../../components/admin/tabs/RetailTab';
 import CategoriesTab from '../../components/admin/tabs/CategoriesTab';
 import ProductsTab from '../../components/admin/tabs/ProductsTab';
@@ -1038,6 +1040,13 @@ export default function AdminPage() {
       count: siteContentData?.privateLabel?.cards?.length || 0,
     },
     {
+      id: 'pages',
+      label: 'الصفحات التعريفية',
+      icon: FileStack,
+      desc: 'التعبئة والأسئلة والمدونة والوظائف',
+      count: siteContentData?.infoPages?.length || 0,
+    },
+    {
       id: 'contact',
       label: 'صفحة اتصل بنا',
       icon: Mail,
@@ -1175,6 +1184,10 @@ export default function AdminPage() {
               onCardImageUpload={(idx, file) => handleCardImageUpload('privateLabel', idx, file)}
               uploadingItem={uploadingItem}
             />
+          )}
+
+          {activeTab === 'pages' && siteContentData && (
+            <PagesTab siteContentData={siteContentData} setSiteContentData={setSiteContentData} />
           )}
 
           {activeTab === 'contact' && siteContentData && (
