@@ -12,16 +12,15 @@ exports.createInquiry = async (req, res) => {
     if (
       typeof fullName !== 'string' ||
       typeof email !== 'string' ||
-      typeof phone !== 'string' ||
+      (phone !== undefined && typeof phone !== 'string') ||
       typeof message !== 'string' ||
       !fullName.trim() ||
       !email.trim() ||
-      !phone.trim() ||
       !message.trim()
     ) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide valid text for full name, email, phone number, and message.',
+        message: 'Please provide valid text for full name, email and message.',
       });
     }
 
@@ -34,9 +33,9 @@ exports.createInquiry = async (req, res) => {
       });
     }
 
-    // Phone length/character validation
+    // Phone is optional on the public forms: validate the format only when one was given.
     const cleanPhone = typeof phone === 'string' ? phone.trim().slice(0, 30) : '';
-    if (cleanPhone.length < 6 || !/^[0-9+\s()-]+$/.test(cleanPhone)) {
+    if (cleanPhone && (cleanPhone.length < 6 || !/^[0-9+\s()-]+$/.test(cleanPhone))) {
       return res.status(400).json({
         success: false,
         message: 'Please provide a valid contact phone number.',

@@ -14,8 +14,10 @@ const InquirySchema = new mongoose.Schema(
       lowercase: true,
     },
     phone: {
+      // Optional: the public quote and contact forms let a visitor leave it blank,
+      // and the API accepts that rather than failing the whole submission.
       type: String,
-      required: [true, 'Please provide your contact phone number'],
+      default: '',
       trim: true,
     },
     company: {
