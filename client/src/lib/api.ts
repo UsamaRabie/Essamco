@@ -34,10 +34,28 @@ export async function fetchProducts(category?: string, brand?: string, search?: 
     if (brand && brand !== 'all') params.append('brand', brand);
     if (search && search.trim() !== '') params.append('search', search.trim());
 
-    const res = await fetch(`${API_BASE_URL}/products?${params.toString()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to fetch products');
-    const data = await res.json();
-    return data.data || [];
+    // The API caps a page at 100 items, so page through it instead of silently
+    // showing only the first page once the catalogue grows past that.
+    const PAGE_SIZE = 100;
+    const MAX_PAGES = 10;
+    const collected: Product[] = [];
+
+    for (let page = 1; page <= MAX_PAGES; page += 1) {
+      const pageParams = new URLSearchParams(params);
+      pageParams.set('page', String(page));
+      pageParams.set('limit', String(PAGE_SIZE));
+
+      const res = await fetch(`${API_BASE_URL}/products?${pageParams.toString()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('Failed to fetch products');
+      const data = await res.json();
+      const batch: Product[] = data.data || [];
+      collected.push(...batch);
+
+      const pages = data.pagination?.pages ?? 1;
+      if (batch.length < PAGE_SIZE || page >= pages) break;
+    }
+
+    return collected;
   } catch (err) {
     console.warn('[API Client] Backend offline or unavailable for products fetch', err);
     return [];
