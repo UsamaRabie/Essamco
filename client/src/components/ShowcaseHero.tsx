@@ -93,7 +93,7 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
               src={item.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg'}
               alt=""
               aria-hidden={i !== index}
-              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[900ms]"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[900ms] ${isAr ? 'object-[30%_center]' : '-scale-x-100 object-[30%_center]'}`}
               style={{ opacity: i === index ? 1 : 0 }}
             />
           ))}
@@ -103,8 +103,8 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
             className="absolute inset-0"
             style={{
               background: isAr
-                ? 'linear-gradient(270deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.96) 26%, rgba(250,250,248,0.86) 40%, rgba(250,250,248,0.58) 52%, rgba(250,250,248,0.22) 64%, rgba(250,250,248,0.04) 74%, rgba(250,250,248,0) 82%)'
-                : 'linear-gradient(90deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.96) 26%, rgba(250,250,248,0.86) 40%, rgba(250,250,248,0.58) 52%, rgba(250,250,248,0.22) 64%, rgba(250,250,248,0.04) 74%, rgba(250,250,248,0) 82%)',
+                ? 'linear-gradient(270deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.95) 22%, rgba(250,250,248,0.82) 34%, rgba(250,250,248,0.5) 46%, rgba(250,250,248,0.18) 58%, rgba(250,250,248,0.03) 68%, rgba(250,250,248,0) 78%)'
+                : 'linear-gradient(90deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.95) 22%, rgba(250,250,248,0.82) 34%, rgba(250,250,248,0.5) 46%, rgba(250,250,248,0.18) 58%, rgba(250,250,248,0.03) 68%, rgba(250,250,248,0) 78%)',
             }}
           />
 
