@@ -8,9 +8,32 @@ const crypto = require('crypto');
 // replace a photograph, so uploads are written to server/uploads and served from
 // /uploads. Whichever store is used, the response shape is the same.
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
+const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME || '';
+const PRESET = process.env.CLOUDINARY_UPLOAD_PRESET || '';
 const cloudinaryReady = Boolean(
   process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET
 );
+const presetReady = Boolean(CLOUD_NAME && PRESET);
+
+/**
+ * Unsigned upload preset: no secret ever leaves the Cloudinary account, which is
+ * the preferred path for a client dashboard. Trade-off, and it belongs in the
+ * README: anyone who knows the cloud name and the preset name can upload into
+ * that folder, so it is fine for this admin-only tool and wrong for a public form.
+ */
+async function uploadWithPreset(buffer, format) {
+  const form = new FormData();
+  form.append('file', new Blob([buffer], { type: `image/${format === 'jpeg' ? 'jpeg' : format}` }), `upload.${format}`);
+  form.append('upload_preset', PRESET);
+  form.append('folder', 'essamco');
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, { method: 'POST', body: form });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.secure_url) {
+    const reason = data?.error?.message || `Cloudinary responded ${res.status}`;
+    throw new Error(reason);
+  }
+  return { url: data.secure_url, public_id: data.public_id, format: data.format, bytes: data.bytes, storage: 'cloudinary-preset' };
+}
 
 function saveLocally(buffer, format, req) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -41,7 +64,23 @@ exports.uploadImage = async (req, res) => {
       });
     }
 
+    // Unsigned preset first: it needs no API secret, which is the least we can
+    // ask a client to hand over.
+    if (presetReady) {
+      try {
+        const uploaded = await uploadWithPreset(req.file.buffer, detectedFormat);
+        return res.status(200).json({ success: true, ...uploaded });
+      } catch (err) {
+        console.error('[Cloudinary Preset Upload Error]', err.message || err);
+        if (!cloudinaryReady) {
+          return res.status(502).json({ success: false, message: 'تعذر رفع الصورة إلى Cloudinary. تحقق من إعدادات الرفع.' });
+        }
+      }
+    }
+
     if (!cloudinaryReady) {
+      // Local disk is a development convenience only. On a deployed host this
+      // filesystem is ephemeral, so production must have Cloudinary configured.
       const saved = saveLocally(req.file.buffer, detectedFormat, req);
       return res.status(200).json({ success: true, ...saved, storage: 'local' });
     }
