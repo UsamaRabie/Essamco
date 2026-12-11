@@ -24,10 +24,10 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
       href={`/${lang}/products/${product.slug}`}
       className="group flex h-full min-w-0 flex-col rounded-[16px] border border-[#e9eceb] bg-white p-2 transition-all duration-400 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_36px_rgba(16,24,40,0.12)]"
     >
-      {/* The pack fills the whole image area: the pack shots are flattened onto
-          white, and any tinted box behind them shows its own edge as a pale
-          rectangle inside a whiter card. */}
-      <div className="relative h-[180px] w-full overflow-hidden rounded-[12px] bg-[#f7f7f6]">
+      {/* Every pack shot is built on the same 5:6 canvas, bottom-aligned on one
+          baseline with equal side margins, so the band never has to guess and no
+          pack is ever cropped. */}
+      <div className="relative aspect-[5/6] w-full overflow-hidden rounded-[12px] bg-[#f7f7f6]">
         <img
           src={product.image}
           alt={name}
