@@ -176,6 +176,25 @@ async function seedDemo() {
 
   const content = (await SiteContent.findOne({ key: 'homepage' })) || new SiteContent({ key: 'homepage' });
 
+  content.privateLabel = {
+    ...(content.privateLabel?.toObject?.() || {}),
+    heroEyebrow: 'Contract Chemical Manufacturing & OEM Bottling',
+    heroEyebrowAr: 'تصنيع كيميائي وتعبئة وتغليف OEM',
+    heroTitle: 'Private Label & Contract Chemical Manufacturing',
+    heroTitleAr: 'خدمات التصنيع لحساب الغير (Private Label)',
+    heroText: 'From chemical formulation and fragrance design to automated bottling and packaging, we bring our certified industrial production standards to your brand.',
+    heroTextAr: 'من التركيبة الكيميائية الدقيقة وحتى العبوة النهائية الجاهزة للرف، نضع خبراتنا ومصانعنا الحديثة ومختبراتنا في خدمة خط إنتاجك وعلامتك التجارية.',
+    breadcrumbHome: 'Home',
+    breadcrumbHomeAr: 'الرئيسية',
+    breadcrumbCurrent: 'Private Label & OEM',
+    breadcrumbCurrentAr: 'التصنيع للغير',
+    detailsButton: 'View Full Details & Photos',
+    detailsButtonAr: 'عرض التفاصيل والصور',
+    formSubject: 'Private Label & OEM Contract Manufacturing Inquiry',
+    formSubjectAr: 'خدمات التصنيع للغير وعقود OEM',
+  };
+  content.markModified('privateLabel');
+
   content.contactPage = {
     ...(content.contactPage?.toObject?.() || {}),
     title: 'Ready to discuss a supply partnership',

@@ -222,6 +222,20 @@ export interface SiteContent {
     cards: ShowcaseCard[];
   };
   privateLabel: {
+    heroEyebrow?: string;
+    heroEyebrowAr?: string;
+    heroTitle?: string;
+    heroTitleAr?: string;
+    heroText?: string;
+    heroTextAr?: string;
+    breadcrumbHome?: string;
+    breadcrumbHomeAr?: string;
+    breadcrumbCurrent?: string;
+    breadcrumbCurrentAr?: string;
+    detailsButton?: string;
+    detailsButtonAr?: string;
+    formSubject?: string;
+    formSubjectAr?: string;
     title: string;
     titleAr: string;
     subtitle: string;

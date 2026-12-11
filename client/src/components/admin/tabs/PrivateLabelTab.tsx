@@ -46,6 +46,54 @@ export default function PrivateLabelTab({
           </button>
         </div>
 
+        <div className="rounded-xl border border-[#eef0f2] p-4 space-y-3">
+          <p className="text-xs font-bold text-[#1f3161]">نصوص صفحة التصنيع للغير</p>
+          {([
+            ['heroEyebrow', 'الشريط العلوي'],
+            ['heroTitle', 'عنوان الصفحة'],
+            ['heroText', 'النص التعريفي'],
+            ['breadcrumbHome', 'مسار التصفح: الرئيسية'],
+            ['breadcrumbCurrent', 'مسار التصفح: الصفحة الحالية'],
+            ['detailsButton', 'زر التفاصيل'],
+            ['formSubject', 'موضوع نموذج الطلب'],
+          ] as const).map(([key, label]) => {
+            const arKey = `${key}Ar` as keyof typeof siteContentData.privateLabel;
+            return (
+              <div key={key} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#3c4653] mb-1">{label} (عربي)</label>
+                  <input
+                    type="text"
+                    dir="rtl"
+                    value={(siteContentData.privateLabel[arKey] as string) || ''}
+                    onChange={(e) =>
+                      setSiteContentData({
+                        ...siteContentData,
+                        privateLabel: { ...siteContentData.privateLabel, [arKey]: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-lg border border-[#e7e8eb] px-3 py-2 text-sm focus:border-[#1f3161] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#3c4653] mb-1">{label} (English)</label>
+                  <input
+                    type="text"
+                    value={(siteContentData.privateLabel[key] as string) || ''}
+                    onChange={(e) =>
+                      setSiteContentData({
+                        ...siteContentData,
+                        privateLabel: { ...siteContentData.privateLabel, [key]: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-lg border border-[#e7e8eb] px-3 py-2 text-sm focus:border-[#1f3161] focus:outline-none"
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold text-[#3c4653] mb-1">عنوان القسم الرئيسي (العربية)</label>

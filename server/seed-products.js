@@ -1,7 +1,10 @@
 /**
- * Demo catalogue built from the packs that actually appear in the reference:
- * twelve pack photographs, extended into families by size and scent the way the
- * reference does, so every card shows a pack that exists.
+ * Demo catalogue built from the packs that actually appear in the reference.
+ *
+ * A pack photograph may serve a family of the same product (regular and
+ * concentrated, or two sizes), and never a different product. Where the reference
+ * has no pack for a product, that product is not in the catalogue: a card showing
+ * someone else's bottle, or a placeholder bottle, is worse than a shorter grid.
  */
 const PACK = {
   p1: '/images/ref/products/p1.png',
@@ -16,16 +19,6 @@ const PACK = {
   p10: '/images/ref/products/p10.png',
   p11: '/images/ref/products/p11.png',
   handwash: '/images/ref/products/handwash.png',
-  // Real product photographs already in the repo, used where the reference has no
-  // crop for that product. One product per photograph unless it is the same family.
-  glass: '/images/products/glass-cleaner.jpg',
-  air: '/images/products/air-freshener.jpg',
-  jerrycan: '/images/products/disinfectant-jerrycan.jpg',
-  car: '/images/products/car-shampoo.jpg',
-  wheel: '/images/products/wheel-cleaner.jpg',
-  laundry: '/images/products/laundry-detergent.jpg',
-  descaler: '/images/products/descaler.jpg',
-  degreaser: '/images/products/industrial-degreaser.jpg',
 };
 
 const base = {
@@ -140,17 +133,6 @@ const products = [
     image: PACK.p2,
   }),
   make({
-    name: 'Power 3 Yellow Liquid Soap', nameAr: 'صابون سائل Power 3 الأصفر',
-    slug: 'power-3-yellow-liquid-soap', category: 'home-care', brand: 'power',
-    description: 'Household dishwashing liquid in the yellow pack, a lemon-scented formula that removes oil and food residue and leaves glassware clear.',
-    descriptionAr: 'سائل غسيل أطباق منزلي بالعبوة الصفراء برائحة الليمون يزيل الزيوت وبقايا الطعام ويترك الأكواب لامعة.',
-    features: ['Lemon scent that lingers lightly', 'Cuts oil without a second wash', 'Leaves no film on glassware', 'Foams well in a sink or bowl'],
-    featuresAr: ['رائحة ليمون خفيفة تدوم', 'يزيل الزيوت من غسلة واحدة', 'لا يترك طبقة على الزجاج', 'رغوة غنية في الحوض أو الوعاء'],
-    specifications: { phLevel: '7.0 - 8.0', dilution: 'Ready to use', color: 'Yellow', fragrance: 'Lemon', density: '1.02 g/cm³' },
-    variants: ['Lemon', 'Orange'], variantsAr: ['ليمون', 'برتقال'],
-    image: PACK.p4,
-  }),
-  make({
     name: 'Power 3 Dishwashing Liquid', nameAr: 'سائل غسيل الأطباق Power 3',
     slug: 'power-3-dishwashing-liquid', category: 'home-care', brand: 'power',
     description: 'Concentrated dishwashing liquid in a trigger pack for the sink side, a little goes a long way on greasy plates and pans.',
@@ -185,27 +167,6 @@ const products = [
     image: PACK.p11,
   }),
   make({
-    name: 'Power 3 Laundry Liquid Soap', nameAr: 'صابون سائل Power 3 للغسيل',
-    slug: 'power-3-laundry-liquid-soap', category: 'laundry-care', brand: 'power',
-    description: 'Liquid soap for hand and machine washing, lifting body oils and dust from everyday cottons while keeping the fabric soft.',
-    descriptionAr: 'صابون سائل للغسيل اليدوي والآلي يزيل زيوت الجسم والأتربة عن القطن اليومي ويحافظ على نعومة القماش.',
-    features: ['Works by hand or in a machine', 'Keeps cottons soft without a separate softener', 'Rinses clear in hard water', 'Fragrance stays through drying'],
-    featuresAr: ['يعمل يدوياً أو في الغسالة', 'يحافظ على نعومة القطن دون منعّم منفصل', 'يُشطف بالكامل في الماء العسر', 'تدوم الرائحة بعد التجفيف'],
-    specifications: { phLevel: '7.5 - 8.5', dilution: 'Ready to use', color: 'White', fragrance: 'Cotton Fresh', density: '1.03 g/cm³' },
-    variants: ['Cotton Fresh', 'Rose', 'Unscented'], variantsAr: ['انتعاش القطن', 'ورد', 'بدون عطر'],
-    image: PACK.laundry,
-  }),
-  make({
-    name: 'Brillant Descaler', nameAr: 'بريليانت مزيل الترسبات',
-    slug: 'brillant-descaler', category: 'laundry-care', brand: 'brillant',
-    description: 'Acid descaler for washing machines, kettles and water lines, dissolving the limescale that dulls fabric and blocks heating elements.',
-    descriptionAr: 'مزيل ترسبات حمضي للغسالات والغلايات وخطوط المياه، يذيب الكلس الذي يبهت القماش ويسد سخانات المياه.',
-    features: ['Dissolves limescale in one cycle', 'Protects the heating element', 'Rinses clean, no residue on fabric', 'Also for kettles and water lines'],
-    featuresAr: ['يذيب الكلس في دورة واحدة', 'يحمي سخان الغسالة', 'يُشطف دون بقايا على القماش', 'للغلايات وخطوط المياه أيضاً'],
-    specifications: { phLevel: '1.5 - 2.5', dilution: '1:10 in the drum', color: 'Clear', fragrance: 'None', density: '1.08 g/cm³' },
-    image: PACK.descaler,
-  }),
-  make({
     name: 'Power 3 Floor Freshener', nameAr: 'معطر أرضيات Power 3',
     slug: 'power-3-floor-freshener', category: 'surface-care', brand: 'power',
     description: 'Antibacterial floor freshener for tiled and hard floors, leaving a clean scent and a surface that dries without streaks.',
@@ -224,18 +185,7 @@ const products = [
     features: ['Streak free on glass and mirrors', 'Cuts fingerprints and light grease', 'No ammonia smell', 'Safe on tinted and coated glass'],
     featuresAr: ['دون خطوط على الزجاج والمرايا', 'يزيل آثار الأصابع والدهون الخفيفة', 'بدون رائحة أمونيا', 'آمن على الزجاج الملون والمطلي'],
     specifications: { phLevel: '8.0 - 9.0', dilution: 'Ready to use', color: 'Blue', fragrance: 'Fresh', density: '1.00 g/cm³' },
-    image: PACK.glass,
-  }),
-  make({
-    name: 'Power 3 Air Freshener Spray', nameAr: 'معطر جو Power 3',
-    slug: 'power-3-air-freshener-spray', category: 'surface-care', brand: 'power',
-    description: 'Air freshener spray for washrooms, corridors and reception areas, with several scents and a fine mist that settles quickly.',
-    descriptionAr: 'معطر جو بالبخاخ للحمامات والممرات والاستقبال، بعدة روائح ورذاذ ناعم يستقر سريعاً.',
-    features: ['Fine mist, no wet surfaces', 'Several scents for different areas', 'Long lasting in closed rooms', 'Trigger pack for spot use'],
-    featuresAr: ['رذاذ ناعم دون بلل الأسطح', 'عدة روائح لتناسب كل مكان', 'ثبات طويل في الأماكن المغلقة', 'عبوة ببخاخ للاستخدام الموضعي'],
-    specifications: { phLevel: '6.5 - 7.5', dilution: 'Ready to use', color: 'Clear', fragrance: 'Multiple', density: '0.99 g/cm³' },
-    variants: ['Royal Orchid', 'Sea Breeze', 'Citrus'], variantsAr: ['أوركيد ملكي', 'نسيم البحر', 'حمضيات'],
-    image: PACK.air,
+    image: PACK.p10,
   }),
   make({
     name: 'Power 3 Clor', nameAr: 'كلور Power 3',
@@ -257,17 +207,7 @@ const products = [
     features: ['Hospital grade at the diluted rate', 'For floors, drains and washroom surfaces', 'Clear dilution chart on the label', 'Bulk pack for facility teams'],
     featuresAr: ['بمستوى المستشفيات عند التخفيف', 'للأرضيات والبالوعات وأسطح الحمامات', 'جدول تخفيف واضح على العبوة', 'عبوة كبيرة لفرق المنشآت'],
     specifications: { phLevel: '12.0 - 13.0', dilution: '1:10 to 1:50', color: 'Clear', fragrance: 'Chlorine', density: '1.10 g/cm³' },
-    image: PACK.jerrycan,
-  }),
-  make({
-    name: 'Brillant Glass and Surface Sanitiser', nameAr: 'بريليانت مطهر الزجاج والأسطح',
-    slug: 'brillant-glass-surface-sanitiser', category: 'disinfection-hygiene', brand: 'brillant',
-    description: 'Spray sanitiser for glass and hard surfaces in food preparation and clinical areas, leaving no film behind.',
-    descriptionAr: 'بخاخ مطهر للزجاج والأسطح الصلبة في مناطق تحضير الطعام والعيادات، لا يترك أي طبقة.',
-    features: ['Food area safe at the label rate', 'No film on stainless or glass', 'Fast contact time', 'Fits routine cleaning rounds'],
-    featuresAr: ['آمن في مناطق الطعام بالمعدل الموصى به', 'لا يترك طبقة على الاستانلس أو الزجاج', 'زمن تلامس قصير', 'مناسب لجولات النظافة اليومية'],
-    specifications: { phLevel: '7.0 - 8.0', dilution: 'Ready to use', color: 'Blue', fragrance: 'Fresh', density: '1.00 g/cm³' },
-    image: PACK.p10,
+    image: PACK.p8,
   }),
   make({
     name: 'Power 3 Concentrated Dishwashing Liquid', nameAr: 'سائل غسيل الأطباق المركز Power 3',
@@ -305,41 +245,6 @@ const products = [
     image: PACK.handwash,
   }),
   make({
-    name: 'Floor Care Concentrate', nameAr: 'مركز العناية بالأرضيات',
-    slug: 'floor-care-concentrate', category: 'soap-noodles', brand: 'essamco',
-    description: 'Concentrated floor care base for repackaging or diluting, with a neutral scent that accepts your own fragrance.',
-    descriptionAr: 'قاعدة مركزة للعناية بالأرضيات لإعادة التعبئة أو التخفيف، برائحة متعادلة تقبل عطرك الخاص.',
-    features: ['Repack or dilute', 'Accepts your own fragrance', 'No streak on sealed floors', 'Supplied in 20 L drums'],
-    featuresAr: ['إعادة تعبئة أو تخفيف', 'يقبل العطر الخاص بك', 'دون خطوط على الأرضيات المعالجة', 'يُورد في براميل ٢٠ لتر'],
-    specifications: { phLevel: '7.0 - 8.0', dilution: '1:20 to 1:60', color: 'Pale', fragrance: 'Unscented', density: '1.01 g/cm³' },
-    packSizes: ['20 L', '200 L'],
-    image: PACK.p3,
-  }),
-  make({
-    name: 'Liquid Soap Base', nameAr: 'قاعدة الصابون السائل',
-    slug: 'liquid-soap-base', category: 'soap-noodles', brand: 'essamco',
-    description: 'Clear liquid soap base for hand wash and dish lines, ready for thickening, colour and fragrance at your plant.',
-    descriptionAr: 'قاعدة صابون سائل شفافة لخطوط غسيل اليدين والأطباق، جاهزة للتكثيف واللون والعطر في مصنعك.',
-    features: ['Clear base, easy to colour', 'Thickens with standard salt curve', 'Consistent viscosity batch to batch', '20 L drum supply'],
-    featuresAr: ['قاعدة شفافة سهلة التلوين', 'تتكاثف بمنحنى الملح المعتاد', 'لزوجة ثابتة من دفعة لأخرى', 'توريد براميل ٢٠ لتر'],
-    specifications: { phLevel: '7.5 - 8.5', dilution: 'For manufacturing', color: 'Clear', fragrance: 'Unscented', density: '1.03 g/cm³' },
-    packSizes: ['20 L', '200 L'],
-    image: PACK.p2,
-  }),
-
-  // CAR CARE
-  make({
-    name: 'Power 3 Industrial Degreaser', nameAr: 'باور 3 مزيل شحوم صناعي',
-    slug: 'power-3-industrial-degreaser', category: 'disinfection-hygiene', brand: 'power',
-    description: 'Heavy duty alkaline degreaser for workshop floors, engine bays and kitchen canopies, cutting baked-on oil at low dilution.',
-    descriptionAr: 'مزيل شحوم قلوي شديد القوة لأرضيات الورش وحجرات المحركات وشفاطات المطابخ، يذيب الزيوت المحروقة بتركيز منخفض.',
-    features: ['Cuts baked-on oil at 1:20', 'Works in hard water', 'Safe on concrete and steel', 'Low foam for scrubber driers'],
-    featuresAr: ['يذيب الزيت المحروق عند ١:٢٠', 'يعمل في الماء العسر', 'آمن على الخرسانة والصلب', 'رغوة منخفضة لماكينات التنظيف'],
-    specifications: { phLevel: '12.0 - 13.0', dilution: '1:20 for floors', color: 'Amber', fragrance: 'Low', density: '1.10 g/cm³' },
-    packSizes: ['4 L', '20 L', '200 L'],
-    image: PACK.degreaser,
-  }),
-  make({
     name: 'Power 3 Car Shampoo', nameAr: 'شامبو سيارات Power 3',
     slug: 'power-3-car-shampoo', category: 'car-care', brand: 'power',
     description: 'High foam car shampoo that lifts road film without stripping wax, leaving a slick finish that makes the next wash easier.',
@@ -347,17 +252,7 @@ const products = [
     features: ['Thick clinging foam lifts dirt before the mitt', 'Wax and sealant safe', 'Works in hard water', 'Rinses clear without spots'],
     featuresAr: ['رغوة كثيفة تفكك الأتربة قبل الإسفنجة', 'آمن على الشمع وطبقات الحماية', 'يعمل في المياه العسرة', 'يُشطف دون آثار مياه'],
     specifications: { phLevel: '7.5 - 8.5', dilution: '1:50 hand wash / 1:100 foam lance', color: 'Green', fragrance: 'Fresh Citrus', density: '1.03 g/cm³' },
-    image: PACK.car, isFeatured: true,
-  }),
-  make({
-    name: 'Power 3 Tyre and Trim Dressing', nameAr: 'باور 3 ملمع الإطارات والبلاستيك',
-    slug: 'power-3-tyre-trim-dressing', category: 'car-care', brand: 'power',
-    description: 'Spray dressing for tyres and exterior trim, restoring a deep satin finish that holds through rain and dust.',
-    descriptionAr: 'بخاخ تلميع للإطارات والبلاستيك الخارجي يعيد لمسة ساتان عميقة تصمد أمام المطر والأتربة.',
-    features: ['Satin finish, not greasy', 'Holds through rain and dust', 'Spray pack for quick application', 'Safe on rubber and unpainted trim'],
-    featuresAr: ['لمسة ساتان غير دهنية', 'تصمد أمام المطر والأتربة', 'عبوة بخاخ لتطبيق سريع', 'آمن على المطاط والبلاستيك غير المدهون'],
-    specifications: { phLevel: '6.5 - 7.5', dilution: 'Ready to use', color: 'Clear', fragrance: 'Low', density: '0.95 g/cm³' },
-    image: PACK.p6,
+    image: PACK.p4, isFeatured: true,
   }),
   make({
     name: 'Power 3 Wheel and Bug Remover', nameAr: 'باور 3 مزيل أتربة العجلات والحشرات',
@@ -367,7 +262,7 @@ const products = [
     features: ['Softens brake dust in a minute', 'Dissolves bug residue from the bumper', 'Trigger pack for spot work', 'Rinses without staining'],
     featuresAr: ['يلين غبار الفرامل في دقيقة', 'يذيب بقايا الحشرات عن الصادم', 'عبوة ببخاخ للعمل الموضعي', 'يُشطف دون تلطيخ'],
     specifications: { phLevel: '8.0 - 9.0', dilution: 'Ready to use', color: 'Green', fragrance: 'Citrus', density: '1.01 g/cm³' },
-    image: PACK.wheel,
+    image: PACK.p6,
   }),
   make({
     name: 'Power 3 Concentrated Car Wash', nameAr: 'باور 3 شامبو سيارات مركز',
@@ -378,7 +273,7 @@ const products = [
     featuresAr: ['يُجرع عبر ماكينة الرغوة', 'برميل واحد يكفي وردية كاملة', 'يزيل طبقات الطريق عند ١:١٠٠', 'بقايا رغوة منخفضة في الحوض'],
     specifications: { phLevel: '7.5 - 8.5', dilution: '1:100 in a foam lance', color: 'Green', fragrance: 'Fresh', density: '1.04 g/cm³' },
     packSizes: ['20 L', '200 L'],
-    image: PACK.car,
+    image: PACK.p4,
   }),
 ];
 

@@ -40,6 +40,9 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
     });
   }, []);
 
+  const pl = siteContent?.privateLabel as Record<string, string> | undefined;
+  const t = (en?: string, ar?: string) => (isAr ? ar || en || '' : en || '');
+
   const defaultCards: ShowcaseCard[] = [
     {
       slug: 'custom-formulation',
@@ -139,24 +142,22 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
             {/* Breadcrumb */}
             <nav className="mb-6 inline-flex h-11 items-center gap-2 rounded-full bg-[#1f3161] px-5 text-[13px] text-white">
               <Link href={`/${currentLang}`} className="text-white/80 hover:text-white transition-colors">
-                {isAr ? 'الرئيسية' : 'Home'}
+                {t(pl?.breadcrumbHome, pl?.breadcrumbHomeAr)}
               </Link>
               <ChevronRight className={`w-4 h-4 text-white/60 ${isAr ? 'rotate-180' : ''}`} />
-              <span className="font-semibold">{isAr ? 'التصنيع للغير' : 'Private Label & OEM'}</span>
+              <span className="font-semibold">{t(pl?.breadcrumbCurrent, pl?.breadcrumbCurrentAr)}</span>
             </nav>
 
             <div className="max-w-3xl text-start">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef3f2] text-[#1f3161] border border-[#dbe4e8] text-xs font-bold mb-3.5">
                 <Factory className="w-4 h-4 text-[#1f3161]" />
-                <span>{isAr ? 'تصنيع كيميائي وتعبئة وتغليف OEM' : 'Contract Chemical Manufacturing & OEM Bottling'}</span>
+                <span>{t(pl?.heroEyebrow, pl?.heroEyebrowAr)}</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171a1e] tracking-tight leading-tight">
-                {isAr ? 'خدمات التصنيع لحساب الغير (Private Label)' : 'Private Label & Contract Chemical Manufacturing'}
+                {t(pl?.heroTitle, pl?.heroTitleAr)}
               </h1>
               <p className="mt-4 text-sm sm:text-base text-[#3c4653] leading-relaxed font-normal">
-                {isAr
-                  ? 'من التركيبة الكيميائية الدقيقة وحتى العبوة النهائية الجاهزة للرف، نضع خبراتنا ومصانعنا الحديثة ومختبراتنا في خدمة خط إنتاجك وعلامتك التجارية.'
-                  : 'From chemical formulation and fragrance design to automated bottling and packaging, we bring our certified industrial production standards to your brand.'}
+                {t(pl?.heroText, pl?.heroTextAr)}
               </p>
             </div>
           </div>
@@ -224,7 +225,7 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
                         href={`/${currentLang}/private-label/${card.slug}`}
                         className="w-full py-3 rounded-full bg-[#1f3161] hover:bg-[#182747] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all cursor-pointer"
                       >
-                        <span>{isAr ? 'عرض التفاصيل والصور' : 'View Full Details & Photos'}</span>
+                        <span>{t(pl?.detailsButton, pl?.detailsButtonAr)}</span>
                         <ArrowIcon className="w-4 h-4" />
                       </Link>
                     </div>
@@ -238,7 +239,7 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
         {/* Inquiry / Quote Request Form Section */}
         <section className="py-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ServiceQuoteForm
-            defaultSubject={isAr ? 'خدمات التصنيع للغير وعقود OEM' : 'Private Label & OEM Contract Manufacturing Inquiry'}
+            defaultSubject={t(pl?.formSubject, pl?.formSubjectAr)}
             itemType="privateLabel"
           />
         </section>

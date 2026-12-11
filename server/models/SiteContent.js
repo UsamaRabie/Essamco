@@ -377,6 +377,21 @@ const siteContentSchema = new mongoose.Schema(
     privateLabel: {
       title: { type: String, default: 'Private Label' },
       titleAr: { type: String, default: 'التصنيع للغير' },
+      heroEyebrow: { type: String, default: 'Contract Chemical Manufacturing & OEM Bottling' },
+      heroEyebrowAr: { type: String, default: 'تصنيع كيميائي وتعبئة وتغليف OEM' },
+      heroTitle: { type: String, default: 'Private Label & Contract Chemical Manufacturing' },
+      heroTitleAr: { type: String, default: 'خدمات التصنيع لحساب الغير (Private Label)' },
+      heroText: { type: String, default: 'From chemical formulation and fragrance design to automated bottling and packaging, we bring our certified industrial production standards to your brand.' },
+      heroTextAr: { type: String, default: 'من التركيبة الكيميائية الدقيقة وحتى العبوة النهائية الجاهزة للرف، نضع خبراتنا ومصانعنا الحديثة ومختبراتنا في خدمة خط إنتاجك وعلامتك التجارية.' },
+      breadcrumbHome: { type: String, default: 'Home' },
+      breadcrumbHomeAr: { type: String, default: 'الرئيسية' },
+      breadcrumbCurrent: { type: String, default: 'Private Label & OEM' },
+      breadcrumbCurrentAr: { type: String, default: 'التصنيع للغير' },
+      detailsButton: { type: String, default: 'View Full Details & Photos' },
+      detailsButtonAr: { type: String, default: 'عرض التفاصيل والصور' },
+      formSubject: { type: String, default: 'Private Label & OEM Contract Manufacturing Inquiry' },
+      formSubjectAr: { type: String, default: 'خدمات التصنيع للغير وعقود OEM' },
+
       subtitle: {
         type: String,
         default: 'From formulation to final packaging, we bring the same manufacturing standards to your private label line.',
