@@ -8,6 +8,24 @@ returns, so start the servers and take captures inside the same call.
 Seeded admin `admin@essamco.com` / `Essamco@2026`. Capture helper `client/one.mjs`,
 batch helper `client/batch.mjs` / `batch2.mjs`. Downscale before reading.
 
+## Done (latest)
+- a4bcc87: uploads work without Cloudinary (server/uploads + /uploads), ImageField
+  dashboard component, About image is a slot, public content images use plain img.
+- d7d715a: seed.js products, Arabic admin errors, framed detail pack, hero photo,
+  home-care tile, 64-char card descriptions.
+
+## Next
+1. Content audit page by page (EN+AR): list every visible string/image with its
+   current source; move hardcoded ones into siteContent seeded with today's text.
+   Known hardcoded: nav+footer logo, ISO seals (home+About), stats band labels,
+   Why Choose Us bullets, CTA banner, footer columns, product-detail labels,
+   fallback card arrays in private-label/retail components.
+2. Reuse ImageField in every admin image slot (HeroTab, RetailTab,
+   PrivateLabelTab, InstitutionalTab, CategoriesTab, ProductCrudModal, BrandModal).
+3. Report-8 leftovers: About principles tint -> stronger mint (bg #e6f1ed);
+   contact messages share the quote inbox (say so in the admin copy).
+4. Deploy: blocked on a Mongo URI; parent deciding (free Atlas cluster vs his URI).
+
 ## Done
 - Security block, Home rebuild, products index + detail, variants, product extras.
 - Seed rewrite: 15 products on the 12 real reference packs, families only.
