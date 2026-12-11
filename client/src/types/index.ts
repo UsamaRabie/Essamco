@@ -133,7 +133,9 @@ export interface BrandItem {
   name: string;
   nameAr: string;
   slug?: string;
-  image: string;
+  /** The Brand collection stores the mark as `logo`; site content uses `image`. */
+  logo?: string;
+  image?: string;
 }
 
 export interface SiteSeo {

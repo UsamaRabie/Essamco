@@ -35,7 +35,7 @@ export function ShowcaseBrands({ content }: Props) {
             {brands.map((brand) => (
               <div key={brand.name} className="flex items-center justify-center">
                 <img
-                  src={brand.image}
+                  src={brand.logo || brand.image || ''}
                   alt={isAr ? brand.nameAr || brand.name : brand.name}
                   className="h-14 w-auto max-w-[190px] object-contain opacity-95 transition-all duration-500 hover:opacity-100 hover:scale-105 sm:h-24"
                 />

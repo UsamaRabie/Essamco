@@ -373,7 +373,7 @@ export default function SiteContentTab({
 
               <div className="relative h-20 w-full rounded-xl bg-white border border-[#e7e8eb] flex items-center justify-center p-2">
                 <Image
-                  src={brand.image}
+                  src={brand.logo || brand.image || '/images/ref/brands/brillant.jpg'}
                   alt={brand.name}
                   width={120}
                   height={40}

@@ -929,7 +929,7 @@ export default function AdminPage() {
   // --- Brands CRUD ---
   const handleCreateBrand = async () => {
     if (!siteContentData || !token) return;
-    if (!brandForm.name.trim() || !brandForm.image.trim()) {
+    if (!brandForm.name.trim() || !(brandForm.image || '').trim()) {
       showToast('اسم العلامة التجارية وصورتها مطلوبان', 'error');
       return;
     }
