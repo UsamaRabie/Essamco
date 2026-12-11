@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { submitInquiry, fetchSiteContent } from '../lib/api';
 import { SiteContent } from '../types';
-import { X, Send, CheckCircle2, ShieldAlert, Beaker, Building, Mail, Phone, User } from 'lucide-react';
+import { X, Send, CheckCircle2, ShieldAlert, Beaker, Building, Mail, Phone, User, ChevronDown } from 'lucide-react';
 
 interface QuoteProduct {
   id?: string;
@@ -43,6 +43,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [sectorOpen, setSectorOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -60,6 +61,11 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
     e.preventDefault();
     setSubmitting(true);
     setErrorMessage('');
+    if (!formData.sector) {
+      setSubmitting(false);
+      setErrorMessage(isAr ? 'يرجى اختيار قطاع التطبيق.' : 'Please choose the application sector.');
+      return;
+    }
 
     const productName = product ? (language === 'ar' ? product.nameAr || product.name : product.name) : '';
     const res = await submitInquiry({
@@ -254,21 +260,48 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                   <label className="block text-xs font-bold text-[#3c4653] mb-1">
                     {q(content?.sectorLabel || 'Application Sector', content?.sectorLabelAr || '')}
                   </label>
-                  <select
-                    required
-                    value={formData.sector}
-                    onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
-                    className="w-full px-3 py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none font-medium transition-all"
-                  >
-                    <option value="" disabled>
-                      {q(content?.sectorPlaceholder || 'Select the application sector', content?.sectorPlaceholderAr || '')}
-                    </option>
-                    {sectors.map((s) => (
-                      <option key={s.value} value={s.value}>
-                        {q(s.label, s.labelAr || '')}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setSectorOpen((v) => !v)}
+                      aria-haspopup="listbox"
+                      aria-expanded={sectorOpen}
+                      className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#e7e8eb] bg-[#fafaf8] px-3 py-2.5 text-start text-xs font-medium transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    >
+                      <span className={formData.sector ? '' : 'text-[#9ba0a6]'}>
+                        {formData.sector
+                          ? q(
+                              sectors.find((x) => x.value === formData.sector)?.label || formData.sector,
+                              sectors.find((x) => x.value === formData.sector)?.labelAr || ''
+                            )
+                          : q(content?.sectorPlaceholder || 'Select the application sector', content?.sectorPlaceholderAr || '')}
+                      </span>
+                      <ChevronDown className={`h-4 w-4 shrink-0 text-[#9ba0a6] transition-transform ${sectorOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {sectorOpen && (
+                      <ul
+                        role="listbox"
+                        className="absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-[#e7e8eb] bg-white py-1 shadow-[0_18px_36px_rgba(16,24,40,0.14)]"
+                      >
+                        {sectors.map((sec) => (
+                          <li key={sec.value} role="option" aria-selected={formData.sector === sec.value}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setFormData({ ...formData, sector: sec.value });
+                                setSectorOpen(false);
+                              }}
+                              className={`block w-full px-3 py-2 text-start text-xs transition-colors hover:bg-[#eef3f2] ${
+                                formData.sector === sec.value ? 'bg-[#eef3f2] font-bold text-[#1f3161]' : 'text-[#3c4653]'
+                              }`}
+                            >
+                              {q(sec.label, sec.labelAr || '')}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
               </div>
 

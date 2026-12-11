@@ -289,6 +289,17 @@ export interface SiteContent {
     logoAltAr?: string;
     seals?: { image: string; alt?: string; altAr?: string }[];
   };
+  navSettings?: {
+    home?: string; homeAr?: string;
+    products?: string; productsAr?: string;
+    about?: string; aboutAr?: string;
+    contact?: string; contactAr?: string;
+    more?: string; moreAr?: string;
+    careers?: string; careersAr?: string;
+    faq?: string; faqAr?: string;
+    blog?: string; blogAr?: string;
+    quote?: string; quoteAr?: string;
+  };
   footerSettings: {
     tagline: string;
     taglineAr: string;
