@@ -7,18 +7,17 @@
  * someone else's bottle, or a placeholder bottle, is worse than a shorter grid.
  */
 const PACK = {
-  p1: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959386/essamco/sevzgcv9avx2cnm3rrgh.jpg',
-  p2: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959387/essamco/fcetcygnvivsqoyvdrwa.jpg',
-  p3: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959388/essamco/czgp7kgrndoh8axwnqed.jpg',
-  p4: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959389/essamco/agdxgqtzttfzv1pwig8r.jpg',
-  p5: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959390/essamco/qsgozvqrrdf94gpd9iqp.jpg',
-  p6: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959391/essamco/rnss6me6zthi7xtieg92.jpg',
-  p7: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959392/essamco/wilco7qzldj5zfalhyzl.jpg',
-  p8: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959394/essamco/ugioxtvrwtvscnozqvlm.jpg',
-  p9: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959395/essamco/tb2hmjslukvw41o2lkzy.jpg',
-  p10: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959395/essamco/vpmnw7siurvkvryeyaga.jpg',
-  p11: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959396/essamco/zmle1gwaalqxra4ekd7x.jpg',
-  handwash: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957461/lsj6wfilajhyyv41iiwx.png',
+  p1: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960299/essamco/kunmcopoo8ijf1yy2bls.jpg',
+  p2: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960299/essamco/zpsc71ssmqxs1unwhyhm.jpg',
+  p3: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960300/essamco/pkzbjn0nhr1il6popfva.jpg',
+  p4: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960301/essamco/bymip8sa6qvptalv270x.jpg',
+  p5: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960301/essamco/ajdnt5jo71n7beh51mot.jpg',
+  p6: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960302/essamco/cfrjln4wquslvxvnlpwt.jpg',
+  p7: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960302/essamco/pm74e8krtknvy4rajbrj.jpg',
+  p8: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960303/essamco/beuw6rijxxyjv5vczegy.jpg',
+  p9: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960303/essamco/sbksvkzpicthdwwmdsks.jpg',
+  p10: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960304/essamco/rtibcw7rrvlwnybewoxj.jpg',
+  p11: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796960304/essamco/zybsqju52q9z8gytexqq.jpg',
 };
 
 const base = {
@@ -109,7 +108,6 @@ const SHORT = {
   'power-3-clor-disinfectant': { en: 'Hospital grade disinfectant', ar: 'مطهر بدرجة المستشفيات' },
   'power-3-concentrated-dishwashing': { en: 'Cuts grease in one soak', ar: 'يذيب الدهون بنقعة واحدة' },
   'soap-noodles-base': { en: 'Soap noodles for private label', ar: 'نودلز صابون للعلامات الخاصة' },
-  'semi-finished-liquid-concentrate': { en: 'Bulk concentrate to dilute', ar: 'مركز سائل للتخفيف' },
   'power-3-car-shampoo': { en: 'High foam car shampoo', ar: 'شامبو عالي الرغوة' },
   'power-3-wheel-bug-remover': { en: 'Lifts brake dust and bug marks', ar: 'يزيل أتربة الفرامل والحشرات' },
   'power-3-concentrated-car-wash': { en: 'Concentrated car wash', ar: 'شامبو مركز للسيارات' },
@@ -257,17 +255,6 @@ const products = [
     specifications: { phLevel: '9.5 - 10.5', dilution: 'For manufacturing', color: 'Pale Cream', fragrance: 'Unscented', density: '0.90 g/cm³' },
     packSizes: ['25 kg sack', '1 tonne'],
     image: PACK.p7,
-  }),
-  make({
-    name: 'Semi Finished Liquid Concentrate', nameAr: 'مركز سائل نصف مصنّع',
-    slug: 'semi-finished-liquid-concentrate', category: 'soap-noodles', brand: 'essamco',
-    description: 'Concentrated base for diluting into finished household liquids under your own brand, supplied in drums.',
-    descriptionAr: 'قاعدة مركزة تُخفف إلى سوائل منزلية نهائية بعلامتك التجارية، تُورد في براميل.',
-    features: ['Dilute to your own strength', 'Neutral colour so your dye decides the finish', 'Stable in storage for twelve months', '20 L and 200 L supply'],
-    featuresAr: ['يُخفف حسب القوة المطلوبة', 'لون متعادل ليتحكم صبغك في النتيجة', 'ثابت في التخزين لاثني عشر شهراً', 'توريد ٢٠ لتر و٢٠٠ لتر'],
-    specifications: { phLevel: '7.5 - 8.5', dilution: '1:5 to 1:15', color: 'Pale', fragrance: 'Unscented', density: '1.04 g/cm³' },
-    packSizes: ['20 L', '200 L'],
-    image: PACK.handwash,
   }),
   make({
     name: 'Power 3 Car Shampoo', nameAr: 'شامبو سيارات Power 3',

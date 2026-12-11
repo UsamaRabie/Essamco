@@ -148,17 +148,20 @@ export default function ProductDetailPage() {
             <span className="font-semibold text-white">{name}</span>
           </nav>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] lg:gap-10">
             <Reveal>
-              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[24px] bg-[#f7f7f6] p-10 ring-1 ring-[#e7e8eb]">
-                {/* Shown at close to its own pixel size so it stays sharp, with the
-                    whole pack in frame and air around it. The source is 322x243, so
-                    scaling it to fill a large panel only produced a blurred crop. */}
-                <img
-                  src={product.image}
-                  alt={name}
-                  className="max-h-[230px] w-auto max-w-full select-none object-contain"
-                />
+              {/* The panel is the pack's own frame: it takes the image's aspect ratio and
+                  hugs it, so there is no empty box around a small bottle. The pack is never
+                  drawn larger than its pixels (sources are 155-322 wide). */}
+              <div className="flex justify-center">
+                <div className="flex w-fit max-w-full items-center justify-center rounded-[24px] bg-[#f7f7f6] p-6 ring-1 ring-[#e7e8eb]">
+                  <img
+                    src={product.image}
+                    alt={name}
+                    className="block h-auto w-auto max-w-full select-none object-contain"
+                    style={{ maxWidth: 'min(100%, 340px)' }}
+                  />
+                </div>
               </div>
             </Reveal>
 
