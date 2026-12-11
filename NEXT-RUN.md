@@ -9,6 +9,20 @@ Seeded admin `admin@essamco.com` / `Essamco@2026`. Capture helper `client/one.mj
 batch helper `client/batch.mjs` / `batch2.mjs`. Downscale before reading.
 
 ## Done (latest)
+- e27806d: upload supports unsigned preset, signed, and local dev fallback;
+  CLOUDINARY_CLOUD_NAME=dlmuy21ih in server/.env; institutional cards are three
+  distinct photos.
+- 8f8ac7b: real brand marks, clean retail/institutional photos, Next image cache
+  trap noted (rm -rf client/.next/cache/images after replacing a file in place).
+
+## Cloudinary state
+- Cloud name: dlmuy21ih (from the portfolio's public delivery URLs).
+- Vault item "Cloudinary (usama.rabie.dev)" is a CONSOLE LOGIN (email+password),
+  not an API key/secret. Files at /home/sandbox/.vault/cloudinary-usama-rabie-dev-68844e/
+  (workspace box). Do not open the console without parent approval.
+- Blocked on: API key+secret, or an unsigned upload preset name.
+
+## Next
 - a4bcc87: uploads work without Cloudinary (server/uploads + /uploads), ImageField
   dashboard component, About image is a slot, public content images use plain img.
 - d7d715a: seed.js products, Arabic admin errors, framed detail pack, hero photo,
