@@ -584,3 +584,11 @@ input[name="phone"] {
     animation: none;
   }
 }
+
+/* A printed or exported page must show every block in its final place, even
+   though the reveal transform is set inline by script. */
+@media print {
+  [data-reveal] {
+    transform: none !important;
+  }
+}

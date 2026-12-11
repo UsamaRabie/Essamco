@@ -53,24 +53,50 @@ export function Reveal({
       setShown(true);
       return;
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setShown(true);
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
-    );
-    io.observe(el);
-    // Safety net: content must never stay displaced because an observer did not
-    // fire (print, snapshot tools, a browser that reflows late).
-    const fallback = window.setTimeout(() => setShown(true), 1200);
+    let io: IntersectionObserver | null = null;
+    const observe = () => {
+      if (io) return;
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setShown(true);
+              if (io) io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+      );
+      io.observe(el);
+    };
+
+    // Wait until the page stops changing height before watching the block.
+    // The page is briefly short while the images settle, and an observer created
+    // during that moment reports blocks far down as visible, which revealed the
+    // whole page at once so nothing animated when the reader actually reached it.
+    let lastH = -1;
+    let stable = 0;
+    let raf = 0;
+    const settle = () => {
+      const h = document.documentElement.scrollHeight;
+      if (h === lastH) stable += 1;
+      else { lastH = h; stable = 0; }
+      if (stable >= 4) { observe(); return; }
+      raf = requestAnimationFrame(settle);
+    };
+    raf = requestAnimationFrame(settle);
+
+    // Safety net, checked when it fires: a block that is on screen and still
+    // hidden (print, snapshot tools, a browser that reflows late) is shown.
+    const fallback = window.setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) setShown(true);
+    }, 2500);
+
     return () => {
       window.clearTimeout(fallback);
-      io.disconnect();
+      cancelAnimationFrame(raf);
+      if (io) io.disconnect();
     };
   }, [animate]);
 
@@ -89,6 +115,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
+      data-reveal=""
       className={className}
       style={{
         transform: shown ? 'none' : `translate3d(${offset}px, 0, 0)`,
