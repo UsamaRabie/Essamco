@@ -1,5 +1,25 @@
 const cloudinary = require('../config/cloudinary');
 const { validateImageBuffer } = require('../utils/sanitize');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+// Cloudinary is optional. Without credentials the admin must still be able to
+// replace a photograph, so uploads are written to server/uploads and served from
+// /uploads. Whichever store is used, the response shape is the same.
+const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
+const cloudinaryReady = Boolean(
+  process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET
+);
+
+function saveLocally(buffer, format, req) {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const ext = format === 'jpeg' ? 'jpg' : format;
+  const name = `${Date.now().toString(36)}-${crypto.randomBytes(8).toString('hex')}.${ext}`;
+  fs.writeFileSync(path.join(UPLOAD_DIR, name), buffer);
+  const base = process.env.PUBLIC_API_URL || `${req.protocol}://${req.get('host')}`;
+  return { url: `${base}/uploads/${name}`, public_id: name, format: ext, bytes: buffer.length };
+}
 
 // @desc    Upload image to Cloudinary (Protected Admin, strictly validated)
 // @route   POST /api/upload
@@ -19,6 +39,11 @@ exports.uploadImage = async (req, res) => {
         success: false,
         message: 'Invalid image format. Only authentic JPEG, PNG, and WEBP files are permitted.',
       });
+    }
+
+    if (!cloudinaryReady) {
+      const saved = saveLocally(req.file.buffer, detectedFormat, req);
+      return res.status(200).json({ success: true, ...saved, storage: 'local' });
     }
 
     // 2. Upload to Cloudinary with secure constraints
@@ -48,6 +73,7 @@ exports.uploadImage = async (req, res) => {
           public_id: result.public_id,
           format: result.format,
           bytes: result.bytes,
+          storage: 'cloudinary',
         });
       }
     );

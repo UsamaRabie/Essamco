@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const helmet = require('helmet');
 const mongoSanitize = require('express-mongo-sanitize');
@@ -104,6 +105,18 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // 7. General API Rate Limiting
+// Admin uploads (when Cloudinary is not configured) are served from disk.
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, 'uploads'), {
+    maxAge: '7d',
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    },
+  })
+);
+
 app.use('/api', apiLimiter);
 
 // Health Check Endpoint (safe disclosure)

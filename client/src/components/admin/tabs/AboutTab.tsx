@@ -3,6 +3,7 @@
 import React from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { SiteContent } from '../../../types';
+import { ImageField } from '../ImageField';
 
 interface AboutTabProps {
   siteContentData: SiteContent;
@@ -78,7 +79,13 @@ export default function AboutTab({ siteContentData, setSiteContentData }: AboutT
           {field('النص التعريفي (العربية)', about.introAr, (v) => set({ introAr: v }), { ar: true, area: true })}
           {field('Intro (English)', about.intro, (v) => set({ intro: v }), { area: true })}
         </div>
-        {field('صورة الصفحة (رابط)', about.image, (v) => set({ image: v }))}
+        <ImageField
+          label="صورة صفحة من نحن"
+          value={about.image || ''}
+          onChange={(v) => set({ image: v })}
+          fallback="/images/facilities/factory-tanks.jpg"
+          hint="تُستخدم في رأس صفحة من نحن على الموقع بالعربية والإنجليزية."
+        />
 
         <div className="pt-2 border-t border-[#eef0f2]">
           <h4 className="text-xs font-bold text-[#1f3161] uppercase tracking-wider mb-3">الرؤية والرسالة</h4>

@@ -53,13 +53,12 @@ export default function LocalizedAbout({ params }: PageProps) {
           <div className="section-inner">
             <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#dfe7ea]">
               <div className="absolute inset-0">
-                <Image
+                {/* A plain img, so a URL the admin pasted or uploaded from the
+                    dashboard renders whatever host it lives on. */}
+                <img
                   src={about?.image || '/images/facilities/factory-tanks.jpg'}
                   alt={t(about?.title, about?.titleAr)}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 1296px"
-                  className="object-cover object-center"
-                  priority
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
               <div className="absolute inset-0 about-wash" />
