@@ -40,6 +40,11 @@ batch helper `client/batch.mjs` / `batch2.mjs`. Downscale before reading.
   home-care tile, 64-char card descriptions.
 
 ## Next
+0a. Hero scrims done (804436f). Do not go back to a flat wash: the rule is a
+   graduated scrim, opaque behind copy, zero before the subject, and the test is
+   that every line reads at 1440.
+0b. Quote modal is English only (GeneralQuoteModal.tsx: field labels and the
+   sector options are hardcoded). First item of the copy audit.
 0. Why Choose Us image (489x660 drawn at 1240) and the copy audit.
    Source ceiling: no photograph above ~900px exists anywhere; the reference is
    1280x720 and images/facilities are 50-110px thumbnails. Do not fake-upscale.
