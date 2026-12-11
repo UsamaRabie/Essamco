@@ -228,7 +228,7 @@ export default function ProductCatalogPage({ params }: PageProps) {
                         {prod.packSizes && prod.packSizes.length > 0 && (
                           <div className="mt-3 flex flex-wrap gap-1.5">
                             {prod.packSizes.slice(0, 2).map((ps, i) => (
-                              <span key={i} className="px-2 py-0.5 rounded-md bg-[#f4f5f6] text-[#3c4653] text-[10px] font-semibold">
+                              <span key={i} dir="ltr" className="px-2 py-0.5 rounded-md bg-[#f4f5f6] text-[#3c4653] text-[10px] font-semibold">
                                 {ps}
                               </span>
                             ))}

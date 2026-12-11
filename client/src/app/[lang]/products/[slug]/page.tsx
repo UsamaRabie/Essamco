@@ -200,11 +200,11 @@ export default function ProductDetailPage({ params }: PageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
                       <span className="text-[#6b7480]">{isAr ? 'الرقم الهيدروجيني (pH):' : 'pH Level:'}</span>
-                      <span className="font-bold text-[#171a1e]">{product.specifications.phLevel || '7.0 - 8.0'}</span>
+                      <span dir="ltr" className="font-bold text-[#171a1e]">{product.specifications.phLevel || '7.0 - 8.0'}</span>
                     </div>
                     <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
                       <span className="text-[#6b7480]">{isAr ? 'نسبة التخفيف الموصى بها:' : 'Dilution Ratio:'}</span>
-                      <span className="font-bold text-[#171a1e]">{product.specifications.dilution || '1:10 - 1:50'}</span>
+                      <span dir="ltr" className="font-bold text-[#171a1e]">{product.specifications.dilution || '1:10 - 1:50'}</span>
                     </div>
                     <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
                       <span className="text-[#6b7480]">{isAr ? 'المظهر واللون:' : 'Color:'}</span>
@@ -229,6 +229,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     {product.packSizes.map((size, idx) => (
                       <span
                         key={idx}
+                        dir="ltr"
                         className="px-3 py-1 rounded-xl bg-[#f4f5f6] border border-[#e7e8eb] text-xs font-bold text-[#171a1e]"
                       >
                         {size}
