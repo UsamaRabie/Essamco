@@ -49,6 +49,7 @@ import {
 
 // Admin Components
 import { AdminTab, SidebarItem, ConfirmModalState, ToastState } from '../../components/admin/types';
+import { arMessage } from '../../lib/adminMessages';
 import AdminLogin from '../../components/admin/AdminLogin';
 import Sidebar from '../../components/admin/Sidebar';
 import TopHeader from '../../components/admin/TopHeader';
@@ -174,7 +175,7 @@ export default function AdminPage() {
     subtitleAr: '',
     badge: '',
     badgeAr: '',
-    image: '/images/showcase/hero_scientist_clean.png',
+    image: '/images/ref/hero/plant.jpg',
     primaryBtnText: 'Explore Our Products',
     primaryBtnTextAr: 'استكشف منتجاتنا',
     primaryBtnLink: 'products',
@@ -280,7 +281,7 @@ export default function AdminPage() {
         if (res.data) setSiteContentData(res.data);
         showToast('تم حفظ التعديلات بنجاح في قاعدة البيانات');
       } else {
-        showToast(res.message || 'فشل حفظ التعديلات', 'error');
+        showToast(arMessage(res.message) || 'فشل حفظ التعديلات', 'error');
       }
       return res;
     } catch (err) {
@@ -318,7 +319,7 @@ export default function AdminPage() {
           setCategories(refreshedCats);
           setProducts(refreshedProds);
         } else {
-          showToast(res.message || 'فشل تحديث التصنيف', 'error');
+          showToast(arMessage(res.message) || 'فشل تحديث التصنيف', 'error');
         }
       } else {
         const res = await createCategory(categoryData, token);
@@ -327,7 +328,7 @@ export default function AdminPage() {
           const refreshedCats = await fetchCategories();
           setCategories(refreshedCats);
         } else {
-          showToast(res.message || 'فشل إضافة التصنيف', 'error');
+          showToast(arMessage(res.message) || 'فشل إضافة التصنيف', 'error');
         }
       }
     } catch (err) {
@@ -353,7 +354,7 @@ export default function AdminPage() {
           setCategories(refreshedCats);
           setProducts(refreshedProds);
         } else {
-          showToast(res.message || 'فشل حذف التصنيف', 'error');
+          showToast(arMessage(res.message) || 'فشل حذف التصنيف', 'error');
         }
       },
     });
@@ -374,7 +375,7 @@ export default function AdminPage() {
           showToast('فشل تحديث صورة التصنيف', 'error');
         }
       } else {
-        showToast(res.message || 'فشل رفع الصورة', 'error');
+        showToast(arMessage(res.message) || 'فشل رفع الصورة', 'error');
       }
     } finally {
       setUploadingItem(null);
@@ -406,7 +407,7 @@ export default function AdminPage() {
           setProducts(refreshedProds);
           setCategories(refreshedCats);
         } else {
-          showToast(res.message || 'فشل تحديث المنتج', 'error');
+          showToast(arMessage(res.message) || 'فشل تحديث المنتج', 'error');
         }
       } else {
         const res = await createProduct(productData, token);
@@ -419,7 +420,7 @@ export default function AdminPage() {
           setProducts(refreshedProds);
           setCategories(refreshedCats);
         } else {
-          showToast(res.message || 'فشل إضافة المنتج', 'error');
+          showToast(arMessage(res.message) || 'فشل إضافة المنتج', 'error');
         }
       }
     } catch (err) {
@@ -445,7 +446,7 @@ export default function AdminPage() {
           setProducts(refreshedProds);
           setCategories(refreshedCats);
         } else {
-          showToast(res.message || 'فشل حذف المنتج', 'error');
+          showToast(arMessage(res.message) || 'فشل حذف المنتج', 'error');
         }
       },
     });
@@ -466,7 +467,7 @@ export default function AdminPage() {
           showToast('فشل ربط الصورة بالمنتج', 'error');
         }
       } else {
-        showToast(res.message || 'فشل رفع الصورة', 'error');
+        showToast(arMessage(res.message) || 'فشل رفع الصورة', 'error');
       }
     } finally {
       setUploadingItem(null);
@@ -487,7 +488,7 @@ export default function AdminPage() {
       setSiteContentData(updated);
       await saveContentDirectly(updated);
     } else {
-      showToast(res.message || 'Hero image upload failed', 'error');
+      showToast(arMessage(res.message) || 'Hero image upload failed', 'error');
     }
   };
 
@@ -501,7 +502,7 @@ export default function AdminPage() {
       onConfirm: async () => {
         const updated = {
           ...siteContentData,
-          hero: { ...siteContentData.hero, image: '/images/showcase/hero_scientist_clean.png' },
+          hero: { ...siteContentData.hero, image: '/images/ref/hero/plant.jpg' },
         };
         setSiteContentData(updated);
         await saveContentDirectly(updated);
@@ -529,7 +530,7 @@ export default function AdminPage() {
       setSiteContentData(updated);
       await saveContentDirectly(updated);
     } else {
-      showToast(res.message || 'Upload failed', 'error');
+      showToast(arMessage(res.message) || 'Upload failed', 'error');
     }
   };
 
@@ -548,7 +549,7 @@ export default function AdminPage() {
       setSiteContentData(updated);
       await saveContentDirectly(updated);
     } else {
-      showToast(res.message || 'Upload failed', 'error');
+      showToast(arMessage(res.message) || 'Upload failed', 'error');
     }
   };
 
@@ -586,7 +587,7 @@ export default function AdminPage() {
       setSiteContentData(updated);
       await saveContentDirectly(updated);
     } else {
-      showToast(res.message || 'Upload failed', 'error');
+      showToast(arMessage(res.message) || 'Upload failed', 'error');
     }
   };
 
@@ -617,7 +618,7 @@ export default function AdminPage() {
       setSiteContentData(updated);
       await saveContentDirectly(updated);
     } else {
-      showToast(res.message || 'Upload failed', 'error');
+      showToast(arMessage(res.message) || 'Upload failed', 'error');
     }
   };
 
@@ -642,7 +643,7 @@ export default function AdminPage() {
               'industrial detergents, disinfectants, ISO 9001, hospital hygiene, private label manufacturing, Egypt chemicals, bulk cleaning supply',
             keywordsAr:
               'منظفات صناعية، مطهرات، شهادة الآيزو، تعقيم مستشفيات، تصنيع للغير، كيماويات مصر، توريد منظفات بالجملة',
-            ogImage: '/images/showcase/hero_scientist_clean.png',
+            ogImage: '/images/ref/hero/plant.jpg',
             canonicalUrl: 'https://essamco.com',
             robotsIndex: true,
             robotsFollow: true,
@@ -664,7 +665,7 @@ export default function AdminPage() {
       subtitleAr: '',
       badge: '',
       badgeAr: '',
-      image: '/images/showcase/hero_scientist_clean.png',
+      image: '/images/ref/hero/plant.jpg',
       primaryBtnText: 'Explore Our Products',
       primaryBtnTextAr: 'استكشف منتجاتنا',
       primaryBtnLink: 'products',
@@ -1337,7 +1338,7 @@ export default function AdminPage() {
           if (res.success && res.url) {
             return res.url;
           } else {
-            showToast(res.message || 'فشل رفع الصورة', 'error');
+            showToast(arMessage(res.message) || 'فشل رفع الصورة', 'error');
             return null;
           }
         }}
@@ -1357,7 +1358,7 @@ export default function AdminPage() {
           if (res.success && res.url) {
             return res.url;
           } else {
-            showToast(res.message || 'فشل رفع الصورة', 'error');
+            showToast(arMessage(res.message) || 'فشل رفع الصورة', 'error');
             return null;
           }
         }}

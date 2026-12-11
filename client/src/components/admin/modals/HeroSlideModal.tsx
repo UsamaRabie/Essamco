@@ -139,7 +139,7 @@ export default function HeroSlideModal({
             <div className="flex items-center gap-4">
               <div className="relative h-24 w-36 rounded-xl overflow-hidden bg-slate-200 shrink-0">
                 <Image
-                  src={form.image || '/images/showcase/hero_scientist_clean.png'}
+                  src={form.image || '/images/ref/hero/plant.jpg'}
                   alt="Slide Preview"
                   fill
                   className="object-cover"

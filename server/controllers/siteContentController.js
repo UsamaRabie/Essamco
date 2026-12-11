@@ -27,7 +27,7 @@ exports.getSiteContent = async (req, res, next) => {
             titleAr: content.hero?.titleAr || 'جودة يمكنك توثيقها.\nإمداد يمكنك الاعتماد عليه.',
             subtitle: content.hero?.subtitle || 'Industrial detergents and disinfectants, engineered to ISO standards — from formulation to production line.',
             subtitleAr: content.hero?.subtitleAr || 'المنظفات والمطهرات الصناعية، مصممة وفقاً لمعايير الآيزو - من التركيبة إلى خط الإنتاج.',
-            image: content.hero?.image || '/images/showcase/hero_scientist_clean.png',
+            image: content.hero?.image || '/images/ref/hero/plant.jpg',
             primaryBtnText: content.hero?.primaryBtnText || 'Explore Our Products',
             primaryBtnTextAr: content.hero?.primaryBtnTextAr || 'استكشف منتجاتنا',
             primaryBtnLink: 'products',

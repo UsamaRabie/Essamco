@@ -120,7 +120,8 @@ const brands = [
   },
 ];
 
-const products = [];
+// The catalogue lives in one place so `npm run seed` alone produces a working shop.
+const products = require('./seed-products');
 
 const sampleInquiries = [
   {

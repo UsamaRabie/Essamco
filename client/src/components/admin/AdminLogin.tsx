@@ -17,6 +17,8 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   'Please provide both email and password.': 'يرجى إدخال البريد الإلكتروني وكلمة المرور',
   'Please provide a valid email address.': 'يرجى إدخال بريد إلكتروني صحيح',
   'Server error processing authentication request.': 'حدث خطأ في الخادم، يرجى المحاولة لاحقاً',
+  'Too many requests from this IP address, please try again after 15 minutes.':
+    'طلبات كثيرة من هذا العنوان، يرجى المحاولة بعد 15 دقيقة',
   'Too many login attempts, please try again later.':
     'محاولات دخول كثيرة، يرجى المحاولة بعد قليل',
 };

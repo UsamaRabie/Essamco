@@ -149,8 +149,12 @@ export default function ProductDetailPage() {
                     <img src={brandLogo} alt={product.brand} className="h-5 w-auto object-contain" />
                   </span>
                 ) : null}
+                {/* The pack shot sits in a deliberate frame, so the light edge of the
+                    crop reads as part of the panel rather than a pasted rectangle. */}
                 <div className="flex h-[340px] items-center justify-center sm:h-[420px]">
-                  <img src={product.image} alt={name} className="h-full w-auto object-contain" />
+                  <div className="flex h-full w-full items-center justify-center rounded-[18px] bg-[linear-gradient(180deg,#ffffff_0%,#f2f7f5_100%)] p-6 ring-1 ring-white/40">
+                    <img src={product.image} alt={name} className="h-full w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,25,50,0.18)]" />
+                  </div>
                 </div>
               </div>
             </Reveal>

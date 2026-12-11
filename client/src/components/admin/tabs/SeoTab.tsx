@@ -274,7 +274,7 @@ export default function SeoTab({
             <span className="text-xs font-bold text-[#3c4653] block">صورة بطاقة المشاركة على منصات التواصل (OpenGraph - 1200x630)</span>
             <div className="relative h-44 w-full rounded-2xl overflow-hidden bg-[#f4f5f6] border border-[#e7e8eb]">
               <Image
-                src={siteContentData.seo?.ogImage || '/images/showcase/hero_scientist_clean.png'}
+                src={siteContentData.seo?.ogImage || '/images/ref/hero/plant.jpg'}
                 alt="OG Image Preview"
                 fill
                 className="object-cover"

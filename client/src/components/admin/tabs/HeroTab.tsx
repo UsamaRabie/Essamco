@@ -87,7 +87,7 @@ export default function HeroTab({
 
                 <div className="relative h-32 w-full rounded-xl overflow-hidden bg-slate-200 mb-2">
                   <Image
-                    src={slide.image || '/images/showcase/hero_scientist_clean.png'}
+                    src={slide.image || '/images/ref/hero/plant.jpg'}
                     alt={slide.title || 'Slide'}
                     fill
                     className="object-cover"
@@ -140,7 +140,7 @@ export default function HeroTab({
             <span className="text-xs font-bold text-[#3c4653] block">صورة كيميائي المختبر</span>
             <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[#f4f5f6] border border-[#e7e8eb]">
               <Image
-                src={siteContentData.hero.image || '/images/showcase/hero_scientist_clean.png'}
+                src={siteContentData.hero.image || '/images/ref/hero/plant.jpg'}
                 alt="Hero Preview"
                 fill
                 className="object-cover object-center"

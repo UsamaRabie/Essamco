@@ -14,9 +14,11 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
   const name = isAr ? product.nameAr || product.name : product.name;
   const description = isAr ? product.descriptionAr || product.description : product.description;
   const firstSentence = (description || '').split(/(?<=[.!?])\s/)[0];
-  // Cut on a word boundary so a four column grid never shows half a word.
+  // Cut on a word boundary, short enough that the two-line box never has to
+  // clip a word: 64 characters is under two lines at the narrowest four-column
+  // card width (1440px viewport), so the ellipsis is always ours, not CSS's.
   const oneLine =
-    firstSentence.length > 92 ? `${firstSentence.slice(0, 92).replace(/\s+\S*$/, '')}…` : firstSentence;
+    firstSentence.length > 64 ? `${firstSentence.slice(0, 64).replace(/\s+\S*$/, '')}…` : firstSentence;
 
   return (
     <Link

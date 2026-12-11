@@ -88,7 +88,7 @@ const siteContentSchema = new mongoose.Schema(
         type: String,
         default: 'المنظفات والمطهرات الصناعية، مصممة وفقاً لمعايير الآيزو - من التركيبة إلى خط الإنتاج.',
       },
-      image: { type: String, default: '/images/showcase/hero_scientist_clean.png' },
+      image: { type: String, default: '/images/ref/hero/plant.jpg' },
       primaryBtnText: { type: String, default: 'Explore Our Products' },
       primaryBtnTextAr: { type: String, default: 'استكشف منتجاتنا' },
       secondaryBtnText: { type: String, default: 'Request a Quote' },
@@ -105,7 +105,7 @@ const siteContentSchema = new mongoose.Schema(
           titleAr: 'جودة يمكنك توثيقها.\nإمداد يمكنك الاعتماد عليه.',
           subtitle: 'Industrial detergents and disinfectants, engineered to ISO standards — from formulation to production line.',
           subtitleAr: 'المنظفات والمطهرات الصناعية، مصممة وفقاً لمعايير الآيزو - من التركيبة إلى خط الإنتاج.',
-          image: '/images/showcase/hero_scientist_clean.png',
+          image: '/images/ref/hero/plant.jpg',
           primaryBtnText: 'Explore Our Products',
           primaryBtnTextAr: 'استكشف منتجاتنا',
           primaryBtnLink: 'products',
@@ -802,7 +802,7 @@ const siteContentSchema = new mongoose.Schema(
       },
       ogImage: {
         type: String,
-        default: '/images/showcase/hero_scientist_clean.png',
+        default: '/images/ref/hero/plant.jpg',
       },
       canonicalUrl: {
         type: String,
