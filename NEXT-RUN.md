@@ -21,3 +21,19 @@
 ## Rules
 Branch design/figma-restyle, push to main with the vault token, send the hash. Never touch the
 client's database, never deploy, never create an Atlas cluster.
+
+## In flight (bg6 pack set, uploaded, NOT wired yet)
+Tight bbox crops, no bottom margin, not squared, all on #f7f7f6 (measured edge 247,247,245 on all
+eleven). Files /tmp/bg6/p*.jpg, URLs in /tmp/bg6-urls.txt, uploader /tmp/upload6.sh.
+Before wiring: fix p5 (source's rounded pale plate still visible around the Brillant bottle - the
+"navy card" at 27s came from that source), fix p11 (mouse cursor baked into the source bottom-left),
+then point server/seed-products.js at bg6, reseed, capture the products page at deviceScaleFactor 2
+and inspect all eight cards.
+Framing decision: keep object-contain in ProductCard.tsx. Tight crop + no bottom margin already
+makes the pack fill the band with its base on the card edge; object-cover would cut the cap off in a
+wide band.
+
+## S3 re-record (after the grid is uniform + Arabic values)
+Quote form must fill by label: person name, email, phone, company, then open the Application Sector
+dropdown and choose one on camera, then one line in the details box. Start the shot at the top of
+the products page (no mid-scroll opening) and hold a beat on the grid.
