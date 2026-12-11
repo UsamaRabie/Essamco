@@ -163,14 +163,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl" className={`${inter.variable} ${cairo.variable} h-full scroll-smooth`}>
+    <html lang="en" dir="ltr" className={`${inter.variable} ${cairo.variable} h-full scroll-smooth`} suppressHydrationWarning>
       <head>
+        <script
+          // Set lang/dir from the URL before first paint so English pages are never
+          // served or flashed right-to-left (the route owns the language, not the root).
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var p=window.location.pathname;var ar=(p==='/ar'||p.indexOf('/ar/')===0);var d=document.documentElement;d.lang=ar?'ar':'en';d.dir=ar?'rtl':'ltr';}catch(e){}})();",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-[#fafaf8] text-[#171a1e] antialiased selection:bg-[#1f3161] selection:text-white">
         <LanguageProvider>
           <ScrollProgress />
           {children}

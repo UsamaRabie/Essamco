@@ -4,9 +4,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { SiteContent, HeroSlide } from '../types';
-import { ScrollReveal } from './ScrollReveal';
 
 interface ShowcaseHeroProps {
   content?: SiteContent['hero'];
@@ -21,17 +20,17 @@ const defaultSlides: HeroSlide[] = [
     badge: 'Certified Chemical Excellence',
     badgeAr: 'تميز كيميائي معتمد',
     title: 'Quality you can certify.\nSupply you can count on.',
-    titleAr: 'جودة يمكنك توثيقها.\nإمداد يمكنك الاعتماد عليه.',
+    titleAr: 'جودة يمكنك التأكد منها.\nإمداد يمكنك الاعتماد عليه.',
     subtitle:
       'Industrial detergents and disinfectants, engineered to ISO standards — from formulation to production line.',
     subtitleAr:
-      'المنظفات والمطهرات الصناعية، مصممة وفقاً لمعايير الآيزو - من التركيبة إلى خط الإنتاج.',
+      'المنظفات والمطهرات الصناعية، المصممة وفقًا لمعايير ISO - من التركيبة إلى خط الإنتاج.',
     image: '/images/showcase/hero_scientist_clean.png',
     primaryBtnText: 'Explore Our Products',
-    primaryBtnTextAr: 'استكشف منتجاتنا',
+    primaryBtnTextAr: 'استعرض منتجاتنا',
     primaryBtnLink: 'products',
     secondaryBtnText: 'Request a Quote',
-    secondaryBtnTextAr: 'طلب عرض سعر',
+    secondaryBtnTextAr: 'اطلب عرض سعر',
     secondaryBtnLink: 'quote',
   },
   {
@@ -100,7 +99,6 @@ export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
   const router = useRouter();
   const isAr = language === 'ar';
 
-  // Compute active slides list
   const slidesList: HeroSlide[] =
     slides && slides.length > 0
       ? slides
@@ -127,15 +125,13 @@ export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Auto-advance slides every 10 seconds (10,000 ms) as explicitly requested
   useEffect(() => {
     if (slidesList.length <= 1) return;
-
     const timer = setInterval(() => {
       handleNextSlide();
     }, 10000);
-
     return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSlide, slidesList.length]);
 
   const goToSlide = useCallback(
@@ -170,14 +166,12 @@ export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
     ? activeSlide.subtitleAr || activeSlide.subtitle
     : activeSlide.subtitle || activeSlide.subtitleAr;
 
-  const badgeText = isAr ? activeSlide.badgeAr || activeSlide.badge : activeSlide.badge;
-
   const primaryBtn = isAr
-    ? activeSlide.primaryBtnTextAr || 'استكشف منتجاتنا'
+    ? activeSlide.primaryBtnTextAr || 'استعرض منتجاتنا'
     : activeSlide.primaryBtnText || 'Explore Our Products';
 
   const secondaryBtn = isAr
-    ? activeSlide.secondaryBtnTextAr || 'طلب عرض سعر'
+    ? activeSlide.secondaryBtnTextAr || 'اطلب عرض سعر'
     : activeSlide.secondaryBtnText || 'Request a Quote';
 
   const heroImage = activeSlide.image || '/images/showcase/hero_scientist_clean.png';
@@ -204,30 +198,36 @@ export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
   };
 
   return (
-    <section id="hero" className="pt-4 sm:pt-6 pb-2 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Main Hero Card Container with Scale Animation */}
-      <ScrollReveal type="scale" delay={50}>
-        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#EEF3F7] border border-[#E2EAF0] shadow-sm">
-          {/* Subtle Ambient Animated Orbs for Depth & Vitality */}
-          <div className="absolute -top-24 -start-24 w-96 h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
-          <div className="absolute -bottom-24 -end-24 w-80 h-80 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none animate-float-delayed" />
-          
-          {/* DESKTOP & TABLET LAYOUT */}
-          <div className="hidden sm:grid sm:grid-cols-12 items-center min-h-[460px] relative">
-            {/* Content Column */}
+    <section id="hero" className="section-shell pt-6 sm:pt-8">
+      <div className="section-inner">
+        {/* Hero card: one image-filled rounded card, text over a soft white wash */}
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#dfe7ea]">
+          {/* Background image */}
+          <div className="absolute inset-0">
+            <Image
+              key={`img-${currentSlide}`}
+              src={heroImage}
+              alt={title || 'Essamco'}
+              fill
+              sizes="(max-width: 1024px) 100vw, 1296px"
+              className={`object-cover object-center transition-opacity duration-500 ${
+                isTransitioning ? 'opacity-70' : 'opacity-100'
+              }`}
+              priority
+            />
+          </div>
+
+          {/* White wash behind the copy, mirrored for RTL */}
+          <div className="absolute inset-0 hero-wash pointer-events-none" />
+
+          {/* Copy */}
+          <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-[88px]">
             <div
-              className={`sm:col-span-7 p-8 sm:p-12 lg:p-14 z-10 text-start transition-all duration-500 ${
-                isTransitioning ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
+              className={`max-w-[640px] transition-all duration-500 ${
+                isTransitioning ? 'opacity-0 translate-y-1' : 'opacity-100 translate-y-0'
               }`}
             >
-              {badgeText && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/80 text-[#1E2D4A] border border-blue-200/60 text-xs font-bold mb-4 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                  <span>{badgeText}</span>
-                </div>
-              )}
-
-              <h1 className="text-3xl lg:text-[42px] font-black text-[#0F172A] leading-[1.18] tracking-tight">
+              <h1 className="text-[30px] sm:text-[40px] lg:text-[56px] font-extrabold leading-[1.14] tracking-[-0.02em] text-[#171a1e]">
                 {titleLines.map((line, i) => (
                   <span key={i} className="block">
                     {line}
@@ -235,130 +235,41 @@ export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
                 ))}
               </h1>
 
-              <p className="mt-5 text-sm lg:text-[15px] text-[#475569] leading-relaxed max-w-lg font-normal">
+              <p className="mt-4 sm:mt-6 text-[15px] sm:text-[17px] lg:text-[20px] leading-[1.55] text-[#3c4653] max-w-[540px]">
                 {subtitle}
               </p>
 
-              {/* CTA Buttons */}
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <button
                   type="button"
                   onClick={handlePrimaryClick}
-                  className="bg-[#1E2D4A] hover:bg-[#152035] text-white px-7 py-3 rounded-full text-sm font-semibold transition-all duration-200 shadow-sm active:scale-98 cursor-pointer"
+                  className="btn-navy h-[52px] sm:h-[56px] px-7 sm:px-9 text-[15px]"
                 >
                   {primaryBtn}
                 </button>
-
                 <button
                   type="button"
                   onClick={handleSecondaryClick}
-                  className="border border-[#1E2D4A] text-[#1E2D4A] bg-white/70 hover:bg-white px-7 py-3 rounded-full text-sm font-semibold transition-all duration-200 active:scale-98 cursor-pointer"
-                >
-                  {secondaryBtn}
-                </button>
-              </div>
-            </div>
-
-            {/* Hero Image Column */}
-            <div className="sm:col-span-5 h-full relative min-h-[460px] flex items-end justify-center overflow-hidden">
-              <div
-                key={`img-${currentSlide}`}
-                className={`relative w-full h-full min-h-[460px] transition-all duration-700 ${
-                  isTransitioning ? 'opacity-40 scale-102' : 'opacity-100 scale-100'
-                }`}
-              >
-                <Image
-                  src={heroImage}
-                  alt={title || 'Essamco Laboratory Quality Testing'}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 40vw"
-                  className="object-cover object-center lg:object-right"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* MOBILE LAYOUT */}
-          <div className="sm:hidden flex flex-col relative">
-            {/* Top Photo */}
-            <div className="relative w-full h-[240px] overflow-hidden">
-              <Image
-                key={`mob-img-${currentSlide}`}
-                src={heroImage}
-                alt={title || 'Essamco Laboratory Quality Testing'}
-                fill
-                sizes="100vw"
-                className={`object-cover object-top transition-opacity duration-500 ${
-                  isTransitioning ? 'opacity-60' : 'opacity-100'
-                }`}
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#EEF3F7]" />
-            </div>
-
-            {/* Mobile Content below photo */}
-            <div
-              className={`px-5 pt-3 pb-6 text-center flex flex-col items-center transition-all duration-500 ${
-                isTransitioning ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
-              }`}
-            >
-              {badgeText && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-100/90 text-[#1E2D4A] text-[11px] font-bold mb-2.5">
-                  <Sparkles className="w-3 h-3 text-blue-600" />
-                  <span>{badgeText}</span>
-                </div>
-              )}
-
-              <h1 className="text-[22px] font-black text-[#0F172A] leading-[1.25] tracking-tight text-center">
-                {titleLines.map((line, i) => (
-                  <span key={i} className="block">
-                    {line}
-                  </span>
-                ))}
-              </h1>
-
-              <p className="mt-3 text-xs text-[#475569] leading-relaxed font-normal text-center max-w-sm mx-auto">
-                {subtitle}
-              </p>
-
-              <div className="mt-5 flex flex-col gap-2.5 w-full items-center">
-                <button
-                  type="button"
-                  onClick={handlePrimaryClick}
-                  className="w-full bg-[#1E2D4A] hover:bg-[#152035] text-white py-3 rounded-full text-xs font-bold text-center transition-colors shadow-xs cursor-pointer"
-                >
-                  {primaryBtn}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleSecondaryClick}
-                  className="w-full border border-[#1E2D4A] text-[#1E2D4A] bg-white/70 hover:bg-white py-3 rounded-full text-xs font-bold text-center transition-colors cursor-pointer"
+                  className="btn-outline bg-white/80 h-[52px] sm:h-[56px] px-7 sm:px-9 text-[15px] backdrop-blur-sm"
                 >
                   {secondaryBtn}
                 </button>
               </div>
             </div>
           </div>
-
         </div>
-      </ScrollReveal>
 
-      {/* Carousel Navigation Controls Below Card */}
-      <ScrollReveal type="up" delay={150}>
-        <div dir="ltr" className="mt-5 flex items-center justify-center gap-3">
-          {/* Left Arrow (Previous) */}
+        {/* Carousel controls under the card */}
+        <div dir="ltr" className="mt-6 flex items-center justify-center gap-4">
           <button
             type="button"
             onClick={handlePrevSlide}
             aria-label="Previous Slide"
-            className="w-8 h-8 rounded-full bg-[#1E2D4A] hover:bg-[#152035] text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
+            className="w-[52px] h-[52px] rounded-full bg-[#f1f2f4] hover:bg-[#e7e8eb] text-[#9ba0a6] flex items-center justify-center transition-colors"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-6 h-6" strokeWidth={1.75} />
           </button>
 
-          {/* Dots Indicator */}
           <div className="flex items-center gap-2">
             {slidesList.map((_, i) => (
               <button
@@ -366,26 +277,23 @@ export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
                 type="button"
                 onClick={() => goToSlide(i)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  i === currentSlide
-                    ? 'w-7 h-2 bg-[#1E2D4A]'
-                    : 'w-2 h-2 bg-slate-300 hover:bg-slate-400'
+                className={`transition-all duration-300 rounded-full ${
+                  i === currentSlide ? 'w-9 h-3 bg-[#1f3161]' : 'w-3 h-3 bg-[#c9cdd2] hover:bg-[#9ba0a6]'
                 }`}
               />
             ))}
           </div>
 
-          {/* Right Arrow (Next) */}
           <button
             type="button"
             onClick={handleNextSlide}
             aria-label="Next Slide"
-            className="w-8 h-8 rounded-full bg-[#1E2D4A] hover:bg-[#152035] text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-105 active:scale-95 cursor-pointer"
+            className="w-[52px] h-[52px] rounded-full bg-[#1f3161] hover:bg-[#182747] text-white flex items-center justify-center transition-colors"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-6 h-6" strokeWidth={1.75} />
           </button>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 };

@@ -17,6 +17,166 @@
   --brand-navy-950: #0b152b;
 }
 
+/* ========================================================
+   ESSAMCO DESIGN SYSTEM (matches the Figma design)
+   ======================================================== */
+:root {
+  --navy: #1f3161;
+  --navy-hover: #182747;
+  --navy-soft: #2b4076;
+  --page: #fafaf8;
+  --tint: #eef3f2;
+  --sand: #f4efe5;
+  --ink: #171a1e;
+  --body-text: #3c4653;
+  --muted: #9ba0a6;
+  --line: #e7e8eb;
+  --radius-card: 24px;
+  --radius-hero: 32px;
+}
+
+/* Buttons */
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-navy:hover {
+  background: var(--navy-hover);
+}
+.btn-navy:active {
+  transform: scale(0.985);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-outline:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* Section rhythm */
+.section-shell {
+  width: 100%;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .section-shell { padding-inline: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .section-shell { padding-inline: 4.5rem; }
+}
+
+.section-inner {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1296px;
+}
+
+.section-tint {
+  background: var(--tint);
+}
+
+/* Type */
+.section-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  .section-title { font-size: 1.75rem; }
+}
+
+.section-sub {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--body-text);
+}
+
+/* Cards */
+.img-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: #e9eef0;
+}
+
+.img-card-label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 45%, rgba(255, 255, 255, 0));
+  font-weight: 600;
+  color: var(--ink);
+}
+
+
+/* Hero image wash: keeps the copy readable over the photo, mirrored in RTL */
+.hero-wash {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.95) 30%,
+    rgba(255, 255, 255, 0.72) 44%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+[dir='rtl'] .hero-wash {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.95) 30%,
+    rgba(255, 255, 255, 0.72) 44%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+@media (max-width: 640px) {
+  .hero-wash {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.85) 40%,
+      rgba(255, 255, 255, 0.97) 100%
+    );
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
