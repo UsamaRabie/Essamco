@@ -36,8 +36,8 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
         />
       </div>
       <div className="flex flex-1 flex-col px-2 pb-1 pt-3">
-        <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#171a1e]">{name}</h3>
-        <p className="mt-1 text-[12.5px] leading-snug text-[#8a929a]">{oneLine}</p>
+        <h3 className="line-clamp-2 shrink-0 text-[15px] font-bold leading-snug text-[#171a1e]">{name}</h3>
+        <p className="mt-1 shrink-0 text-[12.5px] leading-snug text-[#8a929a]">{oneLine}</p>
         <span className="mt-auto block w-full rounded-[10px] bg-[#1f3161] py-2.5 pt-2.5 text-center text-[13.5px] font-semibold text-white transition-colors group-hover:bg-[#17264c]" style={{ marginTop: 'auto' }}>
           {isAr ? 'عرض' : 'View'}
         </span>
