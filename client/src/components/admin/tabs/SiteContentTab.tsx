@@ -17,6 +17,7 @@ interface SiteContentTabProps {
   onOpenBrandModal: () => void;
   onDeleteBrand: (index: number) => void;
   onBrandImageUpload: (index: number, file: File) => void;
+  onUploadContentImage: (file: File) => Promise<string | null>;
   uploadingItem: string | null;
   onSaveContent: () => void;
   savingContent: boolean;
@@ -34,6 +35,7 @@ export default function SiteContentTab({
   onOpenBrandModal,
   onDeleteBrand,
   onBrandImageUpload,
+  onUploadContentImage,
   uploadingItem,
   onSaveContent,
   savingContent,
@@ -697,6 +699,329 @@ export default function SiteContentTab({
                 className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
               />
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5b. BRANDING: logo and certification seals (uploaded, not hardcoded) */}
+      <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-5">
+        <h3 className="text-sm font-bold text-[#171a1e] uppercase tracking-wider border-b border-[#eef0f2] pb-3">
+          الهوية: الشعار وأختام الجودة
+        </h3>
+
+        <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-4 items-start">
+          <div className="rounded-xl border border-[#e7e8eb] bg-[#fafaf8] h-[80px] flex items-center justify-center p-2">
+            {siteContentData.branding?.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={siteContentData.branding.logo}
+                alt="logo"
+                className="max-h-[64px] w-auto object-contain"
+              />
+            ) : (
+              <span className="text-[11px] text-[#9ba0a6]">لا يوجد شعار</span>
+            )}
+          </div>
+          <div className="space-y-3">
+            <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1f3161] text-white text-xs font-bold cursor-pointer">
+              <Upload className="w-3.5 h-3.5" />
+              {uploadingItem === 'branding-logo' ? 'جارٍ الرفع...' : 'رفع شعار جديد'}
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const url = await onUploadContentImage(file);
+                  if (url) {
+                    setSiteContentData((prev) =>
+                      prev ? { ...prev, branding: { ...(prev.branding || {}), logo: url } } : prev
+                    );
+                  }
+                  e.target.value = '';
+                }}
+              />
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-[#3c4653] mb-1">وصف الشعار (عربي)</label>
+                <input
+                  type="text"
+                  dir="rtl"
+                  value={siteContentData.branding?.logoAltAr || ''}
+                  onChange={(e) =>
+                    setSiteContentData((prev) =>
+                      prev ? { ...prev, branding: { ...(prev.branding || {}), logoAltAr: e.target.value } } : prev
+                    )
+                  }
+                  className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#3c4653] mb-1">وصف الشعار (English)</label>
+                <input
+                  type="text"
+                  dir="ltr"
+                  value={siteContentData.branding?.logoAlt || ''}
+                  onChange={(e) =>
+                    setSiteContentData((prev) =>
+                      prev ? { ...prev, branding: { ...(prev.branding || {}), logoAlt: e.target.value } } : prev
+                    )
+                  }
+                  className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-[#eef0f2] pt-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-bold text-[#3c4653]">أختام الجودة (تظهر أسفل شريط الأرقام)</p>
+            <button
+              type="button"
+              onClick={() =>
+                setSiteContentData((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        branding: {
+                          ...(prev.branding || {}),
+                          seals: [...(prev.branding?.seals || []), { image: '', alt: '', altAr: '' }],
+                        },
+                      }
+                    : prev
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e8eb] text-xs font-bold text-[#1f3161] hover:bg-[#fafaf8]"
+            >
+              <Plus className="w-3.5 h-3.5" /> إضافة ختم
+            </button>
+          </div>
+          <div className="space-y-3">
+            {(siteContentData.branding?.seals || []).map((seal, idx) => (
+              <div key={idx} className="grid grid-cols-1 sm:grid-cols-[72px_auto_1fr_1fr_auto] gap-3 items-center rounded-xl border border-[#e7e8eb] bg-[#fafaf8] p-3">
+                <div className="h-[56px] flex items-center justify-center rounded-lg bg-white border border-[#e7e8eb] p-1">
+                  {seal.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={seal.image} alt={seal.alt || 'seal'} className="max-h-[46px] w-auto object-contain" />
+                  ) : (
+                    <span className="text-[10px] text-[#9ba0a6]">فارغ</span>
+                  )}
+                </div>
+                <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#e7e8eb] text-[11px] font-bold text-[#1f3161] cursor-pointer">
+                  <Upload className="w-3 h-3" />
+                  {uploadingItem === `seal-${idx}` ? '...' : 'رفع'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const url = await onUploadContentImage(file);
+                      if (url) {
+                        setSiteContentData((prev) => {
+                          if (!prev) return prev;
+                          const seals = [...(prev.branding?.seals || [])];
+                          seals[idx] = { ...seals[idx], image: url };
+                          return { ...prev, branding: { ...(prev.branding || {}), seals } };
+                        });
+                      }
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                <input
+                  type="text"
+                  dir="ltr"
+                  placeholder="Alt (EN)"
+                  value={seal.alt || ''}
+                  onChange={(e) =>
+                    setSiteContentData((prev) => {
+                      if (!prev) return prev;
+                      const seals = [...(prev.branding?.seals || [])];
+                      seals[idx] = { ...seals[idx], alt: e.target.value };
+                      return { ...prev, branding: { ...(prev.branding || {}), seals } };
+                    })
+                  }
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e7e8eb] rounded-lg"
+                />
+                <input
+                  type="text"
+                  dir="rtl"
+                  placeholder="الوصف بالعربية"
+                  value={seal.altAr || ''}
+                  onChange={(e) =>
+                    setSiteContentData((prev) => {
+                      if (!prev) return prev;
+                      const seals = [...(prev.branding?.seals || [])];
+                      seals[idx] = { ...seals[idx], altAr: e.target.value };
+                      return { ...prev, branding: { ...(prev.branding || {}), seals } };
+                    })
+                  }
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e7e8eb] rounded-lg"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSiteContentData((prev) => {
+                      if (!prev) return prev;
+                      const seals = (prev.branding?.seals || []).filter((_, i) => i !== idx);
+                      return { ...prev, branding: { ...(prev.branding || {}), seals } };
+                    })
+                  }
+                  className="p-2 rounded-lg text-[#b42318] hover:bg-[#fef3f2]"
+                  aria-label="حذف"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 5c. FOOTER LINKS + NEWSLETTER STRINGS */}
+      {siteContentData.footerSettings && (
+        <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-4">
+          <h3 className="text-sm font-bold text-[#171a1e] uppercase tracking-wider border-b border-[#eef0f2] pb-3">
+            روابط الفوتر ونصوص النشرة البريدية
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { key: 'newsletterTitle' as const, keyAr: 'newsletterTitleAr' as const, label: 'عنوان النشرة', rtl: false },
+              { key: 'newsletterPlaceholder' as const, keyAr: 'newsletterPlaceholderAr' as const, label: 'نص حقل البريد', rtl: false },
+              { key: 'newsletterBtn' as const, keyAr: 'newsletterBtnAr' as const, label: 'زر الاشتراك', rtl: false },
+              { key: 'newsletterDone' as const, keyAr: 'newsletterDoneAr' as const, label: 'رسالة النجاح', rtl: false },
+              { key: 'newsletterError' as const, keyAr: 'newsletterErrorAr' as const, label: 'رسالة الخطأ', rtl: false },
+            ].map((row) => (
+              <div key={row.key} className="contents">
+                <div>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">{row.label} (English)</label>
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={(siteContentData.footerSettings as unknown as Record<string, string | undefined>)?.[row.key] || ''}
+                    onChange={(e) =>
+                      setSiteContentData((prev) =>
+                        prev
+                          ? { ...prev, footerSettings: { ...prev.footerSettings, [row.key]: e.target.value } }
+                          : prev
+                      )
+                    }
+                    className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">{row.label} (عربي)</label>
+                  <input
+                    type="text"
+                    dir="rtl"
+                    value={(siteContentData.footerSettings as unknown as Record<string, string | undefined>)?.[row.keyAr] || ''}
+                    onChange={(e) =>
+                      setSiteContentData((prev) =>
+                        prev
+                          ? { ...prev, footerSettings: { ...prev.footerSettings, [row.keyAr]: e.target.value } }
+                          : prev
+                      )
+                    }
+                    className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-[#eef0f2] pt-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold text-[#3c4653]">روابط الفوتر</p>
+              <button
+                type="button"
+                onClick={() =>
+                  setSiteContentData((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          footerSettings: {
+                            ...prev.footerSettings,
+                            links: [...(prev.footerSettings?.links || []), { label: '', labelAr: '', href: '/en' }],
+                          },
+                        }
+                      : prev
+                  )
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e7e8eb] text-xs font-bold text-[#1f3161] hover:bg-[#fafaf8]"
+              >
+                <Plus className="w-3.5 h-3.5" /> إضافة رابط
+              </button>
+            </div>
+            {(siteContentData.footerSettings?.links || []).map((link, idx) => (
+              <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                <input
+                  type="text"
+                  dir="ltr"
+                  placeholder="Label (EN)"
+                  value={link.label}
+                  onChange={(e) =>
+                    setSiteContentData((prev) => {
+                      if (!prev) return prev;
+                      const links = [...(prev.footerSettings?.links || [])];
+                      links[idx] = { ...links[idx], label: e.target.value };
+                      return { ...prev, footerSettings: { ...prev.footerSettings, links } };
+                    })
+                  }
+                  className="w-full px-2.5 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-lg"
+                />
+                <input
+                  type="text"
+                  dir="rtl"
+                  placeholder="النص بالعربية"
+                  value={link.labelAr || ''}
+                  onChange={(e) =>
+                    setSiteContentData((prev) => {
+                      if (!prev) return prev;
+                      const links = [...(prev.footerSettings?.links || [])];
+                      links[idx] = { ...links[idx], labelAr: e.target.value };
+                      return { ...prev, footerSettings: { ...prev.footerSettings, links } };
+                    })
+                  }
+                  className="w-full px-2.5 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-lg"
+                />
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    dir="ltr"
+                    placeholder="/en/products"
+                    value={link.href}
+                    onChange={(e) =>
+                      setSiteContentData((prev) => {
+                        if (!prev) return prev;
+                        const links = [...(prev.footerSettings?.links || [])];
+                        links[idx] = { ...links[idx], href: e.target.value };
+                        return { ...prev, footerSettings: { ...prev.footerSettings, links } };
+                      })
+                    }
+                    className="w-full px-2.5 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-lg"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSiteContentData((prev) => {
+                        if (!prev) return prev;
+                        const links = (prev.footerSettings?.links || []).filter((_, i) => i !== idx);
+                        return { ...prev, footerSettings: { ...prev.footerSettings, links } };
+                      })
+                    }
+                    className="p-2 rounded-lg text-[#b42318] hover:bg-[#fef3f2]"
+                    aria-label="حذف"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

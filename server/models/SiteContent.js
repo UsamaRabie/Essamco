@@ -69,6 +69,53 @@ const statItemSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// Certification seals shown under the stats band. Uploaded from the dashboard, so the
+// artwork lives in the content document rather than in the component.
+const sealSchema = new mongoose.Schema(
+  {
+    image: { type: String, default: '' },
+    alt: { type: String, default: '' },
+    altAr: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const defaultSeals = [
+  {
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957485/pca4jfks6x5ev4opz3ud.png',
+    alt: 'ISO 9001',
+    altAr: 'أيزو 9001',
+  },
+  {
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/cmjcsaxawol4li7wtdjv.png',
+    alt: 'ISO 14001',
+    altAr: 'أيزو 14001',
+  },
+  {
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957479/rphc1uajlybkybgpc9ci.png',
+    alt: 'ISO 45001',
+    altAr: 'أيزو 45001',
+  },
+];
+
+const footerLinkSchema = new mongoose.Schema(
+  {
+    label: { type: String, default: '' },
+    labelAr: { type: String, default: '' },
+    href: { type: String, default: '/' },
+  },
+  { _id: false }
+);
+
+const defaultFooterLinks = [
+  { label: 'Home', labelAr: 'الرئيسية', href: '/en' },
+  { label: 'Products', labelAr: 'منتجاتنا', href: '/en/products' },
+  { label: 'About Us', labelAr: 'من نحن', href: '/en/about' },
+  { label: 'Contact Us', labelAr: 'تواصل معنا', href: '/en/contact' },
+  { label: 'Institutional Solutions', labelAr: 'الحلول المؤسسية', href: '/en/institutional' },
+  { label: 'Private Label', labelAr: 'التصنيع للغير', href: '/en/private-label' },
+];
+
 const siteContentSchema = new mongoose.Schema(
   {
     key: {
@@ -798,11 +845,36 @@ const siteContentSchema = new mongoose.Schema(
       btnText: { type: String, default: 'Contact Us' },
       btnTextAr: { type: String, default: 'تواصل معنا' },
     },
+    branding: {
+      logo: {
+        type: String,
+        default:
+          'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png',
+      },
+      logoAlt: { type: String, default: 'Essamco logo' },
+      logoAltAr: { type: String, default: 'شعار عصامكو' },
+      seals: { type: [sealSchema], default: defaultSeals },
+    },
     footerSettings: {
       tagline: { type: String, default: 'Manufacturing trusted chemical solutions since 1997.' },
       taglineAr: { type: String, default: 'تصنيع حلول كيميائية موثوقة منذ عام 1997.' },
       newsletterTitle: { type: String, default: 'Subscribe to Newsletter' },
       newsletterTitleAr: { type: String, default: 'اشترك في النشرة البريدية' },
+      newsletterPlaceholder: { type: String, default: 'Enter email address' },
+      newsletterPlaceholderAr: { type: String, default: 'أدخل بريدك الإلكتروني' },
+      newsletterBtn: { type: String, default: 'Join' },
+      newsletterBtnAr: { type: String, default: 'اشترك' },
+      newsletterDone: { type: String, default: 'Thanks, your email is saved.' },
+      newsletterDoneAr: { type: String, default: 'تم تسجيل بريدك، شكرًا لك.' },
+      newsletterError: {
+        type: String,
+        default: 'We could not save that address. Please try again.',
+      },
+      newsletterErrorAr: {
+        type: String,
+        default: 'تعذر حفظ بريدك، يرجى المحاولة مرة أخرى.',
+      },
+      links: { type: [footerLinkSchema], default: defaultFooterLinks },
       copyright: { type: String, default: '© Copyright 2026, All Rights Reserved by Essamco' },
       copyrightAr: { type: String, default: '© جميع الحقوق محفوظة لشركة عصامكو 2026' },
     },

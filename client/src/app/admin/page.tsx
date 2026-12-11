@@ -576,6 +576,18 @@ export default function AdminPage() {
   };
 
   // Brand Logo Upload
+  // Generic content-image upload: returns the Cloudinary URL so a tab can put it wherever
+  // it belongs (logo, seal, banner) instead of each control needing its own handler.
+  const handleUploadContentImage = async (file: File): Promise<string | null> => {
+    if (!token) return null;
+    setUploadingItem('branding');
+    const res = await uploadImageToCloudinary(file, token);
+    setUploadingItem(null);
+    if (res.success && res.url) return res.url;
+    showToast(arMessage(res.message) || 'Upload failed', 'error');
+    return null;
+  };
+
   const handleBrandImageUpload = async (index: number, file: File) => {
     if (!token || !siteContentData?.brands) return;
     setUploadingItem(`brand-${index}`);
@@ -1259,6 +1271,7 @@ export default function AdminPage() {
               onOpenBrandModal={() => setBrandModalOpen(true)}
               onDeleteBrand={handleDeleteBrand}
               onBrandImageUpload={handleBrandImageUpload}
+              onUploadContentImage={handleUploadContentImage}
               uploadingItem={uploadingItem}
               onSaveContent={() => saveContentDirectly()}
               savingContent={savingContent}

@@ -283,11 +283,26 @@ export interface SiteContent {
     btnText: string;
     btnTextAr: string;
   };
+  branding?: {
+    logo?: string;
+    logoAlt?: string;
+    logoAltAr?: string;
+    seals?: { image: string; alt?: string; altAr?: string }[];
+  };
   footerSettings: {
     tagline: string;
     taglineAr: string;
     newsletterTitle: string;
     newsletterTitleAr: string;
+    newsletterPlaceholder?: string;
+    newsletterPlaceholderAr?: string;
+    newsletterBtn?: string;
+    newsletterBtnAr?: string;
+    newsletterDone?: string;
+    newsletterDoneAr?: string;
+    newsletterError?: string;
+    newsletterErrorAr?: string;
+    links?: { label: string; labelAr?: string; href: string }[];
     copyright: string;
     copyrightAr: string;
   };

@@ -5,12 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
+import { SiteContent } from '../types';
 
 interface NavbarProps {
   onOpenQuote: () => void;
+  branding?: SiteContent['branding'];
 }
 
-export function Navbar({ onOpenQuote }: NavbarProps) {
+export function Navbar({ onOpenQuote, branding }: NavbarProps) {
   const { language, setLanguage } = useLanguage();
   const isAr = language === 'ar';
   const pathname = usePathname() || '/';
@@ -29,6 +31,11 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
     setMoreOpen(false);
     setMobileOpen(false);
   }, [pathname]);
+
+  const logo =
+    branding?.logo?.trim() ||
+    'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png';
+  const logoAlt = (isAr ? branding?.logoAltAr : branding?.logoAlt)?.trim() || (isAr ? 'شعار عصامكو' : 'Essamco logo');
 
   const rest = pathname.replace(/^\/(en|ar)/, '');
   const otherLang = isAr ? 'en' : 'ar';
@@ -55,10 +62,10 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={`/${language}`} className="flex shrink-0 items-center gap-2" aria-label={isAr ? 'عصامكو' : 'Essamco'}>
+        <Link href={`/${language}`} className="flex shrink-0 items-center gap-2" aria-label={logoAlt}>
           <Image
-            src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png"
-            alt={isAr ? 'شعار عصامكو' : 'Essamco logo'}
+            src={logo}
+            alt={logoAlt}
             width={140}
             height={73}
             className="h-10 w-auto object-contain"

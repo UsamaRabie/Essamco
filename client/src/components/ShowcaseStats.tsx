@@ -10,9 +10,10 @@ import { SiteContent } from '../types';
 interface ShowcaseStatsProps {
   stats?: SiteContent['stats'];
   categoryCount?: number;
+  seals?: { image: string; alt?: string; altAr?: string }[];
 }
 
-export function ShowcaseStats({ stats, categoryCount }: ShowcaseStatsProps) {
+export function ShowcaseStats({ stats, categoryCount, seals: sealContent }: ShowcaseStatsProps) {
   const { language } = useLanguage();
   const isAr = language === 'ar';
 
@@ -31,11 +32,17 @@ export function ShowcaseStats({ stats, categoryCount }: ShowcaseStatsProps) {
     { value: cats, label: isAr ? stats?.categoriesLabelAr || 'تصنيفات' : stats?.categoriesLabel || 'Categories', count: true },
   ];
 
-  const seals = [
-    { src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957485/pca4jfks6x5ev4opz3ud.png', alt: 'ISO 9001' },
-    { src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/cmjcsaxawol4li7wtdjv.png', alt: 'ISO 14001' },
-    { src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957479/rphc1uajlybkybgpc9ci.png', alt: 'ISO 45001' },
-  ];
+  // Certification seals are uploaded from the dashboard; these are only the last-resort
+  // defaults if the content document has none.
+  const seals = (sealContent && sealContent.length
+    ? sealContent
+    : [
+        { image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957485/pca4jfks6x5ev4opz3ud.png', alt: 'ISO 9001', altAr: 'أيزو 9001' },
+        { image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/cmjcsaxawol4li7wtdjv.png', alt: 'ISO 14001', altAr: 'أيزو 14001' },
+        { image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957479/rphc1uajlybkybgpc9ci.png', alt: 'ISO 45001', altAr: 'أيزو 45001' },
+      ]
+  ).filter((seal) => seal?.image);
+
 
   return (
     <section className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-16">
@@ -54,12 +61,12 @@ export function ShowcaseStats({ stats, categoryCount }: ShowcaseStatsProps) {
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             {seals.map((seal) => (
               <Image
-                key={seal.src}
-                src={seal.src}
-                alt={seal.alt}
-                width={120}
-                height={120}
-                className="h-[64px] w-auto object-contain sm:h-[76px]"
+                key={seal.image}
+                src={seal.image}
+                alt={(isAr ? seal.altAr || seal.alt : seal.alt) || 'ISO'}
+                width={44}
+                height={50}
+                className="h-[50px] w-auto object-contain mix-blend-multiply"
               />
             ))}
           </div>

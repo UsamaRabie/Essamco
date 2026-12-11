@@ -136,7 +136,7 @@ export default function LocalizedHome({ params }: PageProps) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">
       {/* 1. Header / Navigation Bar */}
-      <Navbar onOpenQuote={handleOpenQuote} />
+      <Navbar onOpenQuote={handleOpenQuote} branding={siteContent?.branding} />
 
       {/* 2. Main Content Structured Exactly And ONLY As Required */}
       <main className="flex-1">
@@ -149,7 +149,11 @@ export default function LocalizedHome({ params }: PageProps) {
         />
 
         {/* Section 2: Stats & Certifications (1997 Founded, +25 Years, 7 Categories, 3 ISO seals) */}
-        <ShowcaseStats stats={siteContent?.stats} categoryCount={categories.length} />
+        <ShowcaseStats
+          stats={siteContent?.stats}
+          categoryCount={categories.length}
+          seals={siteContent?.branding?.seals}
+        />
 
         {/* Section 3: Institutional Solutions (Cards linking to dedicated pages + View More) */}
         <ShowcaseInstitutional
@@ -193,6 +197,7 @@ export default function LocalizedHome({ params }: PageProps) {
       {/* 3. Footer */}
       <ShowcaseFooter
         content={siteContent?.footerSettings}
+        branding={siteContent?.branding}
         socialLinks={siteContent?.socialLinks}
         contact={siteContent?.contactInfo}
         onOpenAdmin={handleOpenAdmin}

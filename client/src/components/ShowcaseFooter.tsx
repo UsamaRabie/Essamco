@@ -10,6 +10,7 @@ import { SocialIcon } from './SocialIcon';
 
 interface ShowcaseFooterProps {
   content?: SiteContent['footerSettings'];
+  branding?: SiteContent['branding'];
   socialLinks?: SiteSocialLinks;
   contact?: SiteContent['contactInfo'];
   onOpenAdmin?: () => void;
@@ -17,6 +18,7 @@ interface ShowcaseFooterProps {
 
 export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
   content,
+  branding,
   socialLinks,
   contact,
   onOpenAdmin,
@@ -69,18 +71,35 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
     }
   };
 
+  // Footer links come from the dashboard. Seeded hrefs are written against /en, so the
+  // current language is swapped in at render time.
+  const footerLinks = (content?.links && content.links.length ? content.links : []).map((link) => ({
+    label: (isAr ? link.labelAr || link.label : link.label) || '',
+    href: (link.href || '/').replace(/^\/(en|ar)(?=\/|$)/, `/${language}`),
+  }));
+
   const linkCols = [
-    [
-      { label: isAr ? 'الرئيسية' : 'Home', href: `/${language}` },
-      { label: isAr ? 'منتجاتنا' : 'Products', href: `/${language}/products` },
-      { label: isAr ? 'من نحن' : 'About Us', href: `/${language}/about` },
-    ],
-    [
-      { label: isAr ? 'تواصل معنا' : 'Contact Us', href: `/${language}/contact` },
-      { label: isAr ? 'الحلول المؤسسية' : 'Institutional Solutions', href: `/${language}/institutional` },
-      { label: isAr ? 'التصنيع للغير' : 'Private Label', href: `/${language}/private-label` },
-    ],
-  ];
+    footerLinks.slice(0, Math.ceil(footerLinks.length / 2)),
+    footerLinks.slice(Math.ceil(footerLinks.length / 2)),
+  ].filter((col) => col.length > 0);
+
+  const newsletterPlaceholder =
+    (isAr ? content?.newsletterPlaceholderAr : content?.newsletterPlaceholder)?.trim() ||
+    (isAr ? 'أدخل بريدك الإلكتروني' : 'Enter email address');
+  const newsletterBtn =
+    (isAr ? content?.newsletterBtnAr : content?.newsletterBtn)?.trim() || (isAr ? 'اشترك' : 'Join');
+  const newsletterDone =
+    (isAr ? content?.newsletterDoneAr : content?.newsletterDone)?.trim() ||
+    (isAr ? 'تم تسجيل بريدك، شكرًا لك.' : 'Thanks, your email is saved.');
+  const newsletterError =
+    (isAr ? content?.newsletterErrorAr : content?.newsletterError)?.trim() ||
+    (isAr ? 'تعذر حفظ بريدك، يرجى المحاولة مرة أخرى.' : 'We could not save that address. Please try again.');
+
+  const logo =
+    branding?.logo?.trim() ||
+    'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png';
+  const logoAlt =
+    (isAr ? branding?.logoAltAr : branding?.logoAlt)?.trim() || 'ESSAMCO International Chemicals Co.';
 
   return (
     <footer className="bg-[#eef3f2] pt-14 pb-6">
@@ -91,8 +110,8 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
             <div className="md:col-span-5 text-start">
               <div className="relative w-[168px] h-[64px]">
                 <Image
-                  src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png"
-                  alt="ESSAMCO International Chemicals Co."
+                  src={logo}
+                  alt={logoAlt}
                   fill
                   className="object-contain object-left rtl:object-right"
                 />
@@ -170,24 +189,24 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder={isAr ? 'أدخل بريدك الإلكتروني' : 'Enter email address'}
+                  placeholder={newsletterPlaceholder}
                   className="min-w-0 flex-1 h-11 px-3 rounded-s-lg bg-white border border-[#e7e8eb] text-[13px] text-[#171a1e] placeholder:text-[#9ba0a6] focus:outline-none focus:border-[#1f3161]"
                 />
                 <button
                   type="submit"
                   className="h-11 px-5 rounded-e-lg bg-[#1f3161] hover:bg-[#182747] text-white text-[13px] font-semibold transition-colors"
                 >
-                  {isAr ? 'اشترك' : 'Join'}
+                  {newsletterBtn}
                 </button>
               </form>
               {subscribeState === 'done' && (
                 <p className="mt-2 text-[12px] text-[#1f3161]">
-                  {isAr ? 'تم تسجيل بريدك، شكرًا لك.' : 'Thanks, your email is saved.'}
+                  {newsletterDone}
                 </p>
               )}
               {subscribeState === 'error' && (
                 <p className="mt-2 text-[12px] text-[#b42318]">
-                  {isAr ? 'تعذر حفظ بريدك، يرجى المحاولة مرة أخرى.' : 'We could not save that address. Please try again.'}
+                  {newsletterError}
                 </p>
               )}
             </div>

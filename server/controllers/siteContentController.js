@@ -183,6 +183,10 @@ exports.getSiteContent = async (req, res, next) => {
         content.partnershipCta = undefined;
         modified = true;
       }
+      if (!content.branding) {
+        content.branding = undefined;
+        modified = true;
+      }
       if (!content.footerSettings) {
         content.footerSettings = undefined;
         modified = true;
@@ -220,7 +224,7 @@ exports.getSiteContent = async (req, res, next) => {
  */
 exports.updateSiteContent = async (req, res, next) => {
   try {
-    const { hero, heroSlides, about, contactPage, quoteForm, infoPages, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, productDetail, footerSettings, contactInfo, socialLinks, seo } = req.body;
+    const { hero, heroSlides, about, contactPage, quoteForm, infoPages, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, productDetail, branding, footerSettings, contactInfo, socialLinks, seo } = req.body;
 
     let content = await SiteContent.findOne({ key: 'homepage' });
 
@@ -335,14 +339,36 @@ exports.updateSiteContent = async (req, res, next) => {
       content.markModified('partnershipCta');
     }
 
+    if (branding) {
+      if (!content.branding) content.branding = {};
+      ['logo', 'logoAlt', 'logoAltAr'].forEach((field) => {
+        if (branding[field] !== undefined) content.branding[field] = branding[field];
+      });
+      if (Array.isArray(branding.seals)) content.branding.seals = branding.seals;
+      content.markModified('branding');
+    }
+
     if (footerSettings) {
       if (!content.footerSettings) content.footerSettings = {};
-      if (footerSettings.tagline !== undefined) content.footerSettings.tagline = footerSettings.tagline;
-      if (footerSettings.taglineAr !== undefined) content.footerSettings.taglineAr = footerSettings.taglineAr;
-      if (footerSettings.newsletterTitle !== undefined) content.footerSettings.newsletterTitle = footerSettings.newsletterTitle;
-      if (footerSettings.newsletterTitleAr !== undefined) content.footerSettings.newsletterTitleAr = footerSettings.newsletterTitleAr;
-      if (footerSettings.copyright !== undefined) content.footerSettings.copyright = footerSettings.copyright;
-      if (footerSettings.copyrightAr !== undefined) content.footerSettings.copyrightAr = footerSettings.copyrightAr;
+      [
+        'tagline',
+        'taglineAr',
+        'newsletterTitle',
+        'newsletterTitleAr',
+        'newsletterPlaceholder',
+        'newsletterPlaceholderAr',
+        'newsletterBtn',
+        'newsletterBtnAr',
+        'newsletterDone',
+        'newsletterDoneAr',
+        'newsletterError',
+        'newsletterErrorAr',
+        'copyright',
+        'copyrightAr',
+      ].forEach((field) => {
+        if (footerSettings[field] !== undefined) content.footerSettings[field] = footerSettings[field];
+      });
+      if (Array.isArray(footerSettings.links)) content.footerSettings.links = footerSettings.links;
       content.markModified('footerSettings');
     }
 

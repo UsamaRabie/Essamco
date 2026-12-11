@@ -508,10 +508,53 @@ async function writeSiteContent(brandItems) {
   };
   content.markModified('partnershipCta');
 
+  content.branding = {
+    ...(content.branding?.toObject?.() || {}),
+    logo: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png',
+    logoAlt: 'Essamco logo',
+    logoAltAr: 'شعار عصامكو',
+    seals: [
+      {
+        image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957485/pca4jfks6x5ev4opz3ud.png',
+        alt: 'ISO 9001',
+        altAr: 'أيزو 9001',
+      },
+      {
+        image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/cmjcsaxawol4li7wtdjv.png',
+        alt: 'ISO 14001',
+        altAr: 'أيزو 14001',
+      },
+      {
+        image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957479/rphc1uajlybkybgpc9ci.png',
+        alt: 'ISO 45001',
+        altAr: 'أيزو 45001',
+      },
+    ],
+  };
+  content.markModified('branding');
+
   content.footerSettings = {
     ...(content.footerSettings?.toObject?.() || {}),
     tagline: 'Manufacturing trusted chemical solutions since 1997.',
     taglineAr: 'تصنيع حلول كيميائية موثوقة منذ عام 1997.',
+    newsletterTitle: 'Subscribe to Newsletter',
+    newsletterTitleAr: 'اشترك في النشرة البريدية',
+    newsletterPlaceholder: 'Enter email address',
+    newsletterPlaceholderAr: 'أدخل بريدك الإلكتروني',
+    newsletterBtn: 'Join',
+    newsletterBtnAr: 'اشترك',
+    newsletterDone: 'Thanks, your email is saved.',
+    newsletterDoneAr: 'تم تسجيل بريدك، شكرًا لك.',
+    newsletterError: 'We could not save that address. Please try again.',
+    newsletterErrorAr: 'تعذر حفظ بريدك، يرجى المحاولة مرة أخرى.',
+    links: [
+      { label: 'Home', labelAr: 'الرئيسية', href: '/en' },
+      { label: 'Products', labelAr: 'منتجاتنا', href: '/en/products' },
+      { label: 'About Us', labelAr: 'من نحن', href: '/en/about' },
+      { label: 'Contact Us', labelAr: 'تواصل معنا', href: '/en/contact' },
+      { label: 'Institutional Solutions', labelAr: 'الحلول المؤسسية', href: '/en/institutional' },
+      { label: 'Private Label', labelAr: 'التصنيع للغير', href: '/en/private-label' },
+    ],
     copyright: '© 2026 Essamco. All rights reserved.',
     copyrightAr: '© 2026 عصامكو. جميع الحقوق محفوظة.',
   };
