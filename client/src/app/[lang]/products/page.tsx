@@ -76,7 +76,7 @@ export default function ProductsPage() {
   const current = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const heading = activeCategory
     ? isAr
-      ? `${activeCategory.nameAr || activeCategory.name}`
+      ? `منتجات ${activeCategory.nameAr || activeCategory.name}`
       : `${activeCategory.name} Products`
     : isAr
     ? 'منتجاتنا'

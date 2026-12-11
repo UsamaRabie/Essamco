@@ -13,7 +13,10 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
   const isAr = lang === 'ar';
   const name = isAr ? product.nameAr || product.name : product.name;
   const description = isAr ? product.descriptionAr || product.description : product.description;
-  const oneLine = (description || '').split(/(?<=[.!?])\s/)[0].slice(0, 90);
+  const firstSentence = (description || '').split(/(?<=[.!?])\s/)[0];
+  // Cut on a word boundary so a four column grid never shows half a word.
+  const oneLine =
+    firstSentence.length > 92 ? `${firstSentence.slice(0, 92).replace(/\s+\S*$/, '')}…` : firstSentence;
 
   return (
     <Link
@@ -30,7 +33,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
       </div>
       <div className="flex flex-1 flex-col px-2 pb-1 pt-3">
         <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#171a1e]">{name}</h3>
-        <p className="mt-1 line-clamp-1 text-[12.5px] text-[#8a929a]">{oneLine}</p>
+        <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-[#8a929a]">{oneLine}</p>
         <span className="mt-auto block w-full rounded-[10px] bg-[#1f3161] py-2.5 pt-2.5 text-center text-[13.5px] font-semibold text-white transition-colors group-hover:bg-[#17264c]" style={{ marginTop: 'auto' }}>
           {isAr ? 'عرض' : 'View'}
         </span>

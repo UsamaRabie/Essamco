@@ -5,12 +5,20 @@ import { useLanguage } from '../context/LanguageContext';
 import { submitInquiry } from '../lib/api';
 import { X, Send, CheckCircle2, ShieldAlert, Beaker, Building, Mail, Phone, User } from 'lucide-react';
 
+interface QuoteProduct {
+  id?: string;
+  name: string;
+  nameAr?: string;
+}
+
 interface GeneralQuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Set when the quote was opened from a product page, so the record names the product. */
+  product?: QuoteProduct | null;
 }
 
-export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, onClose }) => {
+export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, onClose, product = null }) => {
   const { t, language, direction } = useLanguage();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -21,7 +29,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
     email: '',
     phone: '',
     company: '',
-    sector: 'Hospital & Healthcare Disinfection',
+    sector: '',
     quantityNeeded: 'Bulk Industrial Drums / IBC',
     message: '',
   });
@@ -33,14 +41,20 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
     setSubmitting(true);
     setErrorMessage('');
 
+    const productName = product ? (language === 'ar' ? product.nameAr || product.name : product.name) : '';
     const res = await submitInquiry({
       fullName: formData.fullName,
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
-      productName: `Sector Inquiry: ${formData.sector}`,
+      productId: product?.id,
+      productName: productName || `Sector Inquiry: ${formData.sector}`,
       quantityNeeded: formData.quantityNeeded,
-      message: formData.message || `Wholesale / custom formulation inquiry for ${formData.sector}`,
+      message:
+        formData.message ||
+        (productName
+          ? `Quote request for ${productName} — ${formData.sector}`
+          : `Wholesale / custom formulation inquiry for ${formData.sector}`),
     });
 
     setSubmitting(false);
@@ -196,10 +210,14 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                     Application Sector
                   </label>
                   <select
+                    required
                     value={formData.sector}
                     onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
                     className="w-full px-3 py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none font-medium transition-all"
                   >
+                    <option value="" disabled>
+                      Select the application sector
+                    </option>
                     <option value="Hospital & Healthcare Disinfection">Hospital & Healthcare Disinfection</option>
                     <option value="Car Care & Automotive Wash">Car Care & Automotive Wash</option>
                     <option value="Facility & Hotel Housekeeping">Facility & Hotel Housekeeping</option>

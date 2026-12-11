@@ -5,7 +5,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { Navbar } from '../../../components/Navbar';
 import { ShowcaseFooter } from '../../../components/ShowcaseFooter';
 import { GeneralQuoteModal } from '../../../components/GeneralQuoteModal';
-import { fetchSiteContent, submitInquiry } from '../../../lib/api';
+import { fetchSiteContent, submitContact, submitInquiry } from '../../../lib/api';
 import { SiteContent } from '../../../types';
 import { Phone, Mail, MapPin, CheckCircle2, ChevronRight, ChevronLeft, Loader2 } from 'lucide-react';
 
@@ -57,14 +57,14 @@ export default function ContactPage({ params }: PageProps) {
     }
     setSending(true);
     setError('');
-    const res = await submitInquiry({
+    const res = await submitContact({
       fullName: form.fullName,
       email: form.email,
       phone: form.phone,
       company: form.company,
       message: form.message,
-      productName: isAr ? 'تواصل من صفحة اتصل بنا' : 'Contact page message',
-    });
+      source: 'contact-page',
+    } as any);
     setSending(false);
     if (res.success) {
       setSent(true);

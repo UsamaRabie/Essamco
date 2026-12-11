@@ -278,7 +278,11 @@ export default function ProductDetailPage() {
         contact={siteContent?.contactInfo}
         onOpenAdmin={() => undefined}
       />
-      <GeneralQuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      <GeneralQuoteModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        product={product ? { id: product._id, name: product.name, nameAr: product.nameAr } : null}
+      />
     </div>
   );
 }

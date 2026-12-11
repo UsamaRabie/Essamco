@@ -220,6 +220,14 @@ async function seedDemo() {
   };
   content.markModified('about');
 
+  content.productDetail = {
+    ...(content.productDetail?.toObject?.() || {}),
+    showSpecs: true,
+    showFeatures: true,
+    showPackaging: true,
+  };
+  content.markModified('productDetail');
+
   content.stats = {
     ...(content.stats?.toObject?.() || {}),
     founded: '1997',
