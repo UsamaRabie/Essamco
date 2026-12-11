@@ -58,6 +58,8 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
     { url: socialLinks?.linkedin, label: 'LinkedIn', icon: 'linkedin' as const },
     { url: socialLinks?.instagram, label: 'Instagram', icon: 'instagram' as const },
     { url: socialLinks?.youtube, label: 'YouTube', icon: 'youtube' as const },
+    // A client may well have a TikTok, so it is a real option, not a leftover field.
+    { url: socialLinks?.tiktok, label: 'TikTok', icon: 'tiktok' as const },
   ].filter((s) => s.url && s.url.trim());
 
   const handleSubscribe = async (e: React.FormEvent) => {

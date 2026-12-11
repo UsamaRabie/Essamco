@@ -196,7 +196,7 @@ export default function OverviewTab({
               <tr>
                 <th className="p-3">العميل / المنشأة</th>
                 <th className="p-3">المنتج / المتطلب</th>
-                <th className="p-3">الكمية التقديرية</th>
+                <th className="p-3">قطاع التطبيق</th>
                 <th className="p-3">حالة الطلب</th>
                 <th className="p-3 text-left">التاريخ</th>
               </tr>
@@ -215,7 +215,7 @@ export default function OverviewTab({
                     {inq.productName || 'طلب توريد عام'}
                   </td>
                   <td className="p-3 text-[#3c4653] font-medium">
-                    {inq.quantityNeeded || 'كميات تجارية'}
+                    {inq.sector || '—'}
                   </td>
                   <td className="p-3">
                     <span

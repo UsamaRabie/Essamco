@@ -1,10 +1,11 @@
 import { fetchSiteContent } from './api';
 
 // One shared fetch of the public site content for the pieces that render on every
-// page (navbar, quote modal). Short TTL so a dashboard edit shows up on reload
-// without hammering the API on every navigation.
+// page (navbar, quote modal). No caching across navigations: an admin saves a label
+// and expects to see it on the very next click, so each navigation refetches. Two
+// components on the same render still share the single in-flight request.
 let cache: { at: number; value: Promise<any> } | null = null;
-const TTL_MS = 20_000;
+const TTL_MS = 0;
 
 export function getSiteContentOnce(): Promise<any> {
   const now = Date.now();
