@@ -114,6 +114,14 @@ export default function ProductDetailPage() {
   const sizes = product.packSizes || [];
   const sizesAr = product.packSizesAr || [];
   const sizeLabel = (i: number) => (isAr ? sizesAr[i] || sizes[i] : sizes[i]);
+
+// Numeric runs inside an RTL paragraph get reordered by the bidi algorithm, so a
+// range like 7.5 - 8.5 renders as 8.5 - 7.5. Each run is wrapped in a bidi
+// isolate (U+2066 LRI ... U+2069 PDI) so the digits and the dash keep their own
+// left-to-right order while the surrounding Arabic stays right-to-left.
+const NUMERIC_RUN = /\d+(?:[.,:]\d+)*(?:\s*[-\u2013]\s*\d+(?:[.,:]\d+)*)?/g;
+const isolateNumbers = (value: string) => value.replace(NUMERIC_RUN, (m) => `\u2066${m}\u2069`);
+
   const specLabelsEn: Record<string, string> = {
     phLevel: 'pH level',
     dilution: 'Dilution',
@@ -282,7 +290,7 @@ export default function ProductDetailPage() {
                   v ? (
                     <div key={k} className="flex justify-between gap-4 border-b border-[#f0f1f3] pb-2 text-[13.5px]">
                       <dt className="text-[#8a929a]">{isAr ? specLabels[k] || specLabelsEn[k] || k : specLabelsEn[k] || k}</dt>
-                      <dd className="font-medium text-[#171a1e]">{String(v)}</dd>
+                      <dd className="font-medium text-[#171a1e]">{isAr ? isolateNumbers(String(v)) : String(v)}</dd>
                     </div>
                   ) : null
                 )}
