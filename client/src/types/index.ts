@@ -224,6 +224,11 @@ export interface SiteContent {
     copyright: string;
     copyrightAr: string;
   };
+  productDetail?: {
+    showSpecs: boolean;
+    showFeatures: boolean;
+    showPackaging: boolean;
+  };
   contactInfo?: ContactInfo;
   socialLinks?: SiteSocialLinks;
   seo?: SiteSeo;

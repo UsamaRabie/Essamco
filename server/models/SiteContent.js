@@ -600,6 +600,11 @@ const siteContentSchema = new mongoose.Schema(
         },
       ],
     },
+    productDetail: {
+      showSpecs: { type: Boolean, default: false },
+      showFeatures: { type: Boolean, default: false },
+      showPackaging: { type: Boolean, default: false },
+    },
     partnershipCta: {
       title: { type: String, default: 'Ready to discuss a supply partnership' },
       titleAr: { type: String, default: 'جاهز لمناقشة شراكة توريد؟' },

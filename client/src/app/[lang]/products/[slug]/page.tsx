@@ -78,7 +78,9 @@ export default function ProductDetailPage() {
     [all, slug, product]
   );
 
-  const showSpecs = Boolean((siteContent as unknown as { productDetail?: { showSpecs?: boolean } })?.productDetail?.showSpecs);
+  const showSpecs = Boolean(siteContent?.productDetail?.showSpecs);
+  const showFeatures = Boolean(siteContent?.productDetail?.showFeatures);
+  const showPackaging = Boolean(siteContent?.productDetail?.showPackaging);
 
   if (loading) {
     return (
@@ -223,6 +225,31 @@ export default function ProductDetailPage() {
                   <Reveal key={p.slug} delay={i * 70} className="min-w-0">
                     <ProductCard product={p} lang={lang} />
                   </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {showFeatures && ((isAr ? product.featuresAr : product.features) || []).length > 0 && (
+            <section className="mt-10 rounded-[20px] border border-[#e7e8eb] p-6">
+              <h2 className="text-[20px] font-bold">{isAr ? 'المزايا والخصائص' : 'Features'}</h2>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {((isAr ? product.featuresAr : product.features) || []).map((f) => (
+                  <li key={f} className="flex gap-2 text-[13.5px] text-[#3c4653]">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1f3161]" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {showPackaging && sizes.length > 0 && (
+            <section className="mt-10 rounded-[20px] border border-[#e7e8eb] p-6">
+              <h2 className="text-[20px] font-bold">{isAr ? 'أشكال التعبئة' : 'Packaging formats'}</h2>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {sizes.map((s) => (
+                  <span key={s} className="rounded-full border border-[#d7dbdf] px-4 py-2 text-[13px] text-[#3c4653]">{s}</span>
                 ))}
               </div>
             </section>

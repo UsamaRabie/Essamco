@@ -40,6 +40,52 @@ export default function SiteContentTab({
 }: SiteContentTabProps) {
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
+      {/* PRODUCT PAGE EXTRAS: hidden by default so the page matches the reference */}
+      <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-4">
+        <div className="border-b border-[#eef0f2] pb-3">
+          <h3 className="text-sm font-bold text-[#171a1e] uppercase tracking-wider">
+            صفحة المنتج: أقسام إضافية (Product page extras)
+          </h3>
+          <p className="text-xs text-[#6b7480] mt-0.5">
+            أقسام إضافية تظهر أسفل منتجات ذات صلة. معطلة افتراضياً حتى تطابق الصفحة الفيديو المرجعي.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            { key: 'showSpecs', label: 'جدول المواصفات' },
+            { key: 'showFeatures', label: 'المزايا والخصائص' },
+            { key: 'showPackaging', label: 'أشكال التعبئة' },
+          ].map((item) => {
+            const pd = (siteContentData.productDetail || {}) as Record<string, boolean | undefined>;
+            const checked = Boolean(pd[item.key]);
+            return (
+              <label
+                key={item.key}
+                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-[#e7e8eb] bg-[#fafaf8] cursor-pointer"
+              >
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={(e) =>
+                    setSiteContentData((prev) => {
+                      if (!prev) return prev;
+                      const base = {
+                        showSpecs: Boolean(prev.productDetail?.showSpecs),
+                        showFeatures: Boolean(prev.productDetail?.showFeatures),
+                        showPackaging: Boolean(prev.productDetail?.showPackaging),
+                      };
+                      return { ...prev, productDetail: { ...base, [item.key]: e.target.checked } };
+                    })
+                  }
+                  className="w-4 h-4 accent-[#1f3161]"
+                />
+                <span className="text-xs font-bold text-[#171a1e]">{item.label}</span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
       {/* 1. STATS & METRICS (CRUD) */}
       <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-4">
         <div className="flex items-center justify-between border-b border-[#eef0f2] pb-3">
