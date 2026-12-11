@@ -15,7 +15,18 @@ batch helper `client/batch.mjs` / `batch2.mjs`. Downscale before reading.
 - 8f8ac7b: real brand marks, clean retail/institutional photos, Next image cache
   trap noted (rm -rf client/.next/cache/images after replacing a file in place).
 
-## Cloudinary state
+## Cloudinary state (WORKING)
+- Cloud name tyxw5abu, unsigned preset essamco_unsigned, asset folder essamco.
+  Created through the stored console login in the vault. The API key and secret
+  were never read and are not needed.
+- All 63 default images are uploaded and their URLs live in seed-content.js,
+  seed.js, seed-products.js, models/SiteContent.js and the controller fallbacks.
+  Re-upload with the same curl call to the preset if a default image changes,
+  then replace the old URL everywhere.
+- The vault login is a console login only. dlmuy21ih, the cloud the portfolio
+  uses, is a DIFFERENT account this login cannot reach.
+
+## Cloudinary state (old notes)
 - Cloud name: dlmuy21ih (from the portfolio's public delivery URLs).
 - Vault item "Cloudinary (usama.rabie.dev)" is a CONSOLE LOGIN (email+password),
   not an API key/secret. Files at /home/sandbox/.vault/cloudinary-usama-rabie-dev-68844e/
@@ -29,6 +40,9 @@ batch helper `client/batch.mjs` / `batch2.mjs`. Downscale before reading.
   home-care tile, 64-char card descriptions.
 
 ## Next
+0. Why Choose Us image (489x660 drawn at 1240) and the copy audit.
+   Source ceiling: no photograph above ~900px exists anywhere; the reference is
+   1280x720 and images/facilities are 50-110px thumbnails. Do not fake-upscale.
 1. Content audit page by page (EN+AR): list every visible string/image with its
    current source; move hardcoded ones into siteContent seeded with today's text.
    Known hardcoded: nav+footer logo, ISO seals (home+About), stats band labels,
