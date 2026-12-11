@@ -1,90 +1,91 @@
 'use client';
 
-import React, { useState, useEffect, use } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useLanguage } from '../../../../context/LanguageContext';
 import { Navbar } from '../../../../components/Navbar';
 import { ShowcaseFooter } from '../../../../components/ShowcaseFooter';
-import { MultiImageGallery } from '../../../../components/MultiImageGallery';
-import { ServiceQuoteForm } from '../../../../components/ServiceQuoteForm';
 import { GeneralQuoteModal } from '../../../../components/GeneralQuoteModal';
-import { fetchProductBySlug, fetchProducts, fetchSiteContent } from '../../../../lib/api';
-import { Product, SiteContent } from '../../../../types';
-import {
-  ShieldCheck,
-  ChevronRight,
-  CheckCircle2,
-  Package,
-  Droplets,
-  Layers,
-  Sparkles,
-  MessageCircle,
-  FileCheck,
-  Activity,
-  Box,
-} from 'lucide-react';
+import { ProductCard } from '../../../../components/ProductCard';
+import { Reveal } from '../../../../components/Reveal';
+import { fetchProductBySlug, fetchProducts, fetchCategories, fetchSiteContent } from '../../../../lib/api';
+import { Category, Product, SiteContent } from '../../../../types';
 
-interface PageProps {
-  params: Promise<{ lang: string; slug: string }>;
-}
+const BRAND_LOGOS: Record<string, string> = {
+  brilliant: '/images/ref/brands/brillant.jpg',
+  brillant: '/images/ref/brands/brillant.jpg',
+  savon: '/images/ref/brands/savon.jpg',
+  savon_sa: '/images/ref/brands/savon.jpg',
+  whiff: '/images/ref/brands/whiff.jpg',
+  power: '/images/ref/brands/power3.jpg',
+  essamco: '/images/logo-essamco.png',
+  'power 3': '/images/ref/brands/power3.jpg',
+  power3: '/images/ref/brands/power3.jpg',
+  'power-3': '/images/ref/brands/power3.jpg',
+};
 
-export default function ProductDetailPage({ params }: PageProps) {
-  const resolvedParams = use(params);
-  const currentLang = resolvedParams.lang === 'en' ? 'en' : 'ar';
-  const slug = resolvedParams.slug;
-
-  const { language, setLanguage } = useLanguage();
-  const isAr = currentLang === 'ar';
-
-  useEffect(() => {
-    if (language !== currentLang) {
-      setLanguage(currentLang);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentLang]);
+export default function ProductDetailPage() {
+  const params = useParams<{ lang: string; slug: string }>();
+  const lang = params?.lang === 'en' ? 'en' : 'ar';
+  const slug = params?.slug as string;
+  const isAr = lang === 'ar';
+  const { setLanguage } = useLanguage();
 
   const [product, setProduct] = useState<Product | null>(null);
+  const [all, setAll] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
   const [loading, setLoading] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  const [typeIndex, setTypeIndex] = useState(0);
+  const [sizeIndex, setSizeIndex] = useState(0);
   const [quoteOpen, setQuoteOpen] = useState(false);
 
   useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
+    setLanguage(lang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
 
-    Promise.all([fetchProductBySlug(slug), fetchSiteContent()]).then(
-      ([prodData, content]) => {
-        if (!isMounted) return;
-        if (content) setSiteContent(content);
-
-        if (prodData) {
-          setProduct(prodData);
-          setLoading(false);
-        } else {
-          // If not found in primary endpoint, check all products
-          fetchProducts().then((allProds) => {
-            if (!isMounted) return;
-            const found = allProds.find((p) => p.slug === slug);
-            setProduct(found || null);
-            setLoading(false);
-          });
-        }
-      }
-    );
-
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const [p, prods, cats, content] = await Promise.all([
+        fetchProductBySlug(slug),
+        fetchProducts(),
+        fetchCategories(),
+        fetchSiteContent(),
+      ]);
+      if (!alive) return;
+      setProduct(p);
+      setAll(prods);
+      setCategories(cats);
+      if (content) setSiteContent(content);
+      setLoading(false);
+    })();
     return () => {
-      isMounted = false;
+      alive = false;
     };
   }, [slug]);
 
+  const category = useMemo(
+    () => categories.find((c) => c.slug === product?.category) || null,
+    [categories, product]
+  );
+
+  const related = useMemo(
+    () => all.filter((p) => p.slug !== slug && p.category === product?.category).slice(0, 4),
+    [all, slug, product]
+  );
+
+  const showSpecs = Boolean((siteContent as unknown as { productDetail?: { showSpecs?: boolean } })?.productDetail?.showSpecs);
+
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-white">
+      <div className="flex min-h-screen flex-col bg-white">
         <Navbar onOpenQuote={() => setQuoteOpen(true)} />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-10 h-10 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-24 sm:px-6">
+          <div className="h-[420px] animate-pulse rounded-[24px] bg-[#eef3f2]" />
         </div>
       </div>
     );
@@ -92,211 +93,163 @@ export default function ProductDetailPage({ params }: PageProps) {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col bg-white text-[#171a1e]">
+      <div className="flex min-h-screen flex-col bg-white">
         <Navbar onOpenQuote={() => setQuoteOpen(true)} />
-        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-[#f4f5f6] flex items-center justify-center text-[#9ba0a6] mb-4">
-            <Package className="w-8 h-8" />
-          </div>
-          <h1 className="text-2xl font-bold text-[#171a1e] mb-2">
-            {isAr ? 'المنتج غير موجود في الكتالوج' : 'Product Not Found'}
-          </h1>
-          <p className="text-[#6b7480] text-sm max-w-md mb-6">
-            {isAr
-              ? 'عذراً، المنتج الذي تبحث عنه غير مسجل في قاعدة البيانات أو تم نقله.'
-              : 'The product you are looking for is not registered in the catalog database or was removed.'}
-          </p>
-          <Link
-            href={`/${language}/products`}
-            className="px-6 py-2.5 bg-[#1f3161] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-md shadow-blue-600/20"
-          >
-            {isAr ? 'العودة لكتالوج المنتجات' : 'Back to Products Catalog'}
+        <div className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-24 text-center sm:px-6">
+          <h1 className="text-[24px] font-extrabold">{isAr ? 'المنتج غير موجود' : 'Product not found'}</h1>
+          <Link href={`/${lang}/products`} className="mt-4 inline-block rounded-full bg-[#1f3161] px-6 py-3 text-[14px] font-semibold text-white">
+            {isAr ? 'كل المنتجات' : 'All products'}
           </Link>
         </div>
-        <ShowcaseFooter />
       </div>
     );
   }
 
-  const name = isAr ? product.nameAr || product.name : product.name || product.nameAr;
-  const description = isAr ? product.descriptionAr || product.description : product.description || product.descriptionAr;
-  const features = isAr && product.featuresAr && product.featuresAr.length > 0 ? product.featuresAr : product.features || [];
-
-  // Multi-image gallery preparation
-  const galleryImages =
-    product.images && product.images.length > 0
-      ? product.images
-      : [product.image || '/images/products/disinfectant-jerrycan.jpg', '/images/facilities/factory-tanks.jpg', '/images/facilities/warehouse.jpg'];
+  const name = isAr ? product.nameAr || product.name : product.name;
+  const description = isAr ? product.descriptionAr || product.description : product.description;
+  const types = (isAr ? product.featuresAr || product.features : product.features) || [];
+  const sizes = product.packSizes || [];
+  const brandLogo = BRAND_LOGOS[String(product.brand || '').toLowerCase().trim()];
+  const categoryName = category ? (isAr ? category.nameAr || category.name : category.name) : '';
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">
+    <div className="flex min-h-screen flex-col bg-white text-[#171a1e]">
       <Navbar onOpenQuote={() => setQuoteOpen(true)} />
+      <main className="flex-1 pb-16">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <nav aria-label="breadcrumb" className="mt-4 flex flex-wrap items-center gap-2 rounded-[10px] bg-[#1f3161] px-4 py-2.5 text-[13px] text-white/85">
+            <Link href={`/${lang}/products`} className="hover:text-white">{isAr ? 'المنتجات' : 'Products'}</Link>
+            {categoryName && (
+              <>
+                <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <Link href={`/${lang}/products?category=${product.category}`} className="hover:text-white">{categoryName}</Link>
+              </>
+            )}
+            <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <span className="font-semibold text-white">{name}</span>
+          </nav>
 
-      <main className="flex-1">
-        {/* Breadcrumb Navigation Bar */}
-        <section className="bg-[#fafaf8] border-b border-[#e7e8eb] py-4">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-xs font-semibold text-[#6b7480]">
-              <Link href={`/${currentLang}`} className="hover:text-[#1f3161] transition-colors">
-                {isAr ? 'الرئيسية' : 'Home'}
-              </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-[#9ba0a6] ${isAr ? 'rotate-180' : ''}`} />
-              <Link href={`/${currentLang}/products`} className="hover:text-[#1f3161] transition-colors">
-                {isAr ? 'دليل المنتجات' : 'Products'}
-              </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-[#9ba0a6] ${isAr ? 'rotate-180' : ''}`} />
-              <span className="text-[#171a1e] font-bold truncate max-w-xs sm:max-w-md">
-                {name}
-              </span>
-            </nav>
-          </div>
-        </section>
-
-        {/* Main Product Showcase Stage */}
-        <section className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            
-            {/* Left Column: Multi-Image Interactive Gallery (6 cols) */}
-            <div className="lg:col-span-6 w-full">
-              <MultiImageGallery images={galleryImages} alt={name || 'Essamco Product'} />
-            </div>
-
-            {/* Right Column: Specifications & Details (6 cols) */}
-            <div className="lg:col-span-6 flex flex-col text-start">
-              {/* Badges strip */}
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                {product?.brand && (
-                  <span className="px-3 py-1 rounded-full bg-[#1f3161] text-white text-xs font-bold uppercase shadow-2xs">
-                    {product.brand}
+          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-[24px] bg-[#1f3161] p-6">
+                {brandLogo ? (
+                  <span className="absolute left-5 top-5 z-10 rounded-full bg-white px-3 py-1.5 shadow-sm">
+                    <img src={brandLogo} alt={product.brand} className="h-5 w-auto object-contain" />
                   </span>
-                )}
-                {product?.category && (
-                  <span className="px-3 py-1 rounded-full bg-[#eef3f2] text-blue-900 text-xs font-bold">
-                    {product.category}
-                  </span>
-                )}
-                {product?.inStock && (
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
-                    {isAr ? 'متوفر للتوريد الفوري' : 'In Stock - Bulk Ready'}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171a1e] tracking-tight leading-tight">
-                {name}
-              </h1>
-
-              <div className="mt-4 text-sm sm:text-[15px] text-[#3c4653] leading-relaxed font-normal whitespace-pre-line">
-                <p>{description}</p>
-              </div>
-
-              {/* Technical Specifications Table */}
-              {product?.specifications && (
-                <div className="mt-7 p-5 rounded-2xl bg-[#fafaf8] border border-[#e7e8eb] shadow-2xs">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#6b7480] mb-3 flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[#1f3161]" />
-                    <span>{isAr ? 'المواصفات الفنية والفيزيائية' : 'Technical Specifications'}</span>
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
-                      <span className="text-[#6b7480]">{isAr ? 'الرقم الهيدروجيني (pH):' : 'pH Level:'}</span>
-                      <span dir="ltr" className="font-bold text-[#171a1e]">{product.specifications.phLevel || '7.0 - 8.0'}</span>
-                    </div>
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
-                      <span className="text-[#6b7480]">{isAr ? 'نسبة التخفيف الموصى بها:' : 'Dilution Ratio:'}</span>
-                      <span dir="ltr" className="font-bold text-[#171a1e]">{product.specifications.dilution || '1:10 - 1:50'}</span>
-                    </div>
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
-                      <span className="text-[#6b7480]">{isAr ? 'المظهر واللون:' : 'Color:'}</span>
-                      <span className="font-bold text-[#171a1e]">{product.specifications.color || 'Clear'}</span>
-                    </div>
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
-                      <span className="text-[#6b7480]">{isAr ? 'الرائحة العطرية:' : 'Fragrance:'}</span>
-                      <span className="font-bold text-[#171a1e]">{product.specifications.fragrance || 'Pleasant'}</span>
-                    </div>
-                  </div>
+                ) : null}
+                <div className="flex h-[340px] items-center justify-center sm:h-[420px]">
+                  <img src={product.image} alt={name} className="h-full w-auto object-contain" />
                 </div>
-              )}
+              </div>
+            </Reveal>
 
-              {/* Packaging Sizes */}
-              {product?.packSizes && product.packSizes.length > 0 && (
-                <div className="mt-6">
-                  <h3 className="text-xs font-bold text-[#3c4653] mb-2 flex items-center gap-1.5">
-                    <Box className="w-4 h-4 text-[#1f3161]" />
-                    <span>{isAr ? 'العبوات والأحجام المتاحة للتوريد:' : 'Available Packaging Formats:'}</span>
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {product.packSizes.map((size, idx) => (
-                      <span
-                        key={idx}
-                        dir="ltr"
-                        className="px-3 py-1 rounded-xl bg-[#f4f5f6] border border-[#e7e8eb] text-xs font-bold text-[#171a1e]"
+            <div>
+              <Reveal>
+                <h1 className="text-[26px] font-extrabold leading-tight tracking-[-0.01em] sm:text-[32px]">{name}</h1>
+                <p className={`mt-3 text-[14px] leading-relaxed text-[#3c4653] ${expanded ? '' : 'line-clamp-4'}`}>{description}</p>
+                {description && description.length > 220 && (
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((v) => !v)}
+                    className="mt-1 text-[13.5px] font-semibold text-[#1f3161] hover:underline"
+                  >
+                    {expanded ? (isAr ? 'أقل' : 'Read Less') : isAr ? 'اقرأ المزيد' : 'Read More'}
+                  </button>
+                )}
+              </Reveal>
+
+              {types.length > 0 && (
+                <Reveal delay={80}>
+                  <h2 className="mt-7 text-[17px] font-bold">{isAr ? 'الأنواع المتوفرة' : 'Available types'}</h2>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    {types.slice(0, 5).map((t, i) => (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => setTypeIndex(i)}
+                        className={`rounded-full px-4 py-2 text-[13px] font-medium transition ${
+                          typeIndex === i
+                            ? 'bg-[#1f3161] text-white'
+                            : 'border border-[#d7dbdf] text-[#3c4653] hover:border-[#1f3161]'
+                        }`}
                       >
-                        {size}
-                      </span>
+                        {t}
+                      </button>
                     ))}
                   </div>
-                </div>
+                </Reveal>
               )}
 
-              {/* Performance Features Checklist */}
-              {features.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-[#eef0f2]">
-                  <h3 className="text-xs font-bold text-[#3c4653] mb-3 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>{isAr ? 'المزايا الفنية للمنتج:' : 'Performance Features:'}</span>
-                  </h3>
-                  <ul className="space-y-2">
-                    {features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2.5 text-xs text-[#3c4653] font-medium">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
+              {sizes.length > 0 && (
+                <Reveal delay={120}>
+                  <h2 className="mt-6 text-[17px] font-bold">{isAr ? 'الأحجام المتوفرة' : 'Available Sizes'}</h2>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    {sizes.map((s, i) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => setSizeIndex(i)}
+                        className={`rounded-full px-4 py-2 text-[13px] font-medium transition ${
+                          sizeIndex === i
+                            ? 'bg-[#1f3161] text-white'
+                            : 'border border-[#d7dbdf] text-[#3c4653] hover:border-[#1f3161]'
+                        }`}
+                      >
+                        {s}
+                      </button>
                     ))}
-                  </ul>
-                </div>
+                  </div>
+                </Reveal>
               )}
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
-                <a
-                  href="#quote-form-section"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#1f3161] hover:bg-[#182747] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all text-center cursor-pointer"
+              <Reveal delay={160}>
+                <button
+                  type="button"
+                  onClick={() => setQuoteOpen(true)}
+                  className="mt-7 w-full rounded-[10px] bg-[#1f3161] py-3.5 text-[14.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17264c] hover:shadow-[0_10px_24px_rgba(31,49,97,0.28)]"
                 >
-                  {isAr ? 'طلب تسعير لهذا المنتج الآن' : 'Request Pricing For This Product'}
-                </a>
-
-                <a
-                  href="https://wa.me/201001234567"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{isAr ? 'طلب عينة عبر واتساب' : 'Request Sample via WhatsApp'}</span>
-                </a>
-              </div>
+                  {isAr ? 'طلب عرض سعر' : 'Request a Quote'}
+                </button>
+              </Reveal>
             </div>
-
           </div>
-        </section>
 
-        {/* Embedded Quotation & Contact Form on the SAME Page */}
-        <section className="py-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ServiceQuoteForm
-            defaultSubject={product?.name}
-            defaultSubjectAr={product?.nameAr}
-            itemType="product"
-            itemId={product?._id || slug}
-          />
-        </section>
+          {related.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-[22px] font-extrabold sm:text-[26px]">{isAr ? 'منتجات ذات صلة' : 'Related Products'}</h2>
+              <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+                {related.map((p, i) => (
+                  <Reveal key={p.slug} delay={i * 70}>
+                    <ProductCard product={p} lang={lang} />
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {showSpecs && (
+            <section className="mt-14 rounded-[20px] border border-[#e7e8eb] p-6">
+              <h2 className="text-[20px] font-bold">{isAr ? 'المواصفات' : 'Specifications'}</h2>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                {Object.entries(product.specifications || {}).map(([k, v]) =>
+                  v ? (
+                    <div key={k} className="flex justify-between gap-4 border-b border-[#f0f1f3] pb-2 text-[13.5px]">
+                      <dt className="text-[#8a929a]">{k}</dt>
+                      <dd className="font-medium text-[#171a1e]">{String(v)}</dd>
+                    </div>
+                  ) : null
+                )}
+              </dl>
+            </section>
+          )}
+        </div>
       </main>
-
       <ShowcaseFooter
         content={siteContent?.footerSettings}
         socialLinks={siteContent?.socialLinks}
+        contact={siteContent?.contactInfo}
+        onOpenAdmin={() => undefined}
       />
-
       <GeneralQuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );

@@ -1,89 +1,75 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
-import { SiteContent, ShowcaseCard } from '../types';
+import { Reveal } from './Reveal';
+import { SiteContent } from '../types';
 
-interface ShowcaseInstitutionalProps {
+interface Props {
   content?: SiteContent['institutional'];
-  onOpenQuote?: () => void;
+  onOpenQuote: () => void;
 }
 
-export const ShowcaseInstitutional: React.FC<ShowcaseInstitutionalProps> = ({ content }) => {
+export function ShowcaseInstitutional({ content }: Props) {
   const { language } = useLanguage();
-  const router = useRouter();
   const isAr = language === 'ar';
-
-  const title = isAr
-    ? content?.titleAr || 'الحلول المؤسسية'
-    : content?.title || 'Institutional Solutions';
-
-  const subtitle = isAr
-    ? content?.subtitleAr ||
-      'توريد بالجملة، تعبئة مخصصة وتوثيق للمدارس والمستشفيات والقطاع الصناعي.'
-    : content?.subtitle ||
-      'Bulk supply, Custom packaging and documentation for schools, hospitals and industry.';
-
-  const cards: ShowcaseCard[] = content?.cards || [];
-
-  const handleCardClick = (slug: string) => {
-    router.push(`/${language}/institutional/${slug}`);
-  };
-
-  const handleViewMore = () => {
-    router.push(`/${language}/institutional`);
-  };
+  const cards = (content?.cards || []).slice(0, 3);
 
   return (
-    <section id="institutional" className="section-tint py-12 sm:py-14">
-      <div className="section-shell">
-        <div className="section-inner">
-          <div className="text-start">
-            <h2 className="section-title">{title}</h2>
-            <p className="section-sub">{subtitle}</p>
+    <section id="institutional" className="bg-[#eef3f2] py-14 sm:py-20">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <Reveal>
+          <div className="max-w-[640px]">
+            <h2 className="text-[24px] font-extrabold tracking-[-0.01em] text-[#171a1e] sm:text-[32px]">
+              {isAr ? content?.titleAr || 'الحلول المؤسسية' : content?.title || 'Institutional solutions'}
+            </h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-[#3c4653] sm:text-[15px]">
+              {isAr ? content?.subtitleAr || '' : content?.subtitle || ''}
+            </p>
           </div>
+        </Reveal>
 
-          <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {cards.map((card, idx) => {
-              const cardTitle = isAr && card.titleAr ? card.titleAr : card.title;
-              const cardSlug = card.slug || `solution-${idx + 1}`;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleCardClick(cardSlug)}
-                  className="group relative h-[190px] sm:h-[200px] rounded-[24px] overflow-hidden bg-[#dfe7ea] text-start"
-                >
-                  <Image
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((card, i) => (
+            <Reveal key={card.slug || card.title} delay={i * 90}>
+              <Link
+                href={card.slug ? `/${language}/institutional/${card.slug}` : `/${language}/institutional`}
+                className="group block overflow-hidden rounded-[22px] bg-white p-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,24,40,0.12)]"
+              >
+                <div className="overflow-hidden rounded-[16px]">
+                  <img
                     src={card.image}
-                    alt={cardTitle}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                    alt={isAr ? card.titleAr || card.title : card.title}
+                    className="h-[210px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 flex min-h-[54px] items-center bg-white/95 px-4 py-3 backdrop-blur-[2px]">
-                    <h3 className="line-clamp-2 text-[15px] sm:text-base font-semibold leading-snug text-[#171a1e]">
-                      {cardTitle}
-                    </h3>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={handleViewMore}
-              className="btn-navy h-12 w-full sm:w-[380px] text-sm"
-            >
-              {isAr ? 'عرض المزيد' : 'View More'}
-            </button>
-          </div>
+                </div>
+                <div className="px-3 pb-3 pt-4">
+                  <h3 className="text-[15.5px] font-bold leading-snug text-[#171a1e]">
+                    {isAr ? card.titleAr || card.title : card.title}
+                  </h3>
+                  {(card.shortDescription || card.shortDescriptionAr) && (
+                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-[#8a929a]">
+                      {isAr ? card.shortDescriptionAr || card.shortDescription : card.shortDescription}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal delay={120}>
+          <div className="mt-9 flex justify-center">
+            <Link
+              href={`/${language}/institutional`}
+              className="rounded-full bg-[#1f3161] px-7 py-3 text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17264c] hover:shadow-[0_10px_24px_rgba(31,49,97,0.28)]"
+            >
+              {isAr ? 'اعرف المزيد' : 'Learn more'}
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
-};
+}

@@ -1,184 +1,177 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
-import { ChevronDown, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenQuote: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
-  const { language, setLanguage, direction } = useLanguage();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const moreRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, []);
-
+export function Navbar({ onOpenQuote }: NavbarProps) {
+  const { language, setLanguage } = useLanguage();
   const isAr = language === 'ar';
+  const pathname = usePathname() || '/';
+  const [scrolled, setScrolled] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navLinks = [
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMoreOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const rest = pathname.replace(/^\/(en|ar)/, '');
+  const otherLang = isAr ? 'en' : 'ar';
+
+  const links = [
     { label: isAr ? 'الرئيسية' : 'Home', href: `/${language}` },
-    { label: isAr ? 'منتجاتنا' : 'Products', href: `/${language}/products` },
+    { label: isAr ? 'المنتجات' : 'Products', href: `/${language}/products` },
     { label: isAr ? 'من نحن' : 'About Us', href: `/${language}/about` },
-    { label: isAr ? 'تواصل معنا' : 'Contact Us', href: `/${language}/contact` },
+    { label: isAr ? 'اتصل بنا' : 'Contact Us', href: `/${language}/contact` },
   ];
 
   const moreLinks = [
-    { label: isAr ? 'الحلول المؤسسية' : 'Institutional Solutions', href: `/${language}/institutional` },
-    { label: isAr ? 'التصنيع للغير' : 'Private Label', href: `/${language}/private-label` },
+    { label: isAr ? 'الوظائف' : 'Careers', href: `/${language}/careers` },
+    { label: isAr ? 'الأسئلة الشائعة' : 'FAQ', href: `/${language}/faq` },
+    { label: isAr ? 'المدونة' : 'Blog', href: `/${language}/blog` },
   ];
+
+  const isActive = (href: string) => pathname === href || (href !== `/${language}` && pathname.startsWith(href));
 
   return (
     <header
-      className={`w-full sticky top-0 z-40 bg-white transition-shadow duration-300 border-b border-[#ececec] ${
-        scrolled ? 'shadow-[0_1px_12px_rgba(23,26,30,0.06)]' : ''
+      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_1px_0_rgba(0,0,0,0.06),0_6px_24px_rgba(16,24,40,0.06)]' : 'shadow-[0_1px_0_rgba(0,0,0,0.04)]'
       }`}
     >
-      <div className="section-shell">
-        <div className="section-inner flex items-center justify-between h-[72px] lg:h-[84px] gap-6">
-          {/* Brand */}
-          <a href={`/${language}`} className="flex items-center shrink-0" aria-label="Essamco">
-            <Image
-              src="/images/logo-essamco.png"
-              alt="ESSAMCO International Chemicals Co."
-              width={140}
-              height={73}
-              className="object-contain w-[104px] lg:w-[126px] h-auto"
-              priority
-            />
-          </a>
+      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href={`/${language}`} className="flex shrink-0 items-center gap-2" aria-label={isAr ? 'عصامكو' : 'Essamco'}>
+          <Image
+            src="/images/logo-essamco.png"
+            alt={isAr ? 'شعار عصامكو' : 'Essamco logo'}
+            width={140}
+            height={73}
+            className="h-10 w-auto object-contain"
+            priority
+          />
+        </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-9">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-[15px] font-medium text-[#171a1e] hover:text-[#1f3161] transition-colors py-2"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <div className="relative" ref={moreRef}>
-              <button
-                type="button"
-                onClick={() => setMoreOpen((v) => !v)}
-                className="flex items-center gap-1.5 text-[15px] font-medium text-[#171a1e] hover:text-[#1f3161] transition-colors py-2"
-                aria-expanded={moreOpen}
-                aria-haspopup="true"
-              >
-                <span>{isAr ? 'المزيد' : 'More'}</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform ${moreOpen ? 'rotate-180' : ''}`}
-                  strokeWidth={1.75}
-                />
-              </button>
-              {moreOpen && (
-                <div className="absolute top-full mt-2 end-0 min-w-[230px] bg-white rounded-2xl border border-[#e7e8eb] shadow-lg py-2">
-                  {moreLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMoreOpen(false)}
-                      className="block px-4 py-2.5 text-sm text-[#3c4653] hover:bg-[#eef3f2] hover:text-[#1f3161] transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              )}
+        <nav className="hidden items-center gap-8 lg:flex" aria-label={isAr ? 'القائمة الرئيسية' : 'Main menu'}>
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="group relative py-2 text-[14px] font-medium text-[#3c4653] transition-colors hover:text-[#1f3161]"
+            >
+              {link.label}
+              <span
+                className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-center rounded-full bg-[#1f3161] transition-transform duration-300 ${
+                  isActive(link.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}
+              />
+            </Link>
+          ))}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              aria-haspopup="true"
+              className="group flex items-center gap-1.5 py-2 text-[14px] font-medium text-[#3c4653] transition-colors hover:text-[#1f3161]"
+            >
+              {isAr ? 'المزيد' : 'More'}
+              <svg className={`h-3.5 w-3.5 transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-center scale-x-0 rounded-full bg-[#1f3161] transition-transform duration-300 group-hover:scale-x-100" />
+            </button>
+            <div
+              className={`absolute ${isAr ? 'right-0' : 'left-0'} top-full mt-2 w-48 origin-top rounded-2xl border border-[#e7e8eb] bg-white p-2 shadow-[0_12px_32px_rgba(16,24,40,0.12)] transition-all duration-200 ${
+                moreOpen ? 'pointer-events-auto scale-100 opacity-100' : 'pointer-events-none scale-95 opacity-0'
+              }`}
+            >
+              {moreLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block rounded-xl px-3 py-2 text-[13.5px] text-[#3c4653] transition-colors hover:bg-[#eef3f2] hover:text-[#1f3161]"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
-          </nav>
-
-          {/* Right actions */}
-          <div className="hidden lg:flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setLanguage(isAr ? 'en' : 'ar')}
-              className="flex items-center gap-1.5 text-[15px] font-medium text-[#171a1e] hover:text-[#1f3161] transition-colors"
-              aria-label={isAr ? 'Switch to English' : 'التحويل إلى العربية'}
-            >
-              <span>{isAr ? 'العربية' : 'English'}</span>
-              <ChevronDown className="w-4 h-4" strokeWidth={1.75} />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenQuote}
-              className="btn-navy px-6 h-[46px] text-[15px]"
-            >
-              {isAr ? 'اطلب عرض السعر' : 'Request a Quote'}
-            </button>
           </div>
+        </nav>
 
-          {/* Mobile controls */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLanguage(isAr ? 'en' : 'ar')}
-              className="text-[13px] font-medium text-[#171a1e] px-2 py-1.5"
-              aria-label={isAr ? 'Switch to English' : 'التحويل إلى العربية'}
-            >
-              {isAr ? 'English' : 'العربية'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="w-10 h-10 rounded-full bg-[#1f3161] text-white flex items-center justify-center"
-              aria-label="Toggle Navigation Menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href={`/${otherLang}${rest}`}
+            onClick={() => setLanguage(otherLang)}
+            className="hidden items-center gap-1.5 rounded-full px-2 py-1 text-[14px] font-medium text-[#3c4653] transition-colors hover:text-[#1f3161] sm:flex"
+          >
+            {isAr ? 'English' : 'العربية'}
+            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <button
+            type="button"
+            onClick={onOpenQuote}
+            className="hidden rounded-full bg-[#1f3161] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17264c] hover:shadow-[0_8px_20px_rgba(31,49,97,0.28)] sm:block"
+          >
+            {isAr ? 'اطلب عرض سعر' : 'Request a Quote'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-label={isAr ? 'القائمة' : 'Menu'}
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e7e8eb] lg:hidden"
+          >
+            <svg className="h-5 w-5 text-[#1f3161]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              {mobileOpen ? <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" /> : <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />}
+            </svg>
+          </button>
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#ececec] px-4 pb-6 pt-2 shadow-lg">
-          <div className="flex flex-col">
-            {[...navLinks, ...moreLinks].map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-3 text-[15px] font-medium text-[#171a1e] border-b border-[#f1f2f4] last:border-0"
-              >
-                {link.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenQuote();
-              }}
-              className="btn-navy w-full h-12 text-sm mt-4"
+      <div
+        className={`overflow-hidden border-t border-[#eef0f2] bg-white transition-[max-height,opacity] duration-300 lg:hidden ${
+          mobileOpen ? 'max-h-[520px] opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="mx-auto max-w-[1240px] px-4 py-3">
+          {[...links, ...moreLinks].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-[#3c4653] hover:bg-[#eef3f2]"
             >
-              {isAr ? 'اطلب عرض السعر' : 'Request a Quote'}
-            </button>
-          </div>
+              {link.label}
+            </Link>
+          ))}
+          <Link href={`/${otherLang}${rest}`} className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-[#1f3161]">
+            {isAr ? 'English' : 'العربية'}
+          </Link>
+          <button
+            type="button"
+            onClick={onOpenQuote}
+            className="mt-2 w-full rounded-full bg-[#1f3161] py-3 text-[14px] font-semibold text-white"
+          >
+            {isAr ? 'اطلب عرض سعر' : 'Request a Quote'}
+          </button>
         </div>
-      )}
+      </div>
     </header>
   );
-};
+}

@@ -2,55 +2,41 @@
 
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { Reveal } from './Reveal';
 import { SiteContent } from '../types';
 
-interface ShowcaseCtaBannerProps {
+interface Props {
   content?: SiteContent['partnershipCta'];
   onOpenQuote: () => void;
 }
 
-export const ShowcaseCtaBanner: React.FC<ShowcaseCtaBannerProps> = ({ content, onOpenQuote }) => {
+export function ShowcaseCtaBanner({ content, onOpenQuote }: Props) {
   const { language } = useLanguage();
   const isAr = language === 'ar';
 
-  const title = isAr
-    ? content?.titleAr || 'جاهز لمناقشة شراكة توريد؟'
-    : content?.title || 'Ready to discuss a supply partnership';
-
-  const subtitle = isAr
-    ? content?.subtitleAr || 'هل لديك مشروع في ذهنك؟ نحن مستعدون للمساعدة.'
-    : content?.subtitle || "Have a project in mind? We're ready to help.";
-
-  const btnText = isAr ? content?.btnTextAr || 'تواصل معنا' : content?.btnText || 'Contact Us';
-
-  const goToContact = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.href = `/${language}/contact`;
-    }
-  };
-
   return (
-    <section id="partnership-cta" className="py-10 sm:py-12">
-      <div className="section-shell">
-        <div className="section-inner">
-          <div className="bg-[#1f3161] rounded-[24px] py-14 sm:py-16 px-6 text-center">
-            <h2 className="text-[24px] sm:text-[28px] font-extrabold text-white tracking-[-0.01em]">{title}</h2>
-            <p className="mt-3 text-[15px] text-white/80">{subtitle}</p>
-            <div className="mt-8 flex justify-center">
-              <button
-                type="button"
-                onClick={onOpenQuote || goToContact}
-                className="btn-outline-light h-12 px-8 text-sm"
-              >
-                {btnText}
-              </button>
-            </div>
+    <section className="bg-[#fafaf8] px-4 pb-14 sm:px-6 sm:pb-20">
+      <Reveal>
+        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[26px] bg-[#1f3161] px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/5" />
+          <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/5" />
+          <div className="relative">
+            <h2 className="mx-auto max-w-[720px] text-[22px] font-extrabold leading-snug text-white sm:text-[30px]">
+              {isAr ? content?.titleAr || 'هل أنت مستعد لمناقشة شراكة سوية؟' : content?.title || 'Ready to talk about a supply partnership?'}
+            </h2>
+            <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-relaxed text-white/75 sm:text-[15px]">
+              {isAr ? content?.subtitleAr || '' : content?.subtitle || ''}
+            </p>
+            <button
+              type="button"
+              onClick={onOpenQuote}
+              className="mt-7 rounded-full bg-white px-7 py-3 text-[14px] font-semibold text-[#1f3161] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef3f2] hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)]"
+            >
+              {isAr ? content?.btnTextAr || 'اتصل بنا' : content?.btnText || 'Contact us'}
+            </button>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
-};
+}

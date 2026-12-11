@@ -1,160 +1,140 @@
 'use client';
 
-import React, { useRef, useState, useEffect, useMemo } from 'react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
-import { SiteContent, ShowcaseCard, Product } from '../types';
+import { Reveal } from './Reveal';
+import { Product, SiteContent } from '../types';
 
-interface ShowcaseRetailProps {
+interface Props {
   content?: SiteContent['retail'];
   products?: Product[];
-  onExploreProducts?: () => void;
-  onOpenQuote?: () => void;
+  onExploreProducts: () => void;
+  onOpenQuote: () => void;
 }
 
-export const ShowcaseRetail: React.FC<ShowcaseRetailProps> = ({ content, products }) => {
+const FALLBACK_TILES = [
+  { slug: 'home-care', image: '/images/ref/categories/home-care.jpg', title: 'Home Care', titleAr: 'العناية المنزلية' },
+  { slug: 'laundry-care', image: '/images/ref/categories/laundry.jpg', title: 'Laundry Care', titleAr: 'العناية بالغسيل' },
+  { slug: 'surface-care', image: '/images/ref/categories/surface.jpg', title: 'Surface Care', titleAr: 'العناية بالأسطح' },
+  { slug: 'disinfection', image: '/images/ref/categories/disinfection.jpg', title: 'Disinfection & Hygiene', titleAr: 'التطهير والنظافة' },
+  { slug: 'soap-noodles', image: '/images/ref/categories/soap-noodles.jpg', title: 'Soap Noodles & Semi-Finished', titleAr: 'نودلز الصابون والمنتجات نصف المصنعة' },
+  { slug: 'car-care', image: '/images/ref/categories/car-care.jpg', title: 'Car Care', titleAr: 'العناية بالسيارات' },
+];
+
+export function ShowcaseRetail({ content, onOpenQuote }: Props) {
   const { language } = useLanguage();
-  const router = useRouter();
   const isAr = language === 'ar';
-  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
-
-  const title = isAr
-    ? content?.titleAr || 'منتجات التجزئة'
-    : content?.title || 'Retail Products';
-
-  const subtitle = isAr
-    ? content?.subtitleAr || 'فئات يومية للمنزل، والغسيل، والأسطح، وغيرها.'
-    : content?.subtitle || 'Everyday categories for home, laundry, surfaces and more.';
-
-  const btnText = isAr
-    ? content?.btnTextAr || 'استعرض منتجاتنا'
-    : content?.btnText || 'Explore Our Products';
-
-  const cards: ShowcaseCard[] = useMemo(() => {
-    if (content?.cards && content.cards.length > 0) return content.cards;
-    if (products && products.length > 0) {
-      return products.map((p) => ({
-        id: p._id,
-        slug: p.slug,
-        title: p.name,
-        titleAr: p.nameAr,
-        shortDescription: p.description ? p.description.slice(0, 120) + '...' : '',
-        shortDescriptionAr: p.descriptionAr ? p.descriptionAr.slice(0, 120) + '...' : '',
-        image: p.image || '/images/products/disinfectant-jerrycan.jpg',
-        badge: p.isFeatured ? 'Featured' : 'In Stock',
-        badgeAr: p.isFeatured ? 'منتج مميز' : 'متوفر بالمخزون',
-      }));
-    }
-    return [];
-  }, [content?.cards, products]);
-
   const trackRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
-  const handleScroll = () => {
+  const tiles = (content?.cards && content.cards.length ? content.cards : FALLBACK_TILES) as Array<{
+    slug?: string;
+    image: string;
+    title: string;
+    titleAr?: string;
+  }>;
+
+  useEffect(() => {
+    // The slider must open flush on the first tile in both directions.
     const el = trackRef.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>('[data-card]');
-    const step = card ? card.offsetWidth + 20 : 300;
-    setActiveIndex(Math.round(el.scrollLeft / step));
-  };
+    const reset = () => {
+      el.scrollLeft = 0;
+    };
+    reset();
+    const t = window.setTimeout(reset, 300);
+    return () => window.clearTimeout(t);
+  }, []);
 
-  const scrollToIndex = (index: number) => {
+  const onScroll = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>('[data-card]');
-    const step = card ? card.offsetWidth + 20 : 300;
-    el.scrollTo({ left: index * step, behavior: 'smooth' });
-  };
+    const max = el.scrollWidth - el.clientWidth;
+    setAtStart(Math.abs(el.scrollLeft) < 8);
+    setAtEnd(Math.abs(el.scrollLeft) >= max - 8);
+  }, []);
 
-  const handleProductClick = (slug: string) => {
-    router.push(`/${language}/products/${slug}`);
-  };
-
-  const handleExplore = () => {
-    router.push(`/${language}/products`);
+  const slide = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.min(360, el.clientWidth * 0.8), behavior: 'smooth' });
   };
 
   return (
-    <section id="retail" className="section-tint py-12 sm:py-14 overflow-hidden">
-      <div className="section-shell">
-        <div className="section-inner">
-          <div className="text-start">
-            <h2 className="section-title">{title}</h2>
-            <p className="section-sub">{subtitle}</p>
-          </div>
-        </div>
-      </div>
-
-      {cards.length === 0 ? (
-        <div className="py-10 text-center text-[#9ba0a6] text-sm">
-          {isAr ? 'لا توجد منتجات لعرضها بعد.' : 'No products to show yet.'}
-        </div>
-      ) : (
-        <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          dir={isAr ? 'rtl' : 'ltr'}
-          className="mt-7 flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar section-shell pb-1"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          {cards.map((card, idx) => {
-            const cardTitle = isAr && card.titleAr ? card.titleAr : card.title;
-            const cardSlug = card.slug || `product-${idx}`;
-            return (
+    <section id="retail" className="bg-white py-14 sm:py-20">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-[640px]">
+              <h2 className="text-[24px] font-extrabold tracking-[-0.01em] text-[#171a1e] sm:text-[32px]">
+                {isAr ? content?.titleAr || 'منتجات التجزئة' : content?.title || 'Retail products'}
+              </h2>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#3c4653] sm:text-[15px]">
+                {isAr ? content?.subtitleAr || '' : content?.subtitle || ''}
+              </p>
+            </div>
+            <div className="hidden items-center gap-2 sm:flex">
               <button
-                key={`${cardSlug}-${idx}`}
-                data-card
                 type="button"
-                onClick={() => handleProductClick(cardSlug)}
-                className="group relative shrink-0 snap-start w-[260px] sm:w-[300px] h-[170px] sm:h-[180px] rounded-[20px] overflow-hidden bg-[#dfe7ea] text-start"
+                onClick={() => slide(isAr ? 1 : -1)}
+                disabled={isAr ? atEnd : atStart}
+                aria-label={isAr ? 'السابق' : 'Previous'}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e7e8eb] text-[#1f3161] transition-all duration-300 hover:border-[#1f3161] hover:bg-[#1f3161] hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#1f3161]"
               >
-                <Image
-                  src={card.image}
-                  alt={cardTitle}
-                  fill
-                  sizes="300px"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
+                <svg className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="m15 18-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => slide(isAr ? -1 : 1)}
+                disabled={isAr ? atStart : atEnd}
+                aria-label={isAr ? 'التالي' : 'Next'}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e7e8eb] text-[#1f3161] transition-all duration-300 hover:border-[#1f3161] hover:bg-[#1f3161] hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#1f3161]"
+              >
+                <svg className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={100}>
+          <div
+            ref={trackRef}
+            onScroll={onScroll}
+            className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {tiles.map((tile) => (
+              <Link
+                key={tile.slug || tile.title}
+                href={`/${language}/products${tile.slug ? `?category=${tile.slug}` : ''}`}
+                className="group relative block w-[260px] shrink-0 snap-start overflow-hidden rounded-[18px] sm:w-[290px]"
+              >
+                <img
+                  src={tile.image}
+                  alt={isAr ? tile.titleAr || tile.title : tile.title}
+                  className="h-[190px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
                 />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent pt-12 pb-4 px-4">
-                  <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-white">
-                    {cardTitle}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101828]/70 via-[#101828]/10 to-transparent" />
+                <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">
+                  <span className="text-[14.5px] font-bold leading-tight text-white">
+                    {isAr ? tile.titleAr || tile.title : tile.title}
                   </span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1f3161] text-white shadow-sm">
-                    <ArrowIcon className="w-4 h-4" strokeWidth={2} />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1f3161] text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                    <svg className={`h-4 w-4 ${isAr ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </span>
                 </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {cards.length > 1 && (
-        <div dir="ltr" className="mt-6 flex items-center justify-center gap-2">
-          {cards.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Go to item ${i + 1}`}
-              onClick={() => scrollToIndex(i)}
-              className={`rounded-full transition-all duration-300 ${
-                i === activeIndex ? 'w-9 h-3 bg-[#1f3161]' : 'w-3 h-3 bg-[#c9cdd2] hover:bg-[#9ba0a6]'
-              }`}
-            />
-          ))}
-        </div>
-      )}
-
-      <div className="section-shell mt-8">
-        <div className="section-inner flex justify-center">
-          <button type="button" onClick={handleExplore} className="btn-navy h-12 w-full sm:w-[380px] text-sm">
-            {btnText}
-          </button>
-        </div>
+              </Link>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
-};
+}

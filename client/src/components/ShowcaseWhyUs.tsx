@@ -1,79 +1,69 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
-import { Check } from 'lucide-react';
+import { Reveal } from './Reveal';
 import { SiteContent } from '../types';
 
-interface ShowcaseWhyUsProps {
+interface Props {
   content?: SiteContent['whyChooseUs'];
   onOpenQuote: () => void;
 }
 
-export const ShowcaseWhyUs: React.FC<ShowcaseWhyUsProps> = ({ content, onOpenQuote }) => {
+export function ShowcaseWhyUs({ content, onOpenQuote }: Props) {
   const { language } = useLanguage();
   const isAr = language === 'ar';
-
-  const title = isAr ? content?.titleAr || 'لماذا تختارنا' : content?.title || 'Why Choose Us';
-
-  const subtitle = isAr
-    ? content?.subtitleAr || 'صُممنا لنقدم أكثر من مجرد منتجات'
-    : content?.subtitle || 'Built to Deliver More Than Just Products';
-
-  const btnText = isAr ? content?.btnTextAr || 'اطلب عرض سعر' : content?.btnText || 'Request a Quote';
-
-  const image = content?.image || '/images/showcase/why_us_scientist_hd.png';
   const points = content?.points || [];
 
   return (
-    <section id="why-us" className="bg-white py-12 sm:py-16">
-      <div className="section-shell">
-        <div className="section-inner grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-stretch">
-          {/* Image card with overlay title */}
-          <div className="relative h-[320px] sm:h-[420px] lg:h-auto lg:min-h-[480px] rounded-[24px] overflow-hidden">
-            <Image
-              src={image}
-              alt={title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
+    <section id="why-us" className="bg-[#fafaf8] py-14 sm:py-20">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14">
+        <Reveal>
+          <div className="overflow-hidden rounded-[24px]">
+            <img
+              src={content?.image || '/images/ref/institutional/safety-docs.jpg'}
+              alt=""
+              className="h-[320px] w-full object-cover sm:h-[420px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-transparent" />
-            <div className="relative z-10 p-6 sm:p-8 text-start">
-              <h2 className="text-[26px] sm:text-[30px] font-extrabold text-white leading-tight tracking-[-0.01em]">
-                {title}
-              </h2>
-              <p className="mt-2 text-[15px] text-white/85">{subtitle}</p>
-            </div>
           </div>
-
-          {/* Points + CTA */}
-          <div className="flex flex-col justify-between gap-8">
-            <ul className="space-y-6">
-              {points.map((pt, idx) => {
-                const ptTitle = isAr && pt.titleAr ? pt.titleAr : pt.title;
-                const ptDesc = isAr && pt.descAr ? pt.descAr : pt.desc;
-                return (
-                  <li key={idx} className="flex items-start gap-4">
-                    <span className="mt-0.5 w-6 h-6 shrink-0 rounded-full border border-[#1f3161] text-[#1f3161] flex items-center justify-center">
-                      <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-                    </span>
-                    <div className="text-start">
-                      <h3 className="text-[16px] font-semibold text-[#171a1e] leading-snug">{ptTitle}</h3>
-                      <p className="mt-1 text-[15px] leading-[1.55] text-[#3c4653]">{ptDesc}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <button type="button" onClick={onOpenQuote} className="btn-navy h-[52px] w-full text-[15px]">
-              {btnText}
+        </Reveal>
+        <div>
+          <Reveal>
+            <h2 className="text-[24px] font-extrabold tracking-[-0.01em] text-[#171a1e] sm:text-[32px]">
+              {isAr ? content?.titleAr || 'لماذا عصامكو' : content?.title || 'Why Essamco'}
+            </h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-[#3c4653] sm:text-[15px]">
+              {isAr ? content?.subtitleAr || '' : content?.subtitle || ''}
+            </p>
+          </Reveal>
+          <ul className="mt-7 space-y-4">
+            {points.map((point, i) => (
+              <Reveal as="li" key={point.title} delay={i * 80}>
+                <div className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eef3f2] text-[#1f3161]">
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <path d="m5 13 4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 className="text-[15px] font-bold text-[#171a1e]">{isAr ? point.titleAr || point.title : point.title}</h3>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#3c4653]">{isAr ? point.descAr || point.desc : point.desc}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+          <Reveal delay={140}>
+            <button
+              type="button"
+              onClick={onOpenQuote}
+              className="mt-8 rounded-full bg-[#1f3161] px-7 py-3 text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17264c] hover:shadow-[0_10px_24px_rgba(31,49,97,0.28)]"
+            >
+              {isAr ? content?.btnTextAr || 'اطلب عرض سعر' : content?.btnText || 'Request a Quote'}
             </button>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
   );
-};
+}

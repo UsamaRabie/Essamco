@@ -1,11 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { SiteContent, HeroSlide } from '../types';
+import { HeroSlide, SiteContent } from '../types';
 
 interface ShowcaseHeroProps {
   content?: SiteContent['hero'];
@@ -14,286 +11,155 @@ interface ShowcaseHeroProps {
   onExploreProducts: () => void;
 }
 
-const defaultSlides: HeroSlide[] = [
-  {
-    id: 'slide-1',
-    badge: 'Certified Chemical Excellence',
-    badgeAr: 'تميز كيميائي معتمد',
-    title: 'Quality you can certify.\nSupply you can count on.',
-    titleAr: 'جودة يمكنك التأكد منها.\nإمداد يمكنك الاعتماد عليه.',
-    subtitle:
-      'Industrial detergents and disinfectants, engineered to ISO standards — from formulation to production line.',
-    subtitleAr:
-      'المنظفات والمطهرات الصناعية، المصممة وفقًا لمعايير ISO - من التركيبة إلى خط الإنتاج.',
-    image: '/images/showcase/hero_scientist_clean.png',
-    primaryBtnText: 'Explore Our Products',
-    primaryBtnTextAr: 'استعرض منتجاتنا',
-    primaryBtnLink: 'products',
-    secondaryBtnText: 'Request a Quote',
-    secondaryBtnTextAr: 'اطلب عرض سعر',
-    secondaryBtnLink: 'quote',
-  },
-  {
-    id: 'slide-2',
-    badge: 'Healthcare & Hospital Bio-Security',
-    badgeAr: 'الأمان الحيوي للمستشفيات والمنشآت الصحية',
-    title: 'Medical-Grade Disinfection.\nMaximum Bio-Security.',
-    titleAr: 'تطهير طبي معتمد.\nأعلى درجات الأمان الحيوي.',
-    subtitle:
-      'Certified quaternary and hospital disinfectants trusted by top healthcare facilities and institutions across Egypt.',
-    subtitleAr:
-      'مطهرات كواترناري ومحاليل تعقيم طبية معتمدة تثق بها كبرى المستشفيات والمنشآت الصحية في مصر.',
-    image: '/images/categories/hospital.jpg',
-    primaryBtnText: 'Institutional Solutions',
-    primaryBtnTextAr: 'الحلول المؤسسية',
-    primaryBtnLink: 'institutional',
-    secondaryBtnText: 'Request Quotation',
-    secondaryBtnTextAr: 'طلب تسعير جملة',
-    secondaryBtnLink: 'quote',
-  },
-  {
-    id: 'slide-3',
-    badge: 'Heavy Industry & Fleet Operations',
-    badgeAr: 'الصناعات الثقيلة وأساطيل النقل',
-    title: 'Heavy-Duty Chemical Power.\nUncompromising Performance.',
-    titleAr: 'قوة كيميائية فائقة للصناعات الشاقة.\nأداء بلا مساومة.',
-    subtitle:
-      'Specialized engine degreasers, high-foam snow car shampoos, and industrial scale removers for heavy operations.',
-    subtitleAr:
-      'مزيلات شحوم المحركات، شامبوهات رغوية فائقة للسيارات، ومذيبات ترسبات صناعية للمصانع والورش الكبرى.',
-    image: '/images/categories/car-care.jpg',
-    primaryBtnText: 'Explore Heavy Formulations',
-    primaryBtnTextAr: 'استكشف المنظفات الشاقة',
-    primaryBtnLink: 'products',
-    secondaryBtnText: 'Custom Formulation',
-    secondaryBtnTextAr: 'طلب عينة خاصة',
-    secondaryBtnLink: 'quote',
-  },
-  {
-    id: 'slide-4',
-    badge: 'Turnkey Contract Manufacturing',
-    badgeAr: 'تصنيع كيميائي وتعبئة لحساب الغير',
-    title: 'Your Brand, Powered by\nEssamco Chemical Engineering.',
-    titleAr: 'علامتك التجارية بقوة\nالهندسة الكيميائية من عصامكو.',
-    subtitle:
-      'Turnkey private-label manufacturing, custom formulation, ISO-certified bottling, and regulatory licensing support.',
-    subtitleAr:
-      'تصنيع شامل لحساب الغير، تركيبات كيميائية مخصصة، تعبئة بمعايير الآيزو ودعم كامل للتراخيص والمطابقة.',
-    image: '/images/showcase/branding_manufacturing.png',
-    primaryBtnText: 'Private Label Services',
-    primaryBtnTextAr: 'خدمات التصنيع للغير',
-    primaryBtnLink: 'private-label',
-    secondaryBtnText: 'Partner With Us',
-    secondaryBtnTextAr: 'شراكة التصنيع',
-    secondaryBtnLink: 'quote',
-  },
-];
+const AUTOPLAY_MS = 6500;
 
-export const ShowcaseHero: React.FC<ShowcaseHeroProps> = ({
-  content,
-  slides,
-  onOpenQuote,
-  onExploreProducts,
-}) => {
+export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }: ShowcaseHeroProps) {
   const { language } = useLanguage();
-  const router = useRouter();
   const isAr = language === 'ar';
 
-  const slidesList: HeroSlide[] =
-    slides && slides.length > 0
-      ? slides
-      : content
-      ? [
-          {
-            id: 'slide-main',
-            title: content.title || defaultSlides[0].title,
-            titleAr: content.titleAr || defaultSlides[0].titleAr,
-            subtitle: content.subtitle || defaultSlides[0].subtitle,
-            subtitleAr: content.subtitleAr || defaultSlides[0].subtitleAr,
-            image: content.image || defaultSlides[0].image,
-            primaryBtnText: content.primaryBtnText || defaultSlides[0].primaryBtnText,
-            primaryBtnTextAr: content.primaryBtnTextAr || defaultSlides[0].primaryBtnTextAr,
-            primaryBtnLink: 'products',
-            secondaryBtnText: content.secondaryBtnText || defaultSlides[0].secondaryBtnText,
-            secondaryBtnTextAr: content.secondaryBtnTextAr || defaultSlides[0].secondaryBtnTextAr,
-            secondaryBtnLink: 'quote',
-          },
-          ...defaultSlides.slice(1),
-        ]
-      : defaultSlides;
+  const items = useMemo(() => {
+    const fromSlides = (slides || []).filter((s) => s && (s.image || s.title));
+    if (fromSlides.length) {
+      // The Hero tab edits `hero`, so its fields are the source of truth for the
+      // first slide; extra slides keep their own content.
+      if (!content) return fromSlides;
+      const [first, ...rest] = fromSlides;
+      return [
+        {
+          ...first,
+          title: content.title || first.title,
+          titleAr: content.titleAr || first.titleAr,
+          subtitle: content.subtitle || first.subtitle,
+          subtitleAr: content.subtitleAr || first.subtitleAr,
+          image: content.image || first.image,
+          primaryBtnText: content.primaryBtnText || first.primaryBtnText,
+          primaryBtnTextAr: content.primaryBtnTextAr || first.primaryBtnTextAr,
+          secondaryBtnText: content.secondaryBtnText || first.secondaryBtnText,
+          secondaryBtnTextAr: content.secondaryBtnTextAr || first.secondaryBtnTextAr,
+        } as HeroSlide,
+        ...rest,
+      ];
+    }
+    if (!content) return [];
+    return [
+      {
+        title: content.title,
+        titleAr: content.titleAr,
+        subtitle: content.subtitle,
+        subtitleAr: content.subtitleAr,
+        image: content.image,
+        primaryBtnText: content.primaryBtnText,
+        primaryBtnTextAr: content.primaryBtnTextAr,
+        secondaryBtnText: content.secondaryBtnText,
+        secondaryBtnTextAr: content.secondaryBtnTextAr,
+      } as HeroSlide,
+    ];
+  }, [slides, content]);
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [tick, setTick] = useState(0);
+  const active = items[index] || null;
 
   useEffect(() => {
-    if (slidesList.length <= 1) return;
-    const timer = setInterval(() => {
-      handleNextSlide();
-    }, 10000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentSlide, slidesList.length]);
+    if (items.length < 2) return;
+    setTick(0);
+    const started = Date.now();
+    const id = window.setInterval(() => {
+      const p = Math.min(1, (Date.now() - started) / AUTOPLAY_MS);
+      setTick(p);
+      if (p >= 1) {
+        setIndex((i) => (i + 1) % items.length);
+      }
+    }, 60);
+    return () => window.clearInterval(id);
+  }, [index, items.length]);
 
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (index === currentSlide) return;
-      setIsTransitioning(true);
-      setCurrentSlide(index);
-      setTimeout(() => setIsTransitioning(false), 450);
-    },
-    [currentSlide]
-  );
+  const goTo = useCallback((i: number) => setIndex(i), []);
 
-  const handleNextSlide = useCallback(() => {
-    setIsTransitioning(true);
-    setCurrentSlide((prev) => (prev + 1) % slidesList.length);
-    setTimeout(() => setIsTransitioning(false), 450);
-  }, [slidesList.length]);
+  if (!active) return null;
 
-  const handlePrevSlide = useCallback(() => {
-    setIsTransitioning(true);
-    setCurrentSlide((prev) => (prev - 1 + slidesList.length) % slidesList.length);
-    setTimeout(() => setIsTransitioning(false), 450);
-  }, [slidesList.length]);
-
-  const activeSlide = slidesList[currentSlide] || slidesList[0];
-
-  const title = isAr
-    ? activeSlide.titleAr || activeSlide.title
-    : activeSlide.title || activeSlide.titleAr;
-
-  const subtitle = isAr
-    ? activeSlide.subtitleAr || activeSlide.subtitle
-    : activeSlide.subtitle || activeSlide.subtitleAr;
-
-  const primaryBtn = isAr
-    ? activeSlide.primaryBtnTextAr || 'استعرض منتجاتنا'
-    : activeSlide.primaryBtnText || 'Explore Our Products';
-
-  const secondaryBtn = isAr
-    ? activeSlide.secondaryBtnTextAr || 'اطلب عرض سعر'
-    : activeSlide.secondaryBtnText || 'Request a Quote';
-
-  const heroImage = activeSlide.image || '/images/showcase/hero_scientist_clean.png';
-  const titleLines = (title || '').split('\n');
-
-  const handlePrimaryClick = () => {
-    if (activeSlide.primaryBtnLink === 'institutional') {
-      router.push(`/${language}/institutional`);
-    } else if (activeSlide.primaryBtnLink === 'private-label') {
-      router.push(`/${language}/private-label`);
-    } else if (activeSlide.primaryBtnLink === 'products') {
-      router.push(`/${language}/products`);
-    } else {
-      onExploreProducts();
-    }
-  };
-
-  const handleSecondaryClick = () => {
-    if (activeSlide.secondaryBtnLink === 'quote' || !activeSlide.secondaryBtnLink) {
-      onOpenQuote();
-    } else {
-      router.push(`/${language}/${activeSlide.secondaryBtnLink}`);
-    }
-  };
+  const title = isAr ? active.titleAr || active.title : active.title;
+  const subtitle = isAr ? active.subtitleAr || active.subtitle : active.subtitle;
+  const primary = isAr ? active.primaryBtnTextAr || active.primaryBtnText : active.primaryBtnText;
+  const secondary = isAr ? active.secondaryBtnTextAr || active.secondaryBtnText : active.secondaryBtnText;
 
   return (
-    <section id="hero" className="section-shell pt-6 sm:pt-8">
-      <div className="section-inner">
-        {/* Hero card: one image-filled rounded card, text over a soft white wash */}
-        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#dfe7ea]">
-          {/* Background image */}
-          <div className="absolute inset-0">
-            <Image
-              key={`img-${currentSlide}`}
-              src={heroImage}
-              alt={title || 'Essamco'}
-              fill
-              sizes="(max-width: 1024px) 100vw, 1296px"
-              className={`object-cover object-center transition-opacity duration-500 ${
-                isTransitioning ? 'opacity-70' : 'opacity-100'
-              }`}
-              priority
+    <section className="px-3 pt-3 sm:px-6 sm:pt-5">
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[22px] sm:rounded-[30px] bg-[#eef3f2]">
+        <div className="relative h-[440px] sm:h-[520px] lg:h-[590px]">
+          {items.map((item, i) => (
+            <img
+              key={item.id || item.image || i}
+              src={item.image || '/images/ref/hero/plant.jpg'}
+              alt=""
+              aria-hidden={i !== index}
+              className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[900ms]"
+              style={{ opacity: i === index ? 1 : 0 }}
             />
-          </div>
+          ))}
 
-          {/* White wash behind the copy, mirrored for RTL */}
-          <div className="absolute inset-0 hero-wash pointer-events-none" />
+          {/* White wash under the copy, mirrored for Arabic. */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: isAr
+                ? 'linear-gradient(270deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.9) 36%, rgba(250,250,248,0.15) 66%, rgba(250,250,248,0) 82%)'
+                : 'linear-gradient(90deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.9) 36%, rgba(250,250,248,0.15) 66%, rgba(250,250,248,0) 82%)',
+            }}
+          />
 
-          {/* Copy */}
-          <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-[88px]">
-            <div
-              className={`max-w-[640px] transition-all duration-500 ${
-                isTransitioning ? 'opacity-0 translate-y-1' : 'opacity-100 translate-y-0'
-              }`}
-            >
-              <h1 className="text-[30px] sm:text-[40px] lg:text-[56px] font-extrabold leading-[1.14] tracking-[-0.02em] text-[#171a1e]">
-                {titleLines.map((line, i) => (
-                  <span key={i} className="block">
-                    {line}
-                  </span>
-                ))}
+          <div className="relative z-10 flex h-full flex-col justify-center px-6 sm:px-12 lg:px-16">
+            <div className="max-w-[560px]">
+              {active.badge || active.badgeAr ? (
+                <span className="mb-4 inline-flex rounded-full bg-white/85 px-3 py-1 text-[12px] font-semibold text-[#1f3161]">
+                  {isAr ? active.badgeAr || active.badge : active.badge}
+                </span>
+              ) : null}
+              <h1 className="whitespace-pre-line text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#171a1e] sm:text-[40px] lg:text-[46px]">
+                {title}
               </h1>
-
-              <p className="mt-4 sm:mt-6 text-[15px] sm:text-[17px] lg:text-[20px] leading-[1.55] text-[#3c4653] max-w-[540px]">
-                {subtitle}
-              </p>
-
-              <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <p className="mt-4 max-w-[430px] text-[14.5px] leading-relaxed text-[#3c4653] sm:text-[15.5px]">{subtitle}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={handlePrimaryClick}
-                  className="btn-navy h-[52px] sm:h-[56px] px-7 sm:px-9 text-[15px]"
+                  onClick={onOpenQuote}
+                  className="rounded-full bg-[#1f3161] px-6 py-3 text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17264c] hover:shadow-[0_10px_24px_rgba(31,49,97,0.3)]"
                 >
-                  {primaryBtn}
+                  {primary || (isAr ? 'اطلب عرض سعر' : 'Request a Quote')}
                 </button>
                 <button
                   type="button"
-                  onClick={handleSecondaryClick}
-                  className="btn-outline bg-white/80 h-[52px] sm:h-[56px] px-7 sm:px-9 text-[15px] backdrop-blur-sm"
+                  onClick={onExploreProducts}
+                  className="rounded-full border border-[#1f3161]/25 bg-white/70 px-6 py-3 text-[14px] font-semibold text-[#1f3161] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1f3161] hover:bg-white"
                 >
-                  {secondaryBtn}
+                  {secondary || (isAr ? 'استكشف المنتجات' : 'Explore Products')}
                 </button>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Carousel controls under the card */}
-        <div dir="ltr" className="mt-6 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={handlePrevSlide}
-            aria-label="Previous Slide"
-            className="w-[52px] h-[52px] rounded-full bg-[#f1f2f4] hover:bg-[#e7e8eb] text-[#9ba0a6] flex items-center justify-center transition-colors"
-          >
-            <ChevronLeft className="w-6 h-6" strokeWidth={1.75} />
-          </button>
-
-          <div className="flex items-center gap-2">
-            {slidesList.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => goToSlide(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`transition-all duration-300 rounded-full ${
-                  i === currentSlide ? 'w-9 h-3 bg-[#1f3161]' : 'w-3 h-3 bg-[#c9cdd2] hover:bg-[#9ba0a6]'
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleNextSlide}
-            aria-label="Next Slide"
-            className="w-[52px] h-[52px] rounded-full bg-[#1f3161] hover:bg-[#182747] text-white flex items-center justify-center transition-colors"
-          >
-            <ChevronRight className="w-6 h-6" strokeWidth={1.75} />
-          </button>
+          {items.length > 1 && (
+            <div className="absolute bottom-5 z-10 flex items-center gap-2 px-6 sm:px-12 lg:px-16">
+              {items.map((item, i) => (
+                <button
+                  key={item.id || item.image || i}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={isAr ? `الشريحة ${i + 1}` : `Slide ${i + 1}`}
+                  aria-current={i === index}
+                  className="h-2 overflow-hidden rounded-full bg-[#1f3161]/20 transition-all duration-300"
+                  style={{ width: i === index ? 34 : 8 }}
+                >
+                  <span
+                    className="block h-full rounded-full bg-[#1f3161]"
+                    style={{ width: i === index ? `${Math.max(6, tick * 100)}%` : 0 }}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
   );
-};
+}

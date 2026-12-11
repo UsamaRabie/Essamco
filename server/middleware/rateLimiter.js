@@ -3,7 +3,7 @@ const rateLimit = require('express-rate-limit');
 // General API rate limiter
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 300, // Limit each IP to 300 requests per 15 minutes
+  max: Number(process.env.API_RATE_LIMIT_MAX) || 300, // 300 per 15 minutes by default
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -16,7 +16,7 @@ const apiLimiter = rateLimit({
 // Tracks both client IP and target account email to prevent distributed credential stuffing
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // Max 10 attempts per IP/account window
+  max: Number(process.env.AUTH_RATE_LIMIT_MAX) || 10, // Max 10 attempts per IP/account window
   standardHeaders: true,
   legacyHeaders: false,
   validate: { keyGeneratorIpFallback: false },
@@ -36,7 +36,7 @@ const authLimiter = rateLimit({
 // Rate limiter for public inquiries and contact submissions (anti-spam / anti-flood)
 const inquiryLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 15, // Max 15 submissions per IP
+  max: Number(process.env.INQUIRY_RATE_LIMIT_MAX) || 15, // Max 15 submissions per IP
   standardHeaders: true,
   legacyHeaders: false,
   message: {
