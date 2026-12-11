@@ -179,7 +179,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
           </div>
         </div>
       )}
-      <span className="sr-only">{direction}</span>
     </header>
   );
 };

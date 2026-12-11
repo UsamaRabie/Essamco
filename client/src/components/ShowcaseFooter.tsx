@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { SiteContent, SiteSocialLinks } from '../types';
+import { subscribeNewsletter } from '../lib/api';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { SocialIcon } from './SocialIcon';
 
@@ -24,7 +25,7 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
   const isAr = language === 'ar';
 
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribeState, setSubscribeState] = useState<'idle' | 'done' | 'error'>('idle');
 
   const tagline = isAr
     ? content?.taglineAr || 'تصنيع حلول كيميائية موثوقة منذ عام 1997.'
@@ -57,14 +58,15 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
     { url: socialLinks?.youtube, label: 'YouTube', icon: 'youtube' as const },
   ].filter((s) => s.url && s.url.trim());
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    setSubscribed(true);
-    setTimeout(() => {
-      setSubscribed(false);
+    const ok = await subscribeNewsletter(email);
+    setSubscribeState(ok ? 'done' : 'error');
+    if (ok) {
       setEmail('');
-    }, 4000);
+      setTimeout(() => setSubscribeState('idle'), 4000);
+    }
   };
 
   const linkCols = [
@@ -178,9 +180,14 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
                   {isAr ? 'اشترك' : 'Join'}
                 </button>
               </form>
-              {subscribed && (
+              {subscribeState === 'done' && (
                 <p className="mt-2 text-[12px] text-[#1f3161]">
-                  {isAr ? 'تم تسجيل بريدك، شكرًا لك.' : 'Thanks — your email is noted.'}
+                  {isAr ? 'تم تسجيل بريدك، شكرًا لك.' : 'Thanks, your email is saved.'}
+                </p>
+              )}
+              {subscribeState === 'error' && (
+                <p className="mt-2 text-[12px] text-[#b42318]">
+                  {isAr ? 'تعذر حفظ بريدك، يرجى المحاولة مرة أخرى.' : 'We could not save that address. Please try again.'}
                 </p>
               )}
             </div>

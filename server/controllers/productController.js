@@ -183,10 +183,10 @@ exports.createProduct = async (req, res) => {
   try {
     const payload = filterProductPayload(req.body);
 
-    if (!payload.name || !payload.nameAr || !payload.description) {
+    if (!payload.name || !payload.nameAr || !payload.description || !payload.descriptionAr) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide product name (English and Arabic) and description.',
+        message: 'Please provide the product name and description in both English and Arabic.',
       });
     }
 

@@ -41,6 +41,7 @@ import {
   deleteCategory,
   uploadImageToCloudinary,
   getAdminProfile,
+  logoutAdmin,
 } from '../../lib/api';
 
 // Admin Components
@@ -253,7 +254,9 @@ export default function AdminPage() {
     showToast('تم تسجيل الدخول بنجاح إلى لوحة تحكم عصامكو');
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    const current = token || localStorage.getItem('essamco_admin_token');
+    if (current) await logoutAdmin(current);
     setToken(null);
     setAdminUser(null);
     localStorage.removeItem('essamco_admin_token');

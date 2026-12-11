@@ -10,6 +10,22 @@ interface AdminLoginProps {
   onLoginSuccess: (token: string, adminUser: { name: string; email: string; role: string }) => void;
 }
 
+// The API answers in English; this screen is Arabic, so map the messages it can
+// return instead of showing the raw string.
+const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  'Invalid email or password.': 'بيانات الدخول غير صحيحة، يرجى المحاولة مجدداً',
+  'Please provide both email and password.': 'يرجى إدخال البريد الإلكتروني وكلمة المرور',
+  'Please provide a valid email address.': 'يرجى إدخال بريد إلكتروني صحيح',
+  'Server error processing authentication request.': 'حدث خطأ في الخادم، يرجى المحاولة لاحقاً',
+  'Too many login attempts, please try again later.':
+    'محاولات دخول كثيرة، يرجى المحاولة بعد قليل',
+};
+
+function translateAuthError(message?: string): string {
+  if (!message) return AUTH_ERROR_MESSAGES['Invalid email or password.'];
+  return AUTH_ERROR_MESSAGES[message] || message;
+}
+
 export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +43,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
     if (res.success && res.token) {
       onLoginSuccess(res.token, res.admin as { name: string; email: string; role: string });
     } else {
-      setError(res.message || 'بيانات الدخول غير صحيحة، يرجى المحاولة مجدداً');
+      setError(translateAuthError(res.message));
     }
   };
 

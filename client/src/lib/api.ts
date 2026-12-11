@@ -358,3 +358,31 @@ export async function updateSiteContent(data: any, token: string): Promise<{ suc
   }
 }
 
+
+// Store the newsletter address for real instead of only confirming it in the UI.
+export async function subscribeNewsletter(email: string): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/newsletter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    return res.ok;
+  } catch (err) {
+    console.warn('[API Client] Backend offline or unavailable for newsletter', err);
+    return false;
+  }
+}
+
+// Invalidate the token on the server as well as clearing it in the browser, so a
+// copied token cannot be replayed for the rest of its lifetime.
+export async function logoutAdmin(token: string): Promise<void> {
+  try {
+    await fetch(`${API_BASE_URL}/auth/logout`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch (err) {
+    console.warn('[API Client] Backend offline or unavailable for logout', err);
+  }
+}

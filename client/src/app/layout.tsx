@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { Inter, Cairo } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '../context/LanguageContext';
@@ -177,6 +178,20 @@ function buildJsonLd(contact: { phone: string; email: string; address: string })
   };
 }
 
+/**
+ * JSON-LD is built from dashboard-editable content, so it must never be able to
+ * close the script tag it lives in. Escape the characters that end an HTML
+ * script block, plus the JS line separators, after serializing.
+ */
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 export default async function RootLayout({
   children,
 }: {
@@ -185,20 +200,24 @@ export default async function RootLayout({
   const content = await getSiteContentServer();
   const jsonLdSchema = buildJsonLd(resolveContact(content));
 
+  // The language comes from the URL, decided on the server (middleware forwards
+  // the path), so an Arabic page is Arabic in the HTML source with JavaScript off.
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get('x-pathname') || '/';
+  const isArabic = pathname === '/ar' || pathname.startsWith('/ar/');
+
   return (
-    <html lang="en" dir="ltr" className={`${inter.variable} ${cairo.variable} h-full scroll-smooth`} suppressHydrationWarning>
+    <html
+      lang={isArabic ? 'ar' : 'en'}
+      dir={isArabic ? 'rtl' : 'ltr'}
+      className={`${inter.variable} ${cairo.variable} h-full scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
-        <script
-          // Set lang/dir from the URL before first paint so English pages are never
-          // served or flashed right-to-left (the route owns the language, not the root).
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var p=window.location.pathname;var ar=(p==='/ar'||p.indexOf('/ar/')===0);var d=document.documentElement;d.lang=ar?'ar':'en';d.dir=ar?'rtl':'ltr';}catch(e){}})();",
-          }}
-        />
+        
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdSchema) }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[#fafaf8] text-[#171a1e] antialiased selection:bg-[#1f3161] selection:text-white">

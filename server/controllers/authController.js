@@ -67,6 +67,21 @@ exports.login = async (req, res) => {
   }
 };
 
+// @desc    Logout - invalidate every token issued to this admin so far
+// @route   POST /api/auth/logout
+exports.logout = async (req, res) => {
+  try {
+    const admin = await Admin.findById(req.admin.id);
+    if (admin) {
+      admin.tokenVersion = (admin.tokenVersion || 0) + 1;
+      await admin.save({ validateBeforeSave: false });
+    }
+    res.status(200).json({ success: true, message: 'Signed out.' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error signing out.' });
+  }
+};
+
 // @desc    Get current admin profile
 // @route   GET /api/auth/me
 exports.getMe = async (req, res) => {

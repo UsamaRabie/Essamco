@@ -15,6 +15,7 @@ const categoryRoutes = require('./routes/categoryRoutes');
 const brandRoutes = require('./routes/brandRoutes');
 const inquiryRoutes = require('./routes/inquiryRoutes');
 const authRoutes = require('./routes/authRoutes');
+const newsletterRoutes = require('./routes/newsletterRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const siteContentRoutes = require('./routes/siteContentRoutes');
 
@@ -120,6 +121,7 @@ app.get('/api/health', (req, res) => {
 
 // Mount Application Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
