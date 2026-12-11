@@ -222,8 +222,18 @@ export interface SiteContent {
     copyright: string;
     copyrightAr: string;
   };
+  contactInfo?: ContactInfo;
   socialLinks?: SiteSocialLinks;
   seo?: SiteSeo;
+}
+
+export interface ContactInfo {
+  phone: string;
+  email: string;
+  address: string;
+  addressAr: string;
+  whatsapp?: string;
+  mapEmbedUrl?: string;
 }
 
 export interface SiteSocialLinks {

@@ -616,6 +616,14 @@ const siteContentSchema = new mongoose.Schema(
       copyright: { type: String, default: '© Copyright 2026, All Rights Reserved by Essamco' },
       copyrightAr: { type: String, default: '© جميع الحقوق محفوظة لشركة عصامكو 2026' },
     },
+    contactInfo: {
+      phone: { type: String, default: '+20 100 123 4567' },
+      email: { type: String, default: 'info@essamco.com' },
+      address: { type: String, default: 'New Fayoum City, Fayoum Governorate, Egypt' },
+      addressAr: { type: String, default: 'مدينة الفيوم الجديدة، محافظة الفيوم، مصر' },
+      whatsapp: { type: String, default: '' },
+      mapEmbedUrl: { type: String, default: '' },
+    },
     socialLinks: {
       facebook: { type: String, default: 'https://facebook.com' },
       twitter: { type: String, default: 'https://twitter.com' },

@@ -527,3 +527,13 @@ input[name="phone"] {
     transition: none !important;
   }
 }
+
+/* About hero: soft white wash under the "Who We Are" copy */
+.about-wash {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.82) 62%,
+    rgba(255, 255, 255, 0.97) 100%
+  );
+}

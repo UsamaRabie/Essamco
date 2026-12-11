@@ -220,7 +220,7 @@ exports.getSiteContent = async (req, res, next) => {
  */
 exports.updateSiteContent = async (req, res, next) => {
   try {
-    const { hero, heroSlides, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, footerSettings, socialLinks, seo } = req.body;
+    const { hero, heroSlides, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, footerSettings, contactInfo, socialLinks, seo } = req.body;
 
     let content = await SiteContent.findOne({ key: 'homepage' });
 
@@ -314,6 +314,14 @@ exports.updateSiteContent = async (req, res, next) => {
       if (footerSettings.copyright !== undefined) content.footerSettings.copyright = footerSettings.copyright;
       if (footerSettings.copyrightAr !== undefined) content.footerSettings.copyrightAr = footerSettings.copyrightAr;
       content.markModified('footerSettings');
+    }
+
+    if (contactInfo) {
+      if (!content.contactInfo) content.contactInfo = {};
+      ['phone', 'email', 'address', 'addressAr', 'whatsapp', 'mapEmbedUrl'].forEach((field) => {
+        if (contactInfo[field] !== undefined) content.contactInfo[field] = contactInfo[field];
+      });
+      content.markModified('contactInfo');
     }
 
     if (socialLinks) {

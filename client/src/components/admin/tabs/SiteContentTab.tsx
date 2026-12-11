@@ -470,6 +470,117 @@ export default function SiteContentTab({
         </div>
       )}
 
+      {/* 4b. CONTACT DETAILS (single source for contact page, footer and metadata) */}
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-3">
+          بيانات التواصل (تظهر في صفحة تواصل معنا والفوتر وبيانات الموقع)
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+            <input
+              type="text"
+              dir="ltr"
+              placeholder="+20 100 123 4567"
+              value={siteContentData.contactInfo?.phone || ''}
+              onChange={(e) =>
+                setSiteContentData({
+                  ...siteContentData,
+                  contactInfo: { ...(siteContentData.contactInfo || { email: '', address: '', addressAr: '' }), phone: e.target.value },
+                })
+              }
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني</label>
+            <input
+              type="email"
+              dir="ltr"
+              placeholder="info@essamco.com"
+              value={siteContentData.contactInfo?.email || ''}
+              onChange={(e) =>
+                setSiteContentData({
+                  ...siteContentData,
+                  contactInfo: { ...(siteContentData.contactInfo || { phone: '', address: '', addressAr: '' }), email: e.target.value },
+                })
+              }
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">العنوان (العربية)</label>
+            <input
+              type="text"
+              dir="rtl"
+              placeholder="مدينة الفيوم الجديدة، محافظة الفيوم، مصر"
+              value={siteContentData.contactInfo?.addressAr || ''}
+              onChange={(e) =>
+                setSiteContentData({
+                  ...siteContentData,
+                  contactInfo: { ...(siteContentData.contactInfo || { phone: '', email: '', address: '' }), addressAr: e.target.value },
+                })
+              }
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">العنوان (English)</label>
+            <input
+              type="text"
+              dir="ltr"
+              placeholder="New Fayoum City, Fayoum Governorate, Egypt"
+              value={siteContentData.contactInfo?.address || ''}
+              onChange={(e) =>
+                setSiteContentData({
+                  ...siteContentData,
+                  contactInfo: { ...(siteContentData.contactInfo || { phone: '', email: '', addressAr: '' }), address: e.target.value },
+                })
+              }
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">رقم واتساب (اختياري)</label>
+            <input
+              type="text"
+              dir="ltr"
+              placeholder="+201001234567"
+              value={siteContentData.contactInfo?.whatsapp || ''}
+              onChange={(e) =>
+                setSiteContentData({
+                  ...siteContentData,
+                  contactInfo: { ...(siteContentData.contactInfo || { phone: '', email: '', address: '', addressAr: '' }), whatsapp: e.target.value },
+                })
+              }
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">رابط خريطة (Google Maps embed، اختياري)</label>
+            <input
+              type="text"
+              dir="ltr"
+              placeholder="https://www.google.com/maps/embed?pb=..."
+              value={siteContentData.contactInfo?.mapEmbedUrl || ''}
+              onChange={(e) =>
+                setSiteContentData({
+                  ...siteContentData,
+                  contactInfo: { ...(siteContentData.contactInfo || { phone: '', email: '', address: '', addressAr: '' }), mapEmbedUrl: e.target.value },
+                })
+              }
+              className="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+            />
+          </div>
+        </div>
+      </div>
+
       {/* 5. FOOTER SETTINGS */}
       {siteContentData.footerSettings && (
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">

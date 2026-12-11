@@ -191,6 +191,7 @@ export default function LocalizedHome({ params }: PageProps) {
       <ShowcaseFooter
         content={siteContent?.footerSettings}
         socialLinks={siteContent?.socialLinks}
+        contact={siteContent?.contactInfo}
         onOpenAdmin={handleOpenAdmin}
       />
 
