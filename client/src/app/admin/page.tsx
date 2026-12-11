@@ -1051,7 +1051,7 @@ export default function AdminPage() {
       icon: Package,
       desc: 'المواصفات الكيميائية والتعبئة',
       count: products.length,
-      badgeColor: 'bg-blue-600',
+      badgeColor: 'bg-[#1f3161]',
     },
     {
       id: 'siteContent',
@@ -1081,7 +1081,7 @@ export default function AdminPage() {
   // 7. MAIN RENDER
   // -------------------------------------------------------------
   return (
-    <div dir="rtl" className="min-h-screen bg-slate-100 flex font-sans font-arabic text-slate-900">
+    <div dir="rtl" className="min-h-screen bg-[#f4f5f6] flex font-sans font-arabic text-[#171a1e]">
       {/* Toast Notification */}
       <ToastNotification toast={toast} />
 

@@ -61,8 +61,8 @@ export const ShowcasePrivateLabel: React.FC<ShowcasePrivateLabelProps> = ({ cont
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent pt-8 pb-3 px-4">
-                    <h3 className="text-[15px] sm:text-base font-semibold text-[#171a1e] leading-snug">
+                  <div className="absolute inset-x-0 bottom-0 flex min-h-[54px] items-center bg-white/95 px-4 py-3 backdrop-blur-[2px]">
+                    <h3 className="line-clamp-2 text-[15px] sm:text-base font-semibold leading-snug text-[#171a1e]">
                       {cardTitle}
                     </h3>
                   </div>

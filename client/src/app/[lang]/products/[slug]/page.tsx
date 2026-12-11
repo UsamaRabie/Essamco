@@ -92,23 +92,23 @@ export default function ProductDetailPage({ params }: PageProps) {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <div className="min-h-screen flex flex-col bg-white text-[#171a1e]">
         <Navbar onOpenQuote={() => setQuoteOpen(true)} />
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-[#f4f5f6] flex items-center justify-center text-[#9ba0a6] mb-4">
             <Package className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 mb-2">
+          <h1 className="text-2xl font-bold text-[#171a1e] mb-2">
             {isAr ? 'المنتج غير موجود في الكتالوج' : 'Product Not Found'}
           </h1>
-          <p className="text-slate-500 text-sm max-w-md mb-6">
+          <p className="text-[#6b7480] text-sm max-w-md mb-6">
             {isAr
               ? 'عذراً، المنتج الذي تبحث عنه غير مسجل في قاعدة البيانات أو تم نقله.'
               : 'The product you are looking for is not registered in the catalog database or was removed.'}
           </p>
           <Link
             href={`/${language}/products`}
-            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-md shadow-blue-600/20"
+            className="px-6 py-2.5 bg-[#1f3161] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-md shadow-blue-600/20"
           >
             {isAr ? 'العودة لكتالوج المنتجات' : 'Back to Products Catalog'}
           </Link>
@@ -129,23 +129,23 @@ export default function ProductDetailPage({ params }: PageProps) {
       : [product.image || '/images/products/disinfectant-jerrycan.jpg', '/images/facilities/factory-tanks.jpg', '/images/facilities/warehouse.jpg'];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#1E2D4A] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">
       <Navbar onOpenQuote={() => setQuoteOpen(true)} />
 
       <main className="flex-1">
         {/* Breadcrumb Navigation Bar */}
-        <section className="bg-slate-50 border-b border-slate-200/80 py-4">
+        <section className="bg-[#fafaf8] border-b border-[#e7e8eb] py-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-              <Link href={`/${currentLang}`} className="hover:text-blue-700 transition-colors">
+            <nav className="flex items-center gap-2 text-xs font-semibold text-[#6b7480]">
+              <Link href={`/${currentLang}`} className="hover:text-[#1f3161] transition-colors">
                 {isAr ? 'الرئيسية' : 'Home'}
               </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
-              <Link href={`/${currentLang}/products`} className="hover:text-blue-700 transition-colors">
+              <ChevronRight className={`w-3.5 h-3.5 text-[#9ba0a6] ${isAr ? 'rotate-180' : ''}`} />
+              <Link href={`/${currentLang}/products`} className="hover:text-[#1f3161] transition-colors">
                 {isAr ? 'دليل المنتجات' : 'Products'}
               </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
-              <span className="text-slate-900 font-bold truncate max-w-xs sm:max-w-md">
+              <ChevronRight className={`w-3.5 h-3.5 text-[#9ba0a6] ${isAr ? 'rotate-180' : ''}`} />
+              <span className="text-[#171a1e] font-bold truncate max-w-xs sm:max-w-md">
                 {name}
               </span>
             </nav>
@@ -166,12 +166,12 @@ export default function ProductDetailPage({ params }: PageProps) {
               {/* Badges strip */}
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 {product?.brand && (
-                  <span className="px-3 py-1 rounded-full bg-[#1E2D4A] text-white text-xs font-bold uppercase shadow-2xs">
+                  <span className="px-3 py-1 rounded-full bg-[#1f3161] text-white text-xs font-bold uppercase shadow-2xs">
                     {product.brand}
                   </span>
                 )}
                 {product?.category && (
-                  <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">
+                  <span className="px-3 py-1 rounded-full bg-[#eef3f2] text-blue-900 text-xs font-bold">
                     {product.category}
                   </span>
                 )}
@@ -182,37 +182,37 @@ export default function ProductDetailPage({ params }: PageProps) {
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171a1e] tracking-tight leading-tight">
                 {name}
               </h1>
 
-              <div className="mt-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal whitespace-pre-line">
+              <div className="mt-4 text-sm sm:text-[15px] text-[#3c4653] leading-relaxed font-normal whitespace-pre-line">
                 <p>{description}</p>
               </div>
 
               {/* Technical Specifications Table */}
               {product?.specifications && (
-                <div className="mt-7 p-5 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-blue-700" />
+                <div className="mt-7 p-5 rounded-2xl bg-[#fafaf8] border border-[#e7e8eb] shadow-2xs">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#6b7480] mb-3 flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-[#1f3161]" />
                     <span>{isAr ? 'المواصفات الفنية والفيزيائية' : 'Technical Specifications'}</span>
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                      <span className="text-slate-500">{isAr ? 'الرقم الهيدروجيني (pH):' : 'pH Level:'}</span>
-                      <span className="font-bold text-slate-900">{product.specifications.phLevel || '7.0 - 8.0'}</span>
+                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
+                      <span className="text-[#6b7480]">{isAr ? 'الرقم الهيدروجيني (pH):' : 'pH Level:'}</span>
+                      <span className="font-bold text-[#171a1e]">{product.specifications.phLevel || '7.0 - 8.0'}</span>
                     </div>
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                      <span className="text-slate-500">{isAr ? 'نسبة التخفيف الموصى بها:' : 'Dilution Ratio:'}</span>
-                      <span className="font-bold text-slate-900">{product.specifications.dilution || '1:10 - 1:50'}</span>
+                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
+                      <span className="text-[#6b7480]">{isAr ? 'نسبة التخفيف الموصى بها:' : 'Dilution Ratio:'}</span>
+                      <span className="font-bold text-[#171a1e]">{product.specifications.dilution || '1:10 - 1:50'}</span>
                     </div>
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                      <span className="text-slate-500">{isAr ? 'المظهر واللون:' : 'Color:'}</span>
-                      <span className="font-bold text-slate-900">{product.specifications.color || 'Clear'}</span>
+                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
+                      <span className="text-[#6b7480]">{isAr ? 'المظهر واللون:' : 'Color:'}</span>
+                      <span className="font-bold text-[#171a1e]">{product.specifications.color || 'Clear'}</span>
                     </div>
-                    <div className="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                      <span className="text-slate-500">{isAr ? 'الرائحة العطرية:' : 'Fragrance:'}</span>
-                      <span className="font-bold text-slate-900">{product.specifications.fragrance || 'Pleasant'}</span>
+                    <div className="flex justify-between p-2 rounded-lg bg-white border border-[#eef0f2]">
+                      <span className="text-[#6b7480]">{isAr ? 'الرائحة العطرية:' : 'Fragrance:'}</span>
+                      <span className="font-bold text-[#171a1e]">{product.specifications.fragrance || 'Pleasant'}</span>
                     </div>
                   </div>
                 </div>
@@ -221,15 +221,15 @@ export default function ProductDetailPage({ params }: PageProps) {
               {/* Packaging Sizes */}
               {product?.packSizes && product.packSizes.length > 0 && (
                 <div className="mt-6">
-                  <h3 className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
-                    <Box className="w-4 h-4 text-blue-700" />
+                  <h3 className="text-xs font-bold text-[#3c4653] mb-2 flex items-center gap-1.5">
+                    <Box className="w-4 h-4 text-[#1f3161]" />
                     <span>{isAr ? 'العبوات والأحجام المتاحة للتوريد:' : 'Available Packaging Formats:'}</span>
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {product.packSizes.map((size, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800"
+                        className="px-3 py-1 rounded-xl bg-[#f4f5f6] border border-[#e7e8eb] text-xs font-bold text-[#171a1e]"
                       >
                         {size}
                       </span>
@@ -240,14 +240,14 @@ export default function ProductDetailPage({ params }: PageProps) {
 
               {/* Performance Features Checklist */}
               {features.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-slate-100">
-                  <h3 className="text-xs font-bold text-slate-700 mb-3 flex items-center gap-1.5">
+                <div className="mt-6 pt-5 border-t border-[#eef0f2]">
+                  <h3 className="text-xs font-bold text-[#3c4653] mb-3 flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                     <span>{isAr ? 'المزايا الفنية للمنتج:' : 'Performance Features:'}</span>
                   </h3>
                   <ul className="space-y-2">
                     {features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2.5 text-xs text-slate-700 font-medium">
+                      <li key={fIdx} className="flex items-start gap-2.5 text-xs text-[#3c4653] font-medium">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
@@ -260,7 +260,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
                 <a
                   href="#quote-form-section"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#1E2D4A] hover:bg-[#152035] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all text-center cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#1f3161] hover:bg-[#182747] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all text-center cursor-pointer"
                 >
                   {isAr ? 'طلب تسعير لهذا المنتج الآن' : 'Request Pricing For This Product'}
                 </a>

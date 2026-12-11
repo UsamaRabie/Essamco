@@ -172,23 +172,23 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
       : [service.image, '/images/facilities/lab-beakers.jpg', '/images/facilities/factory-tanks.jpg'];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#1E2D4A] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">
       <Navbar onOpenQuote={() => setQuoteOpen(true)} />
 
       <main className="flex-1">
         {/* Breadcrumb Navigation Bar */}
-        <section className="bg-slate-50 border-b border-slate-200/80 py-4">
+        <section className="bg-[#fafaf8] border-b border-[#e7e8eb] py-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-              <Link href={`/${currentLang}`} className="hover:text-blue-700 transition-colors">
+            <nav className="flex items-center gap-2 text-xs font-semibold text-[#6b7480]">
+              <Link href={`/${currentLang}`} className="hover:text-[#1f3161] transition-colors">
                 {isAr ? 'الرئيسية' : 'Home'}
               </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
-              <Link href={`/${currentLang}/private-label`} className="hover:text-blue-700 transition-colors">
+              <ChevronRight className={`w-3.5 h-3.5 text-[#9ba0a6] ${isAr ? 'rotate-180' : ''}`} />
+              <Link href={`/${currentLang}/private-label`} className="hover:text-[#1f3161] transition-colors">
                 {isAr ? 'التصنيع للغير' : 'Private Label'}
               </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
-              <span className="text-slate-900 font-bold truncate max-w-xs sm:max-w-md">
+              <ChevronRight className={`w-3.5 h-3.5 text-[#9ba0a6] ${isAr ? 'rotate-180' : ''}`} />
+              <span className="text-[#171a1e] font-bold truncate max-w-xs sm:max-w-md">
                 {title}
               </span>
             </nav>
@@ -207,30 +207,30 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
             {/* Right Column: Service Overview (Desktop 6 cols) */}
             <div className="lg:col-span-6 flex flex-col text-start">
               {badge && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-[#1E2D4A] border border-blue-200 text-xs font-bold mb-4 self-start">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef3f2] text-[#1f3161] border border-[#dbe4e8] text-xs font-bold mb-4 self-start">
+                  <Sparkles className="w-3.5 h-3.5 text-[#1f3161]" />
                   <span>{badge}</span>
                 </div>
               )}
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#171a1e] tracking-tight leading-tight">
                 {title}
               </h1>
 
-              <div className="mt-5 text-sm sm:text-[15px] text-slate-700 leading-relaxed font-normal whitespace-pre-line space-y-4">
+              <div className="mt-5 text-sm sm:text-[15px] text-[#3c4653] leading-relaxed font-normal whitespace-pre-line space-y-4">
                 <p>{description}</p>
               </div>
 
               {/* Key Features Bulleted Checklist */}
               {features.length > 0 && (
-                <div className="mt-8 pt-6 border-t border-slate-200">
-                  <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <Factory className="w-5 h-5 text-blue-700" />
+                <div className="mt-8 pt-6 border-t border-[#e7e8eb]">
+                  <h2 className="text-base font-bold text-[#171a1e] mb-4 flex items-center gap-2">
+                    <Factory className="w-5 h-5 text-[#1f3161]" />
                     <span>{isAr ? 'مزايا وإمكانيات خط الإنتاج' : 'Manufacturing Capabilities & Standards'}</span>
                   </h2>
                   <ul className="space-y-3">
                     {features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 font-medium">
+                      <li key={fIdx} className="flex items-start gap-3 text-xs sm:text-sm text-[#3c4653] font-medium">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
@@ -243,7 +243,7 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
               <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
                 <a
                   href="#quote-form-section"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#1E2D4A] hover:bg-[#152035] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all text-center cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#1f3161] hover:bg-[#182747] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all text-center cursor-pointer"
                 >
                   {isAr ? 'طلب تسعير تصنيع خاص' : 'Request Private Label Quotation'}
                 </a>

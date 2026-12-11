@@ -118,11 +118,11 @@ export const ShowcaseRetail: React.FC<ShowcaseRetailProps> = ({ content, product
                   sizes="300px"
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
                 />
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-white via-white/90 to-transparent pt-8 pb-3 px-4">
-                  <span className="text-[15px] font-semibold text-[#171a1e] leading-snug line-clamp-2">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent pt-12 pb-4 px-4">
+                  <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-white">
                     {cardTitle}
                   </span>
-                  <span className="w-9 h-9 shrink-0 rounded-full bg-[#1f3161] text-white flex items-center justify-center">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1f3161] text-white shadow-sm">
                     <ArrowIcon className="w-4 h-4" strokeWidth={2} />
                   </span>
                 </div>

@@ -53,7 +53,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 my-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl bg-white rounded-[24px] shadow-2xl overflow-hidden border border-[#e7e8eb] my-8 animate-in zoom-in-95 duration-200">
         
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-900 to-slate-900 p-6 sm:p-7 text-white flex justify-between items-start">
@@ -86,11 +86,11 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900">
+              <h3 className="text-xl font-bold text-[#171a1e]">
                 {language === 'ar' ? 'تم استلام طلب التسعير بنجاح' : 'Quotation Request Received!'}
               </h3>
-              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong className="text-slate-900">{formData.fullName}</strong>. Our senior chemical account managers have received your specs and will dispatch technical documentation and commercial quotation to <strong className="text-slate-900">{formData.email}</strong> within 24 business hours.
+              <p className="text-sm text-[#3c4653] max-w-md mx-auto leading-relaxed">
+                Thank you, <strong className="text-[#171a1e]">{formData.fullName}</strong>. Our senior chemical account managers have received your specs and will dispatch technical documentation and commercial quotation to <strong className="text-[#171a1e]">{formData.email}</strong> within 24 business hours.
               </p>
               <button
                 onClick={() => {
@@ -98,7 +98,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                   onClose();
                 }}
                 type="button"
-                className="mt-6 px-6 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-xs"
+                className="mt-6 px-6 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm rounded-xl shadow-sm"
               >
                 {language === 'ar' ? 'العودة للموقع' : 'Return to Website'}
               </button>
@@ -113,18 +113,18 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-[#3c4653] mb-1">
                   {t('contact.name')} *
                 </label>
                 <div className="relative">
-                  <User className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
+                  <User className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
                   <input
                     type="text"
                     required
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="Contact Person Full Name"
-                    className={`w-full py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
+                    className={`w-full py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
                       direction === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'
                     }`}
                   />
@@ -133,18 +133,18 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">
                     {t('contact.email')} *
                   </label>
                   <div className="relative">
-                    <Mail className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
+                    <Mail className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
                     <input
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="purchasing@company.com"
-                      className={`w-full py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
+                      className={`w-full py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
                         direction === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'
                       }`}
                     />
@@ -152,11 +152,11 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">
                     {t('contact.phone')} *
                   </label>
                   <div className="relative">
-                    <Phone className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
+                    <Phone className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
                     <input
                       type="tel"
                       required
@@ -164,7 +164,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+20 100 000 0000"
                       dir="ltr"
-                      className={`phone-number w-full py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all text-start ${
+                      className={`phone-number w-full py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all text-start ${
                         direction === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'
                       }`}
                     />
@@ -174,17 +174,17 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">
                     {t('contact.company')}
                   </label>
                   <div className="relative">
-                    <Building className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
+                    <Building className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
                     <input
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Hospital, Hotel, Fleet, Factory"
-                      className={`w-full py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
+                      className={`w-full py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all ${
                         direction === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'
                       }`}
                     />
@@ -192,13 +192,13 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">
                     Application Sector
                   </label>
                   <select
                     value={formData.sector}
                     onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
-                    className="w-full px-3 py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none font-medium transition-all"
+                    className="w-full px-3 py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none font-medium transition-all"
                   >
                     <option value="Hospital & Healthcare Disinfection">Hospital & Healthcare Disinfection</option>
                     <option value="Car Care & Automotive Wash">Car Care & Automotive Wash</option>
@@ -211,7 +211,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-[#3c4653] mb-1">
                   Required Quantity & Delivery Details
                 </label>
                 <textarea
@@ -219,7 +219,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Specify estimated monthly volume, delivery location, or custom chemical formulation requirements..."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all resize-none"
+                  className="w-full px-3.5 py-2.5 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] text-xs focus:ring-2 focus:ring-blue-600 focus:bg-white focus:outline-none transition-all resize-none"
                 />
               </div>
 

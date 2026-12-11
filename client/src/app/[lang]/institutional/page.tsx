@@ -129,33 +129,31 @@ export default function InstitutionalListingPage({ params }: PageProps) {
       : defaultCards;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#1E2D4A] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">
       <Navbar onOpenQuote={() => setQuoteOpen(true)} />
 
       <main className="flex-1">
         {/* Hero Banner Header */}
-        <section className="bg-gradient-to-b from-[#EEF3F7] to-white py-12 sm:py-16 border-b border-slate-200/70">
+        <section className="bg-[#fafaf8] pt-8 pb-10 sm:pb-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6">
-              <Link href={`/${currentLang}`} className="hover:text-blue-700 transition-colors">
+            <nav className="mb-6 inline-flex h-11 items-center gap-2 rounded-full bg-[#1f3161] px-5 text-[13px] text-white">
+              <Link href={`/${currentLang}`} className="text-white/80 hover:text-white transition-colors">
                 {isAr ? 'الرئيسية' : 'Home'}
               </Link>
-              <ChevronRight className={`w-3.5 h-3.5 text-slate-400 ${isAr ? 'rotate-180' : ''}`} />
-              <span className="text-slate-900 font-bold">
-                {isAr ? 'الحلول المؤسسية' : 'Institutional Solutions'}
-              </span>
+              <ChevronRight className={`w-4 h-4 text-white/60 ${isAr ? 'rotate-180' : ''}`} />
+              <span className="font-semibold">{isAr ? 'الحلول المؤسسية' : 'Institutional Solutions'}</span>
             </nav>
 
             <div className="max-w-3xl text-start">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-[#1E2D4A] border border-blue-200 text-xs font-bold mb-3.5">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef3f2] text-[#1f3161] border border-[#dbe4e8] text-xs font-bold mb-3.5">
+                <ShieldCheck className="w-4 h-4 text-[#1f3161]" />
                 <span>{isAr ? 'توريد كيميائي بالجملة ومعايير آيزو' : 'Bulk Chemical Supply & ISO Standards'}</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171a1e] tracking-tight leading-tight">
                 {isAr ? 'الحلول المؤسسية والتوريدات الكيميائية الكبرى' : 'Institutional Chemical Solutions & Bulk Supply'}
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              <p className="mt-4 text-sm sm:text-base text-[#3c4653] leading-relaxed font-normal">
                 {isAr
                   ? 'منظومات نظافة وتطهير متكاملة مصممة خصيصاً للقطاعات الطبية والتعليمية والفندقية والمجمعات الصناعية. نضمن أعلى كفاءة تطهير ومطابقة كاملة للاشتراطات البيئية والصحية مع استقرار الإمداد.'
                   : 'Comprehensive hygiene and disinfection systems tailored for healthcare, hospitality, education, and heavy manufacturing. Designed to guarantee high biosecurity and compliance with international standards.'}
@@ -176,10 +174,10 @@ export default function InstitutionalListingPage({ params }: PageProps) {
               return (
                 <div
                   key={idx}
-                  className="rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group"
+                  className="rounded-[24px] bg-white border border-[#e7e8eb] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group"
                 >
                   {/* Card Image */}
-                  <div className="relative w-full h-56 bg-slate-900 overflow-hidden">
+                  <div className="relative w-full h-56 bg-[#1f3161] overflow-hidden">
                     <Image
                       src={card.image}
                       alt={title}
@@ -189,7 +187,7 @@ export default function InstitutionalListingPage({ params }: PageProps) {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                     {badge && (
-                      <span className="absolute top-4 start-4 px-3 py-1 rounded-full bg-[#1E2D4A]/90 text-white text-xs font-bold shadow-md backdrop-blur-xs">
+                      <span className="absolute top-4 start-4 px-3 py-1 rounded-full bg-[#1f3161]/90 text-white text-xs font-bold shadow-md backdrop-blur-xs">
                         {badge}
                       </span>
                     )}
@@ -198,20 +196,20 @@ export default function InstitutionalListingPage({ params }: PageProps) {
                   {/* Card Body */}
                   <div className="p-6 flex-1 flex flex-col justify-between text-start">
                     <div>
-                      <h2 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+                      <h2 className="text-xl font-bold text-[#171a1e] group-hover:text-[#1f3161] transition-colors leading-snug">
                         {title}
                       </h2>
                       {shortDesc && (
-                        <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                        <p className="mt-2.5 text-xs sm:text-sm text-[#3c4653] leading-relaxed font-normal">
                           {shortDesc}
                         </p>
                       )}
 
                       {/* Features List */}
                       {features.length > 0 && (
-                        <ul className="mt-4 space-y-2 pt-4 border-t border-slate-100">
+                        <ul className="mt-4 space-y-2 pt-4 border-t border-[#eef0f2]">
                           {features.slice(0, 3).map((feat, fIdx) => (
-                            <li key={fIdx} className="flex items-start gap-2 text-xs text-slate-700 font-medium">
+                            <li key={fIdx} className="flex items-start gap-2 text-xs text-[#3c4653] font-medium">
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                               <span>{feat}</span>
                             </li>
@@ -221,10 +219,10 @@ export default function InstitutionalListingPage({ params }: PageProps) {
                     </div>
 
                     {/* Bottom CTA to Single Solution Page */}
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div className="mt-6 pt-4 border-t border-[#eef0f2] flex items-center justify-between">
                       <Link
                         href={`/${currentLang}/institutional/${card.slug}`}
-                        className="w-full py-3 rounded-full bg-[#1E2D4A] hover:bg-[#152035] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center gap-2 shadow-xs hover:shadow-md transition-all cursor-pointer"
+                        className="w-full py-3 rounded-full bg-[#1f3161] hover:bg-[#182747] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all cursor-pointer"
                       >
                         <span>{isAr ? 'عرض التفاصيل والصور' : 'View Full Details & Photos'}</span>
                         <ArrowIcon className="w-4 h-4" />

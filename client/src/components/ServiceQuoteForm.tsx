@@ -65,9 +65,9 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
   };
 
   return (
-    <div id="quote-form-section" className="w-full bg-slate-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+    <div id="quote-form-section" className="w-full bg-[#1f3161] rounded-[24px] p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
       {/* Background Decorative Blur */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-[#1f3161]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto">
@@ -133,14 +133,14 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                   {isArabic ? 'الاسم بالكامل *' : 'Full Name / Contact Person *'}
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-[#9ba0a6] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={isArabic ? 'أدخل اسمك أو ممثل الشركة' : 'e.g. Dr. Ahmed Hassan'}
-                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-[#6b7480] focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -151,14 +151,14 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                   {isArabic ? 'البريد الإلكتروني *' : 'Corporate Email *'}
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-[#9ba0a6] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={isArabic ? 'name@company.com' : 'procurement@company.com'}
-                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-[#6b7480] focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -171,14 +171,14 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                   {isArabic ? 'رقم الهاتف / واتساب *' : 'Phone / WhatsApp Number *'}
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Phone className="w-4 h-4 text-[#9ba0a6] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={isArabic ? '+20 100 000 0000' : '+20 100 000 0000'}
-                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-[#6b7480] focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -189,13 +189,13 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                   {isArabic ? 'اسم الشركة / المنشأة' : 'Company / Facility Name'}
                 </label>
                 <div className="relative">
-                  <Building className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Building className="w-4 h-4 text-[#9ba0a6] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={isArabic ? 'مستشفى / فندق / مصنع / شركة' : 'Hospital / Hotel / Industrial Plant'}
-                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-[#6b7480] focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -207,7 +207,7 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                 {isArabic ? 'الكمية التقديرية / نوع التعبئة المطلوبة' : 'Estimated Volume / Packaging Format'}
               </label>
               <div className="relative">
-                <Package className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Package className="w-4 h-4 text-[#9ba0a6] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={quantityNeeded}
@@ -217,7 +217,7 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                       ? 'مثال: 50 جركن 20 لتر، أو براميل 200 لتر، أو توريد أسبوعي'
                       : 'e.g. 50x 20L jerrycans, 200L drums, or monthly scheduled supply'
                   }
-                  className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder:text-[#6b7480] focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -228,7 +228,7 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                 {isArabic ? 'المواصفات الفنية أو تفاصيل الطلب' : 'Project Details / Specific Formulation Requirements'}
               </label>
               <div className="relative">
-                <MessageSquare className="w-4 h-4 text-slate-400 absolute start-3.5 top-3 pointer-events-none" />
+                <MessageSquare className="w-4 h-4 text-[#9ba0a6] absolute start-3.5 top-3 pointer-events-none" />
                 <textarea
                   rows={3}
                   value={message}
@@ -238,14 +238,14 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
                       ? 'اكتب أي متطلبات خاصة بالتركيز، المواد الفعالة، العطور، مواعيد التسليم...'
                       : 'Provide any required active ingredient percentages, dilution preferences, delivery deadlines...'
                   }
-                  className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full bg-slate-800/90 border border-slate-700 rounded-xl ps-10 pe-4 py-2.5 text-xs text-white placeholder:text-[#6b7480] focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
 
             {/* Submit Button */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <div className="flex items-center gap-2 text-[11px] text-[#9ba0a6]">
                 <Clock className="w-3.5 h-3.5 text-blue-400" />
                 <span>{isArabic ? 'متوسط وقت الرد: أقل من ساعتين' : 'Average response time: under 2 hours'}</span>
               </div>
@@ -253,7 +253,7 @@ export const ServiceQuoteForm: React.FC<ServiceQuoteFormProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-10 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/30 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-auto px-10 py-3.5 rounded-full bg-[#1f3161] hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/30 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {loading ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

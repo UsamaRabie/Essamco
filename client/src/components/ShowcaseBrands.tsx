@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { BrandItem } from '../types';
 
@@ -21,24 +20,23 @@ export const ShowcaseBrands: React.FC<ShowcaseBrandsProps> = ({ content, onSelec
         <div className="section-inner">
           <h2 className="section-title text-start">{isAr ? 'علاماتنا التجارية' : 'Our Brands'}</h2>
 
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 items-center gap-8 sm:gap-10">
-            {brandLogos.map((brand, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => onSelectBrand && onSelectBrand(brand.slug)}
-                className="relative w-full h-14 sm:h-16 flex items-center justify-center"
-                title={isAr && brand.nameAr ? brand.nameAr : brand.name}
-              >
-                <Image
-                  src={brand.image}
-                  alt={brand.name}
-                  width={180}
-                  height={64}
-                  className="object-contain max-h-14 w-auto grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-                />
-              </button>
-            ))}
+          <div className="mt-8 grid grid-cols-2 items-center gap-6 sm:grid-cols-4 sm:gap-10">
+            {brandLogos.map((brand, idx) => {
+              const name = isAr && brand.nameAr ? brand.nameAr : brand.name;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => onSelectBrand && onSelectBrand(brand.slug)}
+                  className="group flex h-16 w-full items-center justify-center"
+                  title={name}
+                >
+                  <span className="text-center text-lg font-semibold tracking-[0.12em] text-[#8f959d] uppercase transition-colors duration-300 group-hover:text-[#1f3161] sm:text-xl">
+                    {name}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

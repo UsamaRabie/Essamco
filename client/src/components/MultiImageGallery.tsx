@@ -29,7 +29,7 @@ export const MultiImageGallery: React.FC<MultiImageGalleryProps> = ({ images, al
   return (
     <div className="w-full flex flex-col gap-4">
       {/* Featured Big Image Stage */}
-      <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[500px] rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-lg group">
+      <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[500px] rounded-[24px] overflow-hidden bg-[#1f3161] border border-[#e7e8eb] shadow-lg group">
         <Image
           src={currentImage}
           alt={`${alt} - Photo ${selectedIndex + 1}`}
@@ -43,7 +43,7 @@ export const MultiImageGallery: React.FC<MultiImageGalleryProps> = ({ images, al
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
         {/* Image Counter Badge */}
-        <div className="absolute top-4 start-4 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-md text-white text-xs font-bold border border-white/10 shadow-sm">
+        <div className="absolute top-4 start-4 px-3 py-1 rounded-full bg-[#1f3161]/75 backdrop-blur-md text-white text-xs font-bold border border-white/10 shadow-sm">
           <span>{selectedIndex + 1} / {safeImages.length}</span>
         </div>
 
@@ -51,7 +51,7 @@ export const MultiImageGallery: React.FC<MultiImageGalleryProps> = ({ images, al
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className="absolute top-4 end-4 p-2 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white transition-colors backdrop-blur-md border border-white/10 shadow-sm cursor-pointer"
+          className="absolute top-4 end-4 p-2 rounded-full bg-[#1f3161]/75 hover:bg-[#1f3161] text-white transition-colors backdrop-blur-md border border-white/10 shadow-sm cursor-pointer"
           aria-label="Enlarge image"
         >
           <Maximize2 className="w-4 h-4" />
@@ -64,7 +64,7 @@ export const MultiImageGallery: React.FC<MultiImageGalleryProps> = ({ images, al
               type="button"
               onClick={handlePrev}
               aria-label="Previous Image"
-              className="absolute start-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md border border-white/10 shadow-md transition-all active:scale-95 cursor-pointer opacity-80 hover:opacity-100"
+              className="absolute start-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1f3161]/70 hover:bg-[#1f3161] text-white flex items-center justify-center backdrop-blur-md border border-white/10 shadow-md transition-all active:scale-95 cursor-pointer opacity-80 hover:opacity-100"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -73,7 +73,7 @@ export const MultiImageGallery: React.FC<MultiImageGalleryProps> = ({ images, al
               type="button"
               onClick={handleNext}
               aria-label="Next Image"
-              className="absolute end-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md border border-white/10 shadow-md transition-all active:scale-95 cursor-pointer opacity-80 hover:opacity-100"
+              className="absolute end-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1f3161]/70 hover:bg-[#1f3161] text-white flex items-center justify-center backdrop-blur-md border border-white/10 shadow-md transition-all active:scale-95 cursor-pointer opacity-80 hover:opacity-100"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

@@ -7,9 +7,11 @@ import { SiteContent } from '../types';
 
 interface ShowcaseStatsProps {
   stats?: SiteContent['stats'];
+  /** Live number of catalog categories, so the count can never drift from the catalog. */
+  categoryCount?: number;
 }
 
-export const ShowcaseStats: React.FC<ShowcaseStatsProps> = ({ stats }) => {
+export const ShowcaseStats: React.FC<ShowcaseStatsProps> = ({ stats, categoryCount }) => {
   const { language } = useLanguage();
   const isAr = language === 'ar';
 
@@ -31,7 +33,14 @@ export const ShowcaseStats: React.FC<ShowcaseStatsProps> = ({ stats }) => {
     },
   ];
 
-  const metrics = stats?.metrics && stats.metrics.length > 0 ? stats.metrics : defaultMetrics;
+  const rawMetrics = stats?.metrics && stats.metrics.length > 0 ? stats.metrics : defaultMetrics;
+
+  const metrics = rawMetrics.map((metric) => {
+    const isCategories = /categor|تصنيف/i.test(`${metric.label} ${metric.labelAr || ''}`);
+    return isCategories && categoryCount && categoryCount > 0
+      ? { ...metric, value: String(categoryCount) }
+      : metric;
+  });
 
   const isoBadges = [
     { name: 'ISO 9001', src: '/images/showcase/iso_9001.svg' },

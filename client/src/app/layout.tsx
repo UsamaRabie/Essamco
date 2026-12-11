@@ -3,6 +3,7 @@ import { Inter, Cairo } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '../context/LanguageContext';
 import { ScrollProgress } from '../components/ScrollProgress';
+import { getSiteContentServer, resolveContact } from '../lib/siteContent.server';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,150 +19,172 @@ const cairo = Cairo({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0f2952',
+  themeColor: '#1f3161',
   width: 'device-width',
   initialScale: 1,
 };
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.essamco.com.eg';
 
-export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
-  title: {
-    default: 'عصامكو للكيماويات والمنظفات الصناعية | ESSAMCO Egypt',
-    template: '%s | عصامكو مصر',
-  },
-  description: 'شركة عصامكو - الشركة المصرية الرائدة في تصنيع المنظفات الصناعية والتجارية، المطهرات الطبية المعتمدة، منظفات باور للسيارات، ومزيلات الشحوم الصناعية بأعلى معايير الجودة العالمية.',
-  keywords: [
-    'عصامكو للكيماويات',
-    'Essamco',
-    'تصنيع منظفات صناعية مصر',
-    'مطهرات طبية معتمدة القاهرة',
-    'منظفات مغاسل تجارية مصر',
-    'صابون سافون لليدين',
-    'مزيل شحوم باور الصناعي',
-    'معطرات جو ويف',
-    'كيماويات العناية بالسيارات باور 3',
-    'تصنيع كيماويات للغير في مصر',
-  ],
-  authors: [{ name: 'مجموعة عصامكو الصناعية', url: baseUrl }],
-  creator: 'عصامكو',
-  publisher: 'مجموعة عصامكو للكيماويات والمنظفات الصناعية',
-  formatDetection: {
-    email: true,
-    address: true,
-    telephone: true,
-  },
-  alternates: {
-    canonical: '/ar',
-    languages: {
-      'ar-EG': '/ar',
-      'en-US': '/en',
+const DEFAULT_TITLE_AR = 'عصامكو للكيماويات والمنظفات الصناعية | ESSAMCO Egypt';
+const DEFAULT_TITLE_EN = 'ESSAMCO | Industrial Detergents & Disinfectants Manufacturer';
+const DEFAULT_DESCRIPTION_AR =
+  'شركة عصامكو - الشركة المصرية الرائدة في تصنيع المنظفات الصناعية والتجارية، المطهرات الطبية المعتمدة، منظفات باور للسيارات، ومزيلات الشحوم الصناعية بأعلى معايير الجودة العالمية.';
+
+/**
+ * Title, description, contact details and structured data all come from the
+ * site content record the dashboard edits, so changing the phone, email or
+ * address there changes what search engines and link previews see too.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getSiteContentServer();
+  const seo = content?.seo;
+  const contact = resolveContact(content);
+
+  const title = seo?.metaTitle || DEFAULT_TITLE_EN;
+  const titleAr = seo?.metaTitleAr || DEFAULT_TITLE_AR;
+  const description = seo?.metaDescription || DEFAULT_DESCRIPTION_AR;
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: titleAr,
+      template: '%s | عصامكو مصر',
     },
-  },
-  openGraph: {
-    title: 'عصامكو للكيماويات والمنظفات الصناعية | ESSAMCO',
-    description: 'الشركة الرائدة في مصر لتصنيع المنظفات الصناعية، المطهرات الطبية، وحلول العناية بالسيارات والتصنيع لحساب الغير.',
-    url: baseUrl,
-    siteName: 'عصامكو مصر | ESSAMCO',
-    images: [
-      {
-        url: '/images/brands/logo-essamco.png',
-        width: 600,
-        height: 600,
-        alt: 'عصامكو للحلول الكيميائية والمنظفات الصناعية',
+    description,
+    applicationName: 'ESSAMCO',
+    keywords: seo?.keywords
+      ? seo.keywords.split(',').map((k) => k.trim()).filter(Boolean)
+      : ['عصامكو للكيماويات', 'Essamco', 'تصنيع منظفات صناعية مصر', 'مطهرات طبية معتمدة'],
+    authors: [{ name: 'مجموعة عصامكو الصناعية', url: baseUrl }],
+    creator: 'عصامكو',
+    publisher: 'مجموعة عصامكو للكيماويات والمنظفات الصناعية',
+    formatDetection: {
+      email: true,
+      address: true,
+      telephone: true,
+    },
+    alternates: {
+      canonical: '/ar',
+      languages: {
+        'ar-EG': '/ar',
+        'en-US': '/en',
       },
-    ],
-    locale: 'ar_EG',
-    alternateLocale: ['en_US'],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'عصامكو للكيماويات والمنظفات الصناعية | ESSAMCO',
-    description: 'حلول كيميائية ومنظفات صناعية متطورة بمعايير الجودة العالمية.',
-    images: ['/images/brands/logo-essamco.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    },
+    openGraph: {
+      title,
+      description,
+      url: baseUrl,
+      siteName: 'عصامكو مصر | ESSAMCO',
+      images: [
+        {
+          url: '/images/logo-essamco.png',
+          width: 699,
+          height: 363,
+          alt: 'عصامكو للحلول الكيميائية والمنظفات الصناعية',
+        },
+      ],
+      locale: 'ar_EG',
+      alternateLocale: ['en_US'],
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/images/logo-essamco.png'],
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-  icons: {
-    icon: '/images/brands/logo-essamco.png',
-    apple: '/images/brands/logo-essamco.png',
-  },
-};
+    icons: {
+      icon: '/images/logo-essamco.png',
+      apple: '/images/logo-essamco.png',
+    },
+    other: {
+      'contact:phone_number': contact.phone,
+      'contact:email': contact.email,
+      'contact:street-address': contact.address,
+    },
+  };
+}
 
-// JSON-LD Structured Data for Google Rich Results
-const jsonLdSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${baseUrl}/#organization`,
-      name: 'شركة عصامكو للصناعات الكيماوية',
-      alternateName: 'Essamco Chemical Group',
-      url: baseUrl,
-      logo: `${baseUrl}/images/brands/logo-essamco.png`,
-      contactPoint: [
-        {
-          '@type': 'ContactPoint',
-          telephone: '+201001234567',
-          contactType: 'sales',
-          areaServed: ['EG', 'MENA'],
-          availableLanguage: ['Arabic', 'English'],
+function buildJsonLd(contact: { phone: string; email: string; address: string }) {
+  const tel = contact.phone.replace(/[^+0-9]/g, '');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${baseUrl}/#organization`,
+        name: 'شركة عصامكو للصناعات الكيماوية',
+        alternateName: 'Essamco Chemical Group',
+        url: baseUrl,
+        logo: `${baseUrl}/images/logo-essamco.png`,
+        email: contact.email,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            telephone: tel,
+            email: contact.email,
+            contactType: 'sales',
+            areaServed: ['EG', 'MENA'],
+            availableLanguage: ['Arabic', 'English'],
+          },
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: contact.address,
+          addressCountry: 'EG',
         },
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'المنطقة الصناعية، السبتية',
-        addressLocality: 'القاهرة',
-        addressRegion: 'محافظة القاهرة',
-        addressCountry: 'EG',
       },
-    },
-    {
-      '@type': 'LocalBusiness',
-      '@id': `${baseUrl}/#localbusiness`,
-      name: 'مصنع عصامكو ومنافذ التوريد التجاري',
-      image: `${baseUrl}/images/brands/logo-essamco.png`,
-      telephone: '+201001234567',
-      priceRange: '$$',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'المنطقة الصناعية، السبتية',
-        addressLocality: 'القاهرة',
-        addressCountry: 'EG',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: 30.065,
-        longitude: 31.245,
-      },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          opens: '08:30',
-          closes: '17:30',
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${baseUrl}/#localbusiness`,
+        name: 'مصنع عصامكو ومنافذ التوريد التجاري',
+        image: `${baseUrl}/images/logo-essamco.png`,
+        telephone: tel,
+        email: contact.email,
+        priceRange: '$$',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: contact.address,
+          addressCountry: 'EG',
         },
-      ],
-    },
-  ],
-};
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 29.3084,
+          longitude: 30.8428,
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+            opens: '08:30',
+            closes: '17:30',
+          },
+        ],
+      },
+    ],
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const content = await getSiteContentServer();
+  const jsonLdSchema = buildJsonLd(resolveContact(content));
+
   return (
     <html lang="en" dir="ltr" className={`${inter.variable} ${cairo.variable} h-full scroll-smooth`} suppressHydrationWarning>
       <head>

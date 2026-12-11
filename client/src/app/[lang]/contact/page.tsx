@@ -38,6 +38,11 @@ export default function ContactPage({ params }: PageProps) {
   const phone = contact?.phone || '';
   const email = contact?.email || '';
   const address = (isAr ? contact?.addressAr : contact?.address) || '';
+  // Fall back to a map of the stored address so the block is never empty when the
+  // dashboard has no embed URL yet.
+  const mapSrc =
+    contact?.mapEmbedUrl ||
+    (address ? `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=12&output=embed` : '');
 
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', company: '', message: '' });
   const [sending, setSending] = useState(false);
@@ -101,9 +106,9 @@ export default function ContactPage({ params }: PageProps) {
 
             {/* Map */}
             <div className="mt-6 relative h-[220px] sm:h-[260px] rounded-[24px] overflow-hidden bg-[#f4efe5] border border-[#e7e8eb]">
-              {contact?.mapEmbedUrl ? (
+              {mapSrc ? (
                 <iframe
-                  src={contact.mapEmbedUrl}
+                  src={mapSrc}
                   title="map"
                   className="absolute inset-0 w-full h-full border-0"
                   loading="lazy"
@@ -183,7 +188,7 @@ export default function ContactPage({ params }: PageProps) {
                     className={inputClass}
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+20 1X XXX XXXX"
+                    placeholder="+20 100 000 0000"
                   />
                 </div>
                 <div>

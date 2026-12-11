@@ -56,11 +56,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
           {/* Brand */}
           <a href={`/${language}`} className="flex items-center shrink-0" aria-label="Essamco">
             <Image
-              src="/images/brands/logo-essamco.png"
-              alt="ESSAMCO"
-              width={124}
-              height={52}
-              className="object-contain w-[92px] lg:w-[112px] h-auto"
+              src="/images/logo-essamco.png"
+              alt="ESSAMCO International Chemicals Co."
+              width={140}
+              height={73}
+              className="object-contain w-[104px] lg:w-[126px] h-auto"
               priority
             />
           </a>

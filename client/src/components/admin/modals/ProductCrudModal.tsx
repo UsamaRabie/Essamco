@@ -197,33 +197,33 @@ export default function ProductCrudModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200" dir="rtl">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl my-8 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-2xl border border-[#e7e8eb] shadow-2xl w-full max-w-4xl my-8 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-6 py-4 bg-[#0B132B] text-white flex items-center justify-between border-b border-slate-800">
           <div>
             <h3 className="text-base font-bold">
               {isEditing ? `تعديل المنتج: ${formData.nameAr || formData.name}` : 'إضافة منتج جديد للكتالوج'}
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#9ba0a6] mt-0.5">
               بيانات المنتج الكيميائي، المواصفات الفنية، أحجام التعبئة والصور
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#9ba0a6] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 px-6 bg-slate-50 gap-2 overflow-x-auto text-xs font-bold">
+        <div className="flex border-b border-[#e7e8eb] px-6 bg-[#fafaf8] gap-2 overflow-x-auto text-xs font-bold">
           <button
             type="button"
             onClick={() => setActiveTab('basic')}
             className={`py-3 px-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-              activeTab === 'basic' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-600 hover:text-slate-900'
+              activeTab === 'basic' ? 'border-blue-600 text-[#1f3161]' : 'border-transparent text-[#3c4653] hover:text-[#171a1e]'
             }`}
           >
             البيانات الأساسية والتصنيف
@@ -232,7 +232,7 @@ export default function ProductCrudModal({
             type="button"
             onClick={() => setActiveTab('specs')}
             className={`py-3 px-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-              activeTab === 'specs' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-600 hover:text-slate-900'
+              activeTab === 'specs' ? 'border-blue-600 text-[#1f3161]' : 'border-transparent text-[#3c4653] hover:text-[#171a1e]'
             }`}
           >
             المواصفات الفنية والتعبئة
@@ -241,7 +241,7 @@ export default function ProductCrudModal({
             type="button"
             onClick={() => setActiveTab('features')}
             className={`py-3 px-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-              activeTab === 'features' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-600 hover:text-slate-900'
+              activeTab === 'features' ? 'border-blue-600 text-[#1f3161]' : 'border-transparent text-[#3c4653] hover:text-[#171a1e]'
             }`}
           >
             المميزات ونقاط القوة
@@ -250,7 +250,7 @@ export default function ProductCrudModal({
             type="button"
             onClick={() => setActiveTab('media')}
             className={`py-3 px-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-              activeTab === 'media' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-600 hover:text-slate-900'
+              activeTab === 'media' ? 'border-blue-600 text-[#1f3161]' : 'border-transparent text-[#3c4653] hover:text-[#171a1e]'
             }`}
           >
             الصور والحالة
@@ -264,25 +264,25 @@ export default function ProductCrudModal({
             <div className="space-y-4 animate-in fade-in duration-150">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">اسم المنتج (بالعربية) *</label>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">اسم المنتج (بالعربية) *</label>
                   <input
                     type="text"
                     required
                     value={formData.nameAr || ''}
                     onChange={(e) => setFormData({ ...formData, nameAr: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white"
+                    className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
                     placeholder="مثال: عصامكو ألترا سانيتايز - مطهر المستشفيات"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">اسم المنتج (English) *</label>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">اسم المنتج (English) *</label>
                   <input
                     type="text"
                     required
                     dir="ltr"
                     value={formData.name || ''}
                     onChange={handleNameChange}
-                    className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white"
+                    className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
                     placeholder="e.g. Essamco Ultra Sanitize Multi-Surface Disinfectant"
                   />
                 </div>
@@ -290,23 +290,23 @@ export default function ProductCrudModal({
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">الرابط الفريد (Slug) *</label>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">الرابط الفريد (Slug) *</label>
                   <input
                     type="text"
                     required
                     dir="ltr"
                     value={formData.slug || ''}
                     onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white"
+                    className="w-full px-3 py-2 text-xs font-mono bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
                     placeholder="essamco-ultra-sanitize"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">التصنيف الكيميائي *</label>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">التصنيف الكيميائي *</label>
                   <select
                     value={formData.category || (categories[0]?.slug || 'facility-housekeeping')}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
+                    className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
                   >
                     {categories.length === 0 ? (
                       <option value="">لا توجد تصنيفات (أضف تصنيفاً أولاً)</option>
@@ -320,11 +320,11 @@ export default function ProductCrudModal({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">العلامة التجارية *</label>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">العلامة التجارية *</label>
                   <select
                     value={formData.brand || 'essamco'}
                     onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
+                    className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
                   >
                     {DEFAULT_BRANDS.map((b) => (
                       <option key={b.value} value={b.value}>
@@ -336,26 +336,26 @@ export default function ProductCrudModal({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">وصف المنتج (بالعربية) *</label>
+                <label className="block text-xs font-bold text-[#3c4653] mb-1">وصف المنتج (بالعربية) *</label>
                 <textarea
                   rows={3}
                   required
                   value={formData.descriptionAr || ''}
                   onChange={(e) => setFormData({ ...formData, descriptionAr: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white"
+                  className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
                   placeholder="وصف تفصيلي لاستخدامات وتركيبة المنتج وأمانه..."
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">وصف المنتج (English) *</label>
+                <label className="block text-xs font-bold text-[#3c4653] mb-1">وصف المنتج (English) *</label>
                 <textarea
                   rows={3}
                   required
                   dir="ltr"
                   value={formData.description || ''}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white"
+                  className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white"
                   placeholder="Detailed description of product applications, formulation, and safety..."
                 />
               </div>
@@ -365,13 +365,13 @@ export default function ProductCrudModal({
           {/* TAB 2: TECHNICAL SPECIFICATIONS & PACKAGING */}
           {activeTab === 'specs' && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-                <h4 className="text-xs font-bold text-slate-900 border-b border-slate-200 pb-2">
+              <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-4">
+                <h4 className="text-xs font-bold text-[#171a1e] border-b border-[#e7e8eb] pb-2">
                   المواصفات الكيميائية والمخبرية (Laboratory Specifications)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">الرقم الهيدروجيني (pH Level)</label>
+                    <label className="block text-[11px] font-bold text-[#3c4653] mb-1">الرقم الهيدروجيني (pH Level)</label>
                     <input
                       type="text"
                       dir="ltr"
@@ -385,12 +385,12 @@ export default function ProductCrudModal({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                       placeholder="7.5 ± 0.5"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">نسبة التخفيف القياسية (Dilution)</label>
+                    <label className="block text-[11px] font-bold text-[#3c4653] mb-1">نسبة التخفيف القياسية (Dilution)</label>
                     <input
                       type="text"
                       dir="ltr"
@@ -404,12 +404,12 @@ export default function ProductCrudModal({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                       placeholder="1:50 - 1:100"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">الكثافة النوعية (Density)</label>
+                    <label className="block text-[11px] font-bold text-[#3c4653] mb-1">الكثافة النوعية (Density)</label>
                     <input
                       type="text"
                       dir="ltr"
@@ -423,12 +423,12 @@ export default function ProductCrudModal({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                       placeholder="1.03 g/cm³"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">اللون والمظهر (Color)</label>
+                    <label className="block text-[11px] font-bold text-[#3c4653] mb-1">اللون والمظهر (Color)</label>
                     <input
                       type="text"
                       value={formData.specifications?.color || ''}
@@ -441,12 +441,12 @@ export default function ProductCrudModal({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                       placeholder="أزرق زمردي شفاف"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">الرائحة والعطر (Fragrance)</label>
+                    <label className="block text-[11px] font-bold text-[#3c4653] mb-1">الرائحة والعطر (Fragrance)</label>
                     <input
                       type="text"
                       value={formData.specifications?.fragrance || ''}
@@ -459,7 +459,7 @@ export default function ProductCrudModal({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                       placeholder="زهور منعشة / صنوبر"
                     />
                   </div>
@@ -467,8 +467,8 @@ export default function ProductCrudModal({
               </div>
 
               {/* Pack Sizes */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                <h4 className="text-xs font-bold text-slate-900 border-b border-slate-200 pb-2">
+              <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-3">
+                <h4 className="text-xs font-bold text-[#171a1e] border-b border-[#e7e8eb] pb-2">
                   أحجام العبوات المتوفرة (Pack Sizes)
                 </h4>
                 <div className="flex gap-2">
@@ -483,12 +483,12 @@ export default function ProductCrudModal({
                       }
                     }}
                     placeholder="مثال: 5 لتر جركن أو 200 لتر برميل"
-                    className="flex-1 px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                    className="flex-1 px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                   />
                   <button
                     type="button"
                     onClick={handleAddPackSize}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-[#1f3161] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
                   >
                     إضافة حجم
                   </button>
@@ -498,7 +498,7 @@ export default function ProductCrudModal({
                   {formData.packSizes?.map((size, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 text-[#1f3161] border border-[#dbe4e8] text-xs font-medium"
                     >
                       <span>{size}</span>
                       <button
@@ -520,13 +520,13 @@ export default function ProductCrudModal({
             <div className="space-y-4 animate-in fade-in duration-150">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Arabic Features */}
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                    <span className="text-xs font-bold text-slate-800">المميزات الرئيسية (بالعربية)</span>
+                <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#e7e8eb] pb-2">
+                    <span className="text-xs font-bold text-[#171a1e]">المميزات الرئيسية (بالعربية)</span>
                     <button
                       type="button"
                       onClick={() => handleAddFeature('ar')}
-                      className="inline-flex items-center gap-1 text-[11px] text-blue-600 font-bold hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#1f3161] font-bold hover:underline cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>إضافة ميزة</span>
@@ -539,12 +539,12 @@ export default function ProductCrudModal({
                         value={feat}
                         onChange={(e) => handleUpdateFeature('ar', idx, e.target.value)}
                         placeholder={`ميزة رقم ${idx + 1}`}
-                        className="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg"
+                        className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#e7e8eb] rounded-lg"
                       />
                       <button
                         type="button"
                         onClick={() => handleRemoveFeature('ar', idx)}
-                        className="text-slate-400 hover:text-red-600 p-1.5 cursor-pointer"
+                        className="text-[#9ba0a6] hover:text-red-600 p-1.5 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -553,13 +553,13 @@ export default function ProductCrudModal({
                 </div>
 
                 {/* English Features */}
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                    <span className="text-xs font-bold text-slate-800">Key Features (English)</span>
+                <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#e7e8eb] pb-2">
+                    <span className="text-xs font-bold text-[#171a1e]">Key Features (English)</span>
                     <button
                       type="button"
                       onClick={() => handleAddFeature('en')}
-                      className="inline-flex items-center gap-1 text-[11px] text-blue-600 font-bold hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#1f3161] font-bold hover:underline cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       <span>Add Feature</span>
@@ -573,12 +573,12 @@ export default function ProductCrudModal({
                         value={feat}
                         onChange={(e) => handleUpdateFeature('en', idx, e.target.value)}
                         placeholder={`Feature #${idx + 1}`}
-                        className="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg"
+                        className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#e7e8eb] rounded-lg"
                       />
                       <button
                         type="button"
                         onClick={() => handleRemoveFeature('en', idx)}
-                        className="text-slate-400 hover:text-red-600 p-1.5 cursor-pointer"
+                        className="text-[#9ba0a6] hover:text-red-600 p-1.5 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -592,12 +592,12 @@ export default function ProductCrudModal({
           {/* TAB 4: MEDIA & STATUS */}
           {activeTab === 'media' && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-                <h4 className="text-xs font-bold text-slate-900 border-b border-slate-200 pb-2">
+              <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-4">
+                <h4 className="text-xs font-bold text-[#171a1e] border-b border-[#e7e8eb] pb-2">
                   صورة المنتج الأساسية (Product Primary Image)
                 </h4>
                 <div className="flex flex-col sm:flex-row items-center gap-4">
-                  <div className="w-24 h-24 rounded-xl bg-white border border-slate-200 overflow-hidden relative shrink-0 shadow-xs">
+                  <div className="w-24 h-24 rounded-xl bg-white border border-[#e7e8eb] overflow-hidden relative shrink-0 shadow-sm">
                     <Image
                       src={formData.image || '/images/products/disinfectant-jerrycan.jpg'}
                       alt="Product preview"
@@ -607,18 +607,18 @@ export default function ProductCrudModal({
                   </div>
 
                   <div className="space-y-2 flex-1 w-full">
-                    <label className="block text-xs font-bold text-slate-700">رابط الصورة (URL)</label>
+                    <label className="block text-xs font-bold text-[#3c4653]">رابط الصورة (URL)</label>
                     <input
                       type="text"
                       dir="ltr"
                       value={formData.image || ''}
                       onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"
+                      className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
                       placeholder="https://res.cloudinary.com/..."
                     />
 
                     <div className="pt-1">
-                      <label className="inline-flex items-center gap-2 px-3.5 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-xs font-bold transition-colors cursor-pointer border border-blue-200">
+                      <label className="inline-flex items-center gap-2 px-3.5 py-2 bg-blue-50 text-[#1f3161] hover:bg-[#eef3f2] rounded-xl text-xs font-bold transition-colors cursor-pointer border border-[#dbe4e8]">
                         <Upload className="w-4 h-4" />
                         <span>{isUploading ? 'جاري الرفع إلى Cloudinary...' : 'رفع صورة من الجهاز'}</span>
                         <input
@@ -635,34 +635,34 @@ export default function ProductCrudModal({
               </div>
 
               {/* Status Toggles */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                <h4 className="text-xs font-bold text-slate-900 border-b border-slate-200 pb-2">
+              <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-3">
+                <h4 className="text-xs font-bold text-[#171a1e] border-b border-[#e7e8eb] pb-2">
                   حالة المنتج والعرض (Status & Availability)
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-blue-300 transition-colors">
+                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#e7e8eb] cursor-pointer hover:border-blue-300 transition-colors">
                     <input
                       type="checkbox"
                       checked={!!formData.inStock}
                       onChange={(e) => setFormData({ ...formData, inStock: e.target.checked })}
-                      className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
+                      className="w-4 h-4 text-[#1f3161] rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
                     />
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block">متوفر للطلب والمخزون (In Stock)</span>
-                      <span className="text-[11px] text-slate-500 block">يظهر كمنتج متاح للشحن المباشر</span>
+                      <span className="text-xs font-bold text-[#171a1e] block">متوفر للطلب والمخزون (In Stock)</span>
+                      <span className="text-[11px] text-[#6b7480] block">يظهر كمنتج متاح للشحن المباشر</span>
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-blue-300 transition-colors">
+                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-[#e7e8eb] cursor-pointer hover:border-blue-300 transition-colors">
                     <input
                       type="checkbox"
                       checked={!!formData.isFeatured}
                       onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                      className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
+                      className="w-4 h-4 text-[#1f3161] rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
                     />
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block">منتج مميز (Featured Product)</span>
-                      <span className="text-[11px] text-slate-500 block">يحصل على شارة بارزة وأولوية العرض</span>
+                      <span className="text-xs font-bold text-[#171a1e] block">منتج مميز (Featured Product)</span>
+                      <span className="text-[11px] text-[#6b7480] block">يحصل على شارة بارزة وأولوية العرض</span>
                     </div>
                   </label>
                 </div>
@@ -671,18 +671,18 @@ export default function ProductCrudModal({
           )}
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#eef0f2]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2 text-xs font-bold text-[#3c4653] hover:text-[#171a1e] hover:bg-[#f4f5f6] rounded-xl transition-colors cursor-pointer"
             >
               إلغاء
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#1f3161] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 disabled:opacity-50 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>{submitting ? 'جاري الحفظ...' : isEditing ? 'حفظ التعديلات' : 'إضافة المنتج للكتالوج'}</span>

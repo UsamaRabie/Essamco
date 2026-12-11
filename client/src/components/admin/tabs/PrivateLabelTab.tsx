@@ -26,20 +26,20 @@ export default function PrivateLabelTab({
 }: PrivateLabelTabProps) {
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+      <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-6">
+        <div className="flex items-center justify-between border-b border-[#eef0f2] pb-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#171a1e] uppercase tracking-wider">
               التصنيع لحساب الغير (Private Label)
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#6b7480] mt-0.5">
               إدارة بطاقات خدمات التصنيع للشركات، التركيبات الكيميائية الخاصة، والتعبئة.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenAddCard}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-50 text-[#1f3161] hover:bg-[#eef3f2] rounded-lg text-xs font-bold transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>إضافة بطاقة جديدة</span>
@@ -48,7 +48,7 @@ export default function PrivateLabelTab({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">عنوان القسم الرئيسي (العربية)</label>
+            <label className="block text-xs font-bold text-[#3c4653] mb-1">عنوان القسم الرئيسي (العربية)</label>
             <input
               type="text"
               dir="rtl"
@@ -59,11 +59,11 @@ export default function PrivateLabelTab({
                   privateLabel: { ...siteContentData.privateLabel, titleAr: e.target.value },
                 })
               }
-              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+              className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">عنوان القسم الرئيسي (English)</label>
+            <label className="block text-xs font-bold text-[#3c4653] mb-1">عنوان القسم الرئيسي (English)</label>
             <input
               type="text"
               dir="ltr"
@@ -74,7 +74,7 @@ export default function PrivateLabelTab({
                   privateLabel: { ...siteContentData.privateLabel, title: e.target.value },
                 })
               }
-              className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+              className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
             />
           </div>
         </div>
@@ -82,14 +82,14 @@ export default function PrivateLabelTab({
         {/* Cards Grid with CRUD Delete and Upload */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
           {siteContentData.privateLabel.cards.map((card, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 relative">
+            <div key={idx} className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-3 relative">
               <div className="flex justify-between items-center">
-                <span className="text-xs font-bold text-blue-700">بطاقة #{idx + 1}</span>
+                <span className="text-xs font-bold text-[#1f3161]">بطاقة #{idx + 1}</span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => onOpenEditCard(idx)}
-                    className="text-blue-600 hover:text-blue-800 p-1.5 rounded-lg hover:bg-blue-100/60 transition-colors text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="text-[#1f3161] hover:text-blue-800 p-1.5 rounded-lg hover:bg-[#eef3f2]/60 transition-colors text-xs font-bold flex items-center gap-1 cursor-pointer"
                     title="تعديل تفاصيل البطاقة والمعرض"
                   >
                     <Sliders className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export default function PrivateLabelTab({
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">عنوان البطاقة (العربية)</label>
+                <label className="block text-[11px] font-semibold text-[#3c4653] mb-0.5">عنوان البطاقة (العربية)</label>
                 <input
                   type="text"
                   dir="rtl"
@@ -129,12 +129,12 @@ export default function PrivateLabelTab({
                       privateLabel: { ...siteContentData.privateLabel, cards: updated },
                     });
                   }}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e7e8eb] rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">عنوان البطاقة (English)</label>
+                <label className="block text-[11px] font-semibold text-[#3c4653] mb-0.5">عنوان البطاقة (English)</label>
                 <input
                   type="text"
                   dir="ltr"
@@ -147,7 +147,7 @@ export default function PrivateLabelTab({
                       privateLabel: { ...siteContentData.privateLabel, cards: updated },
                     });
                   }}
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#e7e8eb] rounded-lg"
                 />
               </div>
 
@@ -161,8 +161,8 @@ export default function PrivateLabelTab({
                   }}
                   className="hidden"
                 />
-                <div className="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold text-center flex items-center justify-center gap-1 transition-colors">
-                  <Upload className="w-3.5 h-3.5 text-blue-600" />
+                <div className="w-full py-2 px-3 rounded-lg bg-white hover:bg-[#f4f5f6] border border-slate-300 text-[#3c4653] text-xs font-bold text-center flex items-center justify-center gap-1 transition-colors">
+                  <Upload className="w-3.5 h-3.5 text-[#1f3161]" />
                   <span>رفع صورة البطاقة</span>
                 </div>
               </label>

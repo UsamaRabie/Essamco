@@ -42,19 +42,19 @@ export default function CardCrudModal({
   return (
     <div dir="rtl" className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-8 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-150">
-        <div className="flex justify-between items-center border-b border-slate-100 pb-3 sticky top-0 bg-white z-10">
+        <div className="flex justify-between items-center border-b border-[#eef0f2] pb-3 sticky top-0 bg-white z-10">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 uppercase">
+            <h3 className="text-sm font-bold text-[#171a1e] uppercase">
               {cardIndex !== null ? `تعديل تفاصيل الكارت في ${sectionNameAr}` : `إضافة كارت جديد إلى ${sectionNameAr}`}
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#6b7480]">
               {cardIndex !== null ? 'تعديل المعرض، الوصف الموسع، والمواصفات للصفحة المستقلة' : 'إضافة كارت جديد وتفاصيله'}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+            className="text-[#9ba0a6] hover:text-[#3c4653] p-1 rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -64,26 +64,26 @@ export default function CardCrudModal({
           {/* Titles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">اسم الكارت (العربية) *</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">اسم الكارت (العربية) *</label>
               <input
                 type="text"
                 dir="rtl"
                 value={form.titleAr || ''}
                 onChange={(e) => setForm({ ...form, titleAr: e.target.value })}
                 placeholder="مثال: مطهرات ومعقمات الأسطح"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Card Title (English) *</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">Card Title (English) *</label>
               <input
                 type="text"
                 dir="ltr"
                 value={form.title || ''}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. Surface Sanitizers"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
                 required
               />
             </div>
@@ -92,37 +92,37 @@ export default function CardCrudModal({
           {/* Slug & Badge */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">رابط المعرف (Slug)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">رابط المعرف (Slug)</label>
               <input
                 type="text"
                 dir="ltr"
                 value={form.slug || ''}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
                 placeholder="e.g. surface-sanitizers"
-                className="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs font-mono border border-[#e7e8eb] rounded-xl"
               />
-              <span className="text-[10px] text-slate-400">اتركه فارغاً للتوليد التلقائي</span>
+              <span className="text-[10px] text-[#9ba0a6]">اتركه فارغاً للتوليد التلقائي</span>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">الشارة الترويجية (العربية)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">الشارة الترويجية (العربية)</label>
               <input
                 type="text"
                 dir="rtl"
                 value={form.badgeAr || ''}
                 onChange={(e) => setForm({ ...form, badgeAr: e.target.value })}
                 placeholder="مثال: معتمد ومطابق للمواصفات"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Badge / Tag (EN)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">Badge / Tag (EN)</label>
               <input
                 type="text"
                 dir="ltr"
                 value={form.badge || ''}
                 onChange={(e) => setForm({ ...form, badge: e.target.value })}
                 placeholder="e.g. ISO 9001 Certified"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
           </div>
@@ -130,25 +130,25 @@ export default function CardCrudModal({
           {/* Short Descriptions (Card display on home) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">الوصف المختصر (العربية - بطاقة الرئيسية)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">الوصف المختصر (العربية - بطاقة الرئيسية)</label>
               <textarea
                 rows={2}
                 dir="rtl"
                 value={form.shortDescriptionAr || ''}
                 onChange={(e) => setForm({ ...form, shortDescriptionAr: e.target.value })}
                 placeholder="نبذة موجزة تظهر على كارت الصفحة الرئيسية..."
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Short Description (EN - Card Preview)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">Short Description (EN - Card Preview)</label>
               <textarea
                 rows={2}
                 dir="ltr"
                 value={form.shortDescription || ''}
                 onChange={(e) => setForm({ ...form, shortDescription: e.target.value })}
                 placeholder="Brief 1-2 sentence overview shown on the homepage card..."
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
           </div>
@@ -156,25 +156,25 @@ export default function CardCrudModal({
           {/* Full Detailed Descriptions (For Dedicated Detail Page) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">الوصف التفصيلي الكامل (العربية - الصفحة المستقلة)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">الوصف التفصيلي الكامل (العربية - الصفحة المستقلة)</label>
               <textarea
                 rows={4}
                 dir="rtl"
                 value={form.descriptionAr || ''}
                 onChange={(e) => setForm({ ...form, descriptionAr: e.target.value })}
                 placeholder="شرح تفصيلي موسع عن الخدمة أو المنتج، المواصفات الفنية، والقطاعات المستهدفة..."
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Full Detailed Overview (EN - Detail Page)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">Full Detailed Overview (EN - Detail Page)</label>
               <textarea
                 rows={4}
                 dir="ltr"
                 value={form.description || ''}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="In-depth explanation of the service, standards, production capability, industrial sectors..."
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function CardCrudModal({
           {/* Key Features (line separated) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">المميزات والنقاط (العربية - نقطة في كل سطر)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">المميزات والنقاط (العربية - نقطة في كل سطر)</label>
               <textarea
                 rows={3}
                 dir="rtl"
@@ -194,11 +194,11 @@ export default function CardCrudModal({
                   })
                 }
                 placeholder="تركيبات ذات كفاءة معتمدة&#10;تعبئة وتغليف حسب الطلب&#10;مطابق لشهادات الأيزو العالمية"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs border border-[#e7e8eb] rounded-xl"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Features / Bullet Points (EN - one per line)</label>
+              <label className="block text-xs font-bold text-[#3c4653] mb-1">Features / Bullet Points (EN - one per line)</label>
               <textarea
                 rows={3}
                 dir="ltr"
@@ -210,14 +210,14 @@ export default function CardCrudModal({
                   })
                 }
                 placeholder="Hospital-grade formulation&#10;Custom packaging available&#10;Compliant with global standards"
-                className="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-xl"
+                className="w-full px-3 py-2 text-xs font-mono border border-[#e7e8eb] rounded-xl"
               />
             </div>
           </div>
 
           {/* Primary Main Image */}
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-            <label className="block text-xs font-bold text-slate-700">الصورة الرئيسية للغلاف (Cover Image)</label>
+          <div className="p-3 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] space-y-2">
+            <label className="block text-xs font-bold text-[#3c4653]">الصورة الرئيسية للغلاف (Cover Image)</label>
             <div className="flex items-center gap-4">
               <div className="relative h-20 w-32 rounded-xl overflow-hidden bg-slate-200 shrink-0">
                 <Image
@@ -239,7 +239,7 @@ export default function CardCrudModal({
                   value={form.image || ''}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
                   placeholder="Image URL or upload"
-                  className="w-full px-2.5 py-1 text-xs border border-slate-200 rounded-lg bg-white"
+                  className="w-full px-2.5 py-1 text-xs border border-[#e7e8eb] rounded-lg bg-white"
                 />
                 <label className="inline-block cursor-pointer">
                   <input
@@ -267,7 +267,7 @@ export default function CardCrudModal({
                     }}
                     className="hidden"
                   />
-                  <div className="py-1 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <div className="py-1 px-2.5 rounded-lg bg-blue-50 hover:bg-[#eef3f2] text-[#1f3161] text-xs font-bold flex items-center gap-1.5 transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     <span>رفع صورة غلاف جديدة إلى Cloudinary</span>
                   </div>
@@ -277,11 +277,11 @@ export default function CardCrudModal({
           </div>
 
           {/* Multi-Image Gallery */}
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <div className="p-3 bg-[#fafaf8] rounded-xl border border-[#e7e8eb] space-y-2">
             <div className="flex justify-between items-center">
               <div>
-                <span className="text-xs font-bold text-slate-800 block">معرض الصور المتعددة (Multi-Photo Exhibition)</span>
-                <span className="text-[10px] text-slate-500">صور إضافية تظهر في معرض الصفحة المستقلة للبطاقة</span>
+                <span className="text-xs font-bold text-[#171a1e] block">معرض الصور المتعددة (Multi-Photo Exhibition)</span>
+                <span className="text-[10px] text-[#6b7480]">صور إضافية تظهر في معرض الصفحة المستقلة للبطاقة</span>
               </div>
               <label className="cursor-pointer">
                 <input
@@ -317,7 +317,7 @@ export default function CardCrudModal({
               {(form.images || []).map((imgUrl: string, gIdx: number) => (
                 <div
                   key={gIdx}
-                  className="relative group h-16 rounded-lg overflow-hidden border border-slate-200 bg-white"
+                  className="relative group h-16 rounded-lg overflow-hidden border border-[#e7e8eb] bg-white"
                 >
                   <Image src={imgUrl} alt={`Gallery ${gIdx}`} fill className="object-cover" />
                   <button
@@ -334,7 +334,7 @@ export default function CardCrudModal({
                 </div>
               ))}
               {(!form.images || form.images.length === 0) && (
-                <div className="col-span-full py-3 text-center text-[11px] text-slate-400">
+                <div className="col-span-full py-3 text-center text-[11px] text-[#9ba0a6]">
                   لا توجد صور إضافية في المعرض. اضغط على الزر أعلاه لإضافة صور.
                 </div>
               )}
@@ -342,18 +342,18 @@ export default function CardCrudModal({
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 sticky bottom-0 bg-white z-10">
+        <div className="flex justify-end gap-2 pt-3 border-t border-[#eef0f2] sticky bottom-0 bg-white z-10">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-[#3c4653] hover:bg-[#f4f5f6] rounded-xl cursor-pointer"
           >
             إلغاء
           </button>
           <button
             type="button"
             onClick={onSave}
-            className="px-5 py-2 text-xs font-bold text-white bg-[#1E2D4A] hover:bg-[#152035] rounded-xl cursor-pointer shadow-xs"
+            className="px-5 py-2 text-xs font-bold text-white bg-[#1f3161] hover:bg-[#182747] rounded-xl cursor-pointer shadow-sm"
           >
             {cardIndex !== null ? 'حفظ التعديلات' : 'إضافة الكارت'}
           </button>

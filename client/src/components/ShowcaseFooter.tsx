@@ -87,9 +87,9 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
             {/* Brand + contact */}
             <div className="md:col-span-5 text-start">
-              <div className="relative w-[150px] h-12">
+              <div className="relative w-[168px] h-[64px]">
                 <Image
-                  src="/images/brands/logo-essamco.png"
+                  src="/images/logo-essamco.png"
                   alt="ESSAMCO International Chemicals Co."
                   fill
                   className="object-contain object-left rtl:object-right"

@@ -170,7 +170,7 @@ const siteContentSchema = new mongoose.Schema(
       years: { type: String, default: '+25' },
       yearsLabel: { type: String, default: 'Years' },
       yearsLabelAr: { type: String, default: 'عاماً' },
-      categories: { type: String, default: '7' },
+      categories: { type: String, default: '5' },
       categoriesLabel: { type: String, default: 'Categories' },
       categoriesLabelAr: { type: String, default: 'تصنيفات' },
       metrics: {
@@ -178,7 +178,7 @@ const siteContentSchema = new mongoose.Schema(
         default: [
           { value: '1997', label: 'Founded', labelAr: 'سنة التأسيس' },
           { value: '+25', label: 'Years', labelAr: 'عاماً' },
-          { value: '7', label: 'Categories', labelAr: 'تصنيفات' },
+          { value: '5', label: 'Categories', labelAr: 'تصنيفات' },
         ],
       },
     },
@@ -622,7 +622,10 @@ const siteContentSchema = new mongoose.Schema(
       address: { type: String, default: 'New Fayoum City, Fayoum Governorate, Egypt' },
       addressAr: { type: String, default: 'مدينة الفيوم الجديدة، محافظة الفيوم، مصر' },
       whatsapp: { type: String, default: '' },
-      mapEmbedUrl: { type: String, default: '' },
+      mapEmbedUrl: {
+        type: String,
+        default: 'https://maps.google.com/maps?q=Fayoum+City,+Egypt&z=12&output=embed',
+      },
     },
     socialLinks: {
       facebook: { type: String, default: 'https://facebook.com' },

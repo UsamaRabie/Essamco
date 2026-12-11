@@ -33,7 +33,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
 
   return (
     <div dir="rtl" className="min-h-screen bg-slate-950 flex flex-col justify-center items-center px-4 py-12 font-sans font-arabic">
-      <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-6">
+      <div className="max-w-md w-full bg-[#1f3161] border border-slate-800 rounded-[24px] p-8 shadow-2xl space-y-6">
         <div className="text-center space-y-2">
           <div className="w-16 h-16 rounded-2xl bg-white p-2.5 mx-auto flex items-center justify-center shadow-md">
             <Image
@@ -46,7 +46,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
             />
           </div>
           <h1 className="text-2xl font-black text-white tracking-tight">لوحة تحكم عصامكو</h1>
-          <p className="text-xs text-slate-400">إدارة محتوى الموقع وطلبات عروض الأسعار والتوريد</p>
+          <p className="text-xs text-[#9ba0a6]">إدارة محتوى الموقع وطلبات عروض الأسعار والتوريد</p>
         </div>
 
         {error && (
@@ -60,7 +60,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1.5 text-right">البريد الإلكتروني للأدمن</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#6b7480] absolute right-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 dir="ltr"
@@ -75,7 +75,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1.5 text-right">كلمة مرور لوحة التحكم</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#6b7480] absolute right-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 dir="ltr"
@@ -90,7 +90,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="w-full py-3.5 bg-[#1f3161] hover:bg-blue-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -104,7 +104,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
         <div className="text-center pt-2">
           <Link
             href="/ar"
-            className="text-xs font-semibold text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
+            className="text-xs font-semibold text-[#9ba0a6] hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
             <span>العودة إلى الموقع الرئيسي</span>
             <ExternalLink className="w-3.5 h-3.5" />

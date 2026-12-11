@@ -52,12 +52,12 @@ export default function Sidebar({
 
         {/* Admin Profile Mini Card */}
         <div className="p-4 mx-4 my-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#1f3161]/30 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0">
             <User className="w-5 h-5" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-xs font-bold text-white truncate">{adminUser?.name || 'مدير النظام'}</div>
-            <div className="text-[11px] text-slate-400 truncate">{adminUser?.email || 'admin@essamco.com'}</div>
+            <div className="text-[11px] text-[#9ba0a6] truncate">{adminUser?.email || 'admin@essamco.com'}</div>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-[10px] text-emerald-400 font-medium">متصل بالخادم</span>
@@ -67,7 +67,7 @@ export default function Sidebar({
 
         {/* Sidebar Nav Items */}
         <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
-          <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <div className="px-3 py-1.5 text-[10px] font-bold text-[#9ba0a6] uppercase tracking-wider">
             صفحات وأقسام الموقع
           </div>
           {items.map((item) => {
@@ -79,15 +79,15 @@ export default function Sidebar({
                 onClick={() => onSelectTab(item.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all text-right cursor-pointer group ${
                   isActive
-                    ? 'bg-blue-600 text-white font-bold shadow-md shadow-blue-600/30'
+                    ? 'bg-[#1f3161] text-white font-bold shadow-md shadow-blue-600/30'
                     : 'text-slate-300 hover:text-white hover:bg-white/5 font-medium'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#9ba0a6] group-hover:text-blue-400'}`} />
                   <div className="truncate">
                     <span className="block truncate">{item.label}</span>
-                    <span className={`text-[10px] block truncate ${isActive ? 'text-blue-100' : 'text-slate-400'}`}>
+                    <span className={`text-[10px] block truncate ${isActive ? 'text-blue-100' : 'text-[#9ba0a6]'}`}>
                       {item.desc}
                     </span>
                   </div>
@@ -120,7 +120,7 @@ export default function Sidebar({
           >
             <Eye className="w-3.5 h-3.5 text-blue-400" />
             <span>معاينة الموقع الرئيسي</span>
-            <ExternalLink className="w-3 h-3 text-slate-500" />
+            <ExternalLink className="w-3 h-3 text-[#6b7480]" />
           </Link>
 
           <button
@@ -147,7 +147,7 @@ export default function Sidebar({
               <span className="text-sm font-bold">قائمة لوحة التحكم</span>
               <button
                 onClick={onCloseMobile}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-[#9ba0a6] hover:text-white"
                 aria-label="إغلاق القائمة"
               >
                 <X className="w-5 h-5" />
@@ -167,7 +167,7 @@ export default function Sidebar({
                     }}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all text-right cursor-pointer ${
                       isActive
-                        ? 'bg-blue-600 text-white font-bold'
+                        ? 'bg-[#1f3161] text-white font-bold'
                         : 'text-slate-300 hover:text-white hover:bg-white/5 font-medium'
                     }`}
                   >

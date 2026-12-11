@@ -14,8 +14,8 @@ import { ShowcaseCtaBanner } from '../../components/ShowcaseCtaBanner';
 import { ShowcaseFooter } from '../../components/ShowcaseFooter';
 import { GeneralQuoteModal } from '../../components/GeneralQuoteModal';
 import { AdminInquiriesModal } from '../../components/AdminInquiriesModal';
-import { fetchSiteContent, fetchProducts } from '../../lib/api';
-import { SiteContent, Product } from '../../types';
+import { fetchSiteContent, fetchProducts, fetchCategories } from '../../lib/api';
+import { SiteContent, Product, Category } from '../../types';
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -38,6 +38,7 @@ export default function LocalizedHome({ params }: PageProps) {
 
   const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
 
   // Modals state
   const [quoteModalOpen, setQuoteModalOpen] = useState<boolean>(false);
@@ -49,13 +50,15 @@ export default function LocalizedHome({ params }: PageProps) {
 
     const loadInitialData = async () => {
       try {
-        const [content, prods] = await Promise.all([
+        const [content, prods, cats] = await Promise.all([
           fetchSiteContent(),
           fetchProducts(),
+          fetchCategories(),
         ]);
         if (isMounted) {
           if (content) setSiteContent(content);
           if (prods) setProducts(prods);
+          if (cats) setCategories(cats);
         }
       } catch (err) {
         console.error('Failed to fetch site content or products:', err);
@@ -131,7 +134,7 @@ export default function LocalizedHome({ params }: PageProps) {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#1E2D4A] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">
       {/* 1. Header / Navigation Bar */}
       <Navbar onOpenQuote={handleOpenQuote} />
 
@@ -146,7 +149,7 @@ export default function LocalizedHome({ params }: PageProps) {
         />
 
         {/* Section 2: Stats & Certifications (1997 Founded, +25 Years, 7 Categories, 3 ISO seals) */}
-        <ShowcaseStats stats={siteContent?.stats} />
+        <ShowcaseStats stats={siteContent?.stats} categoryCount={categories.length} />
 
         {/* Section 3: Institutional Solutions (Cards linking to dedicated pages + View More) */}
         <ShowcaseInstitutional

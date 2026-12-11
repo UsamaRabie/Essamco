@@ -34,10 +34,10 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-      <div className="relative w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 my-8 flex flex-col max-h-[85vh]">
+      <div className="relative w-full max-w-5xl bg-white rounded-[24px] shadow-2xl overflow-hidden border border-[#e7e8eb] my-8 flex flex-col max-h-[85vh]">
         
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
+        <div className="px-6 py-4 bg-[#1f3161] text-white flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">
               <Database className="w-5 h-5" />
@@ -49,7 +49,7 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
                   cluster0 / essamco
                 </span>
               </h2>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-[#9ba0a6]">
                 Live quotations and procurement requests stored in MongoDB Atlas
               </p>
             </div>
@@ -67,7 +67,7 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-lg text-[#9ba0a6] hover:text-white hover:bg-slate-800 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -77,9 +77,9 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
         {/* Content Body */}
         <div className="p-6 overflow-y-auto flex-1 space-y-4">
           
-          <div className="flex justify-between items-center text-xs text-slate-500">
+          <div className="flex justify-between items-center text-xs text-[#6b7480]">
             <span>
-              Total records in MongoDB: <strong className="text-slate-900">{inquiries.length}</strong>
+              Total records in MongoDB: <strong className="text-[#171a1e]">{inquiries.length}</strong>
             </span>
             <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -90,14 +90,14 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
           {loading && (
             <div className="py-16 text-center">
               <div className="inline-block w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mb-2" />
-              <p className="text-xs text-slate-500 font-medium">Fetching inquiries from MongoDB...</p>
+              <p className="text-xs text-[#6b7480] font-medium">Fetching inquiries from MongoDB...</p>
             </div>
           )}
 
           {!loading && inquiries.length === 0 && (
-            <div className="py-16 text-center bg-slate-50 rounded-2xl border border-slate-200">
-              <p className="text-sm font-semibold text-slate-600">No inquiries recorded yet.</p>
-              <p className="text-xs text-slate-400 mt-1">Submit a quote request to see it appear here instantly!</p>
+            <div className="py-16 text-center bg-[#fafaf8] rounded-2xl border border-[#e7e8eb]">
+              <p className="text-sm font-semibold text-[#3c4653]">No inquiries recorded yet.</p>
+              <p className="text-xs text-[#9ba0a6] mt-1">Submit a quote request to see it appear here instantly!</p>
             </div>
           )}
 
@@ -106,26 +106,26 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
               {inquiries.map((inq) => (
                 <div
                   key={inq._id}
-                  className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md transition-all space-y-3"
+                  className="p-4 sm:p-5 rounded-2xl bg-white border border-[#e7e8eb] shadow-2xs hover:shadow-md transition-all space-y-3"
                 >
                   <div className="flex flex-wrap justify-between items-start gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-[#171a1e] flex items-center gap-2">
                         <span>{inq.fullName}</span>
                         {inq.company && (
-                          <span className="text-xs font-normal text-slate-500 flex items-center gap-1">
+                          <span className="text-xs font-normal text-[#6b7480] flex items-center gap-1">
                             <Building className="w-3.5 h-3.5" />
                             {inq.company}
                           </span>
                         )}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 mt-1">
-                        <span className="flex items-center gap-1 hover:text-blue-600">
-                          <Mail className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#3c4653] mt-1">
+                        <span className="flex items-center gap-1 hover:text-[#1f3161]">
+                          <Mail className="w-3.5 h-3.5 text-[#9ba0a6]" />
                           <a href={`mailto:${inq.email}`}>{inq.email}</a>
                         </span>
-                        <span className="flex items-center gap-1 text-slate-700 font-semibold" dir="ltr">
-                          <Phone className="w-3.5 h-3.5 text-slate-400" />
+                        <span className="flex items-center gap-1 text-[#3c4653] font-semibold" dir="ltr">
+                          <Phone className="w-3.5 h-3.5 text-[#9ba0a6]" />
                           <a href={`tel:${inq.phone}`}>{inq.phone}</a>
                         </span>
                       </div>
@@ -142,20 +142,20 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs space-y-1">
-                    <div className="flex items-center justify-between text-slate-700">
+                  <div className="bg-[#fafaf8] p-3 rounded-xl border border-[#eef0f2] text-xs space-y-1">
+                    <div className="flex items-center justify-between text-[#3c4653]">
                       <span className="font-semibold flex items-center gap-1 text-blue-800">
                         <Package className="w-3.5 h-3.5" />
                         {inq.productName || 'General Quotation'}
                       </span>
-                      <span className="font-mono text-slate-500">{inq.quantityNeeded}</span>
+                      <span className="font-mono text-[#6b7480]">{inq.quantityNeeded}</span>
                     </div>
-                    <p className="text-slate-600 pt-1 leading-relaxed">
+                    <p className="text-[#3c4653] pt-1 leading-relaxed">
                       &quot;{inq.message}&quot;
                     </p>
                   </div>
 
-                  <div className="flex justify-between items-center text-[10px] text-slate-400 font-mono pt-1">
+                  <div className="flex justify-between items-center text-[10px] text-[#9ba0a6] font-mono pt-1">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {new Date(inq.createdAt).toLocaleString()}
@@ -170,11 +170,11 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
+        <div className="px-6 py-3 bg-[#fafaf8] border-t border-[#e7e8eb] flex justify-between items-center text-xs text-[#6b7480]">
           <span>Live MERN Stack Database Interface</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-slate-900 text-white rounded-lg font-bold hover:bg-slate-800 text-xs"
+            className="px-4 py-1.5 bg-[#1f3161] text-white rounded-lg font-bold hover:bg-slate-800 text-xs"
           >
             Close Portal
           </button>
