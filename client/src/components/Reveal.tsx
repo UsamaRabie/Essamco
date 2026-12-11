@@ -34,10 +34,17 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   const [rtl, setRtl] = useState(false);
+  const [travel, setTravel] = useState(distance);
 
   useEffect(() => {
     setRtl(document.documentElement.dir === 'rtl');
-  }, []);
+    // On a phone a 280px travel is most of the screen, so scale the distance
+    // down with the viewport. Wide screens keep the measured value exactly.
+    const clamp = () => setTravel(Math.round(Math.min(distance, window.innerWidth * 0.35)));
+    clamp();
+    window.addEventListener('resize', clamp);
+    return () => window.removeEventListener('resize', clamp);
+  }, [distance]);
 
   useEffect(() => {
     const el = ref.current;
@@ -77,7 +84,7 @@ export function Reveal({
     );
   }
 
-  const offset = rtl ? distance : -distance;
+  const offset = rtl ? travel : -travel;
 
   return (
     <Tag

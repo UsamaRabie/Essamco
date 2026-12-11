@@ -105,7 +105,7 @@ export default function ProductsPage() {
           ) : (
             <div className="mt-6 grid min-w-0 gap-4 sm:grid-cols-3">
               {categories.slice(0, 3).map((cat, i) => (
-                <Reveal key={cat.slug} delay={i * 80} className="min-w-0">
+                <Reveal key={cat.slug} animate={false} className="min-w-0">
                   <Link
                     href={`/${lang}/products?category=${cat.slug}`}
                     className="group relative block min-w-0 overflow-hidden rounded-[18px] bg-[#eef3f2]"
@@ -161,7 +161,7 @@ export default function ProductsPage() {
 
           <div className="mt-7 grid min-w-0 grid-cols-2 items-stretch gap-4 sm:gap-5 lg:grid-cols-4">
             {current.map((product, i) => (
-              <Reveal key={product.slug} delay={(i % 4) * 60} className="min-w-0">
+              <Reveal key={product.slug} animate={false} className="min-w-0">
                 <ProductCard product={product} lang={lang} />
               </Reveal>
             ))}
