@@ -15,6 +15,8 @@ export interface Product {
   brand: string;
   description: string;
   descriptionAr: string;
+  shortDescription?: string;
+  shortDescriptionAr?: string;
   features: string[];
   featuresAr: string[];
   specifications: Specifications;

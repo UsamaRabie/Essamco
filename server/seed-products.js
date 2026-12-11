@@ -7,17 +7,17 @@
  * someone else's bottle, or a placeholder bottle, is worse than a shorter grid.
  */
 const PACK = {
-  p1: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957462/sk63un8mcwng2scsnjtj.png',
-  p2: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957464/eplqbpbaxeqhfwsdar3l.png',
-  p3: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957465/qyxxgrk4zoujpram7shz.png',
-  p4: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957465/fo4solwrucp4rhgg9fsv.png',
-  p5: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957466/qfvx3ligo38pqfmtebzo.png',
-  p6: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957467/edmvoqqh269rx6shtwgp.png',
-  p7: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957467/mrw1faitorfomk1zw65x.png',
-  p8: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957468/wxyzrsiom8os1swngfxw.png',
-  p9: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957469/mhfg4xcyhdm1tkdweom7.png',
-  p10: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957463/venqvmgdgdsouc8itekm.png',
-  p11: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957463/tym8p5lahoiysuwkz43t.png',
+  p1: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958840/essamco/za3vei6lbc3ypabavbwz.jpg',
+  p2: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958842/essamco/j7s13op16zhcxb2zxlgy.jpg',
+  p3: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958842/essamco/st2it9n6uwhir6i2hxr9.jpg',
+  p4: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958843/essamco/aiw6kdmqxyaoirevogkf.jpg',
+  p5: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958844/essamco/fyxiw0zwtdhzdz4qgwbj.jpg',
+  p6: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958845/essamco/jriptmlb69q1mgzwjlnd.jpg',
+  p7: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958847/essamco/piqzt3j9bo8zrtiu7bag.jpg',
+  p8: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958849/essamco/wsxipzb44raruuzbfuvn.jpg',
+  p9: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958850/essamco/laatxbklnwiz44vdel3b.jpg',
+  p10: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958840/essamco/byih7bfmffitqex1uacz.jpg',
+  p11: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958841/essamco/n59e9v5kvpwrsy9o0uzi.jpg',
   handwash: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957461/lsj6wfilajhyyv41iiwx.png',
 };
 
@@ -95,6 +95,26 @@ const toArabicSpec = (value) => {
   return out;
 };
 
+// One line per product for the catalogue card: written to fit the card width, so
+// the card never clamps a sentence mid-word with an ellipsis.
+const SHORT = {
+  'power-3-liquid-soap': { en: 'Liquid soap for dishes and floors', ar: 'صابون سائل للأطباق والأرضيات' },
+  'power-3-green-liquid-soap': { en: 'Herbal soap, lifts grease fast', ar: 'صابون أعشاب يذيب الدهون' },
+  'power-3-dishwashing-liquid': { en: 'Dish liquid in a trigger pack', ar: 'سائل أطباق في عبوة بخاخ' },
+  'brillant-colored-stain-remover': { en: 'Lifts food, oil and grass stains', ar: 'يزيل بقع الطعام والزيت' },
+  'brillant-multipurpose-liquid': { en: 'Floors, tiles and surfaces in one', ar: 'للأرضيات والسيراميك والأسطح' },
+  'power-3-floor-freshener': { en: 'Freshener for hard floors', ar: 'معطر أرضيات مضاد للبكتيريا' },
+  'brillant-glass-cleaner': { en: 'Glass and mirror spray', ar: 'بخاخ زجاج ومرايا' },
+  'power-3-clor': { en: 'Bleach for whitening and stains', ar: 'كلور للتبييض وإزالة البقع' },
+  'power-3-clor-disinfectant': { en: 'Hospital grade disinfectant', ar: 'مطهر بدرجة المستشفيات' },
+  'power-3-concentrated-dishwashing': { en: 'Cuts grease in one soak', ar: 'يذيب الدهون بنقعة واحدة' },
+  'soap-noodles-base': { en: 'Soap noodles for private label', ar: 'نودلز صابون للعلامات الخاصة' },
+  'semi-finished-liquid-concentrate': { en: 'Bulk concentrate to dilute', ar: 'مركز سائل للتخفيف' },
+  'power-3-car-shampoo': { en: 'High foam car shampoo', ar: 'شامبو عالي الرغوة' },
+  'power-3-wheel-bug-remover': { en: 'Lifts brake dust and bug marks', ar: 'يزيل أتربة الفرامل والحشرات' },
+  'power-3-concentrated-car-wash': { en: 'Concentrated car wash', ar: 'شامبو مركز للسيارات' },
+};
+
 const make = (o) => {
   const merged = { ...base, ...o };
   if (!Array.isArray(merged.packSizesAr)) {
@@ -104,6 +124,11 @@ const make = (o) => {
     merged.specificationsAr = Object.fromEntries(
       Object.entries(merged.specifications || {}).map(([k, v]) => [k, toArabicSpec(v)])
     );
+  }
+  const short = SHORT[merged.slug];
+  if (short) {
+    merged.shortDescription = merged.shortDescription || short.en;
+    merged.shortDescriptionAr = merged.shortDescriptionAr || short.ar;
   }
   return merged;
 };

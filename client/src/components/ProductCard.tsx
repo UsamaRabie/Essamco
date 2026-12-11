@@ -12,13 +12,12 @@ import { Product } from '../types';
 export function ProductCard({ product, lang }: { product: Product; lang: string }) {
   const isAr = lang === 'ar';
   const name = isAr ? product.nameAr || product.name : product.name;
-  const description = isAr ? product.descriptionAr || product.description : product.description;
-  const firstSentence = (description || '').split(/(?<=[.!?])\s/)[0];
-  // Cut on a word boundary, short enough that the two-line box never has to
-  // clip a word: 64 characters is under two lines at the narrowest four-column
-  // card width (1440px viewport), so the ellipsis is always ours, not CSS's.
-  const oneLine =
-    firstSentence.length > 64 ? `${firstSentence.slice(0, 64).replace(/\s+\S*$/, '')}…` : firstSentence;
+  // The card line is authored per product and written to fit, so nothing is
+  // clamped and no sentence ends in an ellipsis. If a product has no short line
+  // yet, the first sentence of the description is used whole.
+  const shortLine = isAr ? product.shortDescriptionAr || product.shortDescription : product.shortDescription;
+  const oneLine = (shortLine || (isAr ? product.descriptionAr || product.description : product.description) || '')
+    .split(/(?<=[.!?])\s/)[0];
 
   return (
     <Link
@@ -37,7 +36,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
       </div>
       <div className="flex flex-1 flex-col px-2 pb-1 pt-3">
         <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#171a1e]">{name}</h3>
-        <p className="mt-1 line-clamp-2 text-[12.5px] leading-snug text-[#8a929a]">{oneLine}</p>
+        <p className="mt-1 text-[12.5px] leading-snug text-[#8a929a]">{oneLine}</p>
         <span className="mt-auto block w-full rounded-[10px] bg-[#1f3161] py-2.5 pt-2.5 text-center text-[13.5px] font-semibold text-white transition-colors group-hover:bg-[#17264c]" style={{ marginTop: 'auto' }}>
           {isAr ? 'عرض' : 'View'}
         </span>

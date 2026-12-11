@@ -143,21 +143,20 @@ export default function ProductDetailPage() {
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
             <Reveal>
-              <div className="relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[#1f3161]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#fafaf8] ring-1 ring-[#e7e8eb]">
                 {brandLogo ? (
                   <span className="absolute left-5 top-5 z-10 rounded-full bg-white px-3 py-1.5 shadow-sm">
                     <img src={brandLogo} alt={product.brand} className="h-5 w-auto object-contain" />
                   </span>
                 ) : null}
-                {/* The pack shot keeps the light backdrop it was photographed on: the
-                    crop's alpha is a luma key with a soft halo, so it only reads clean
-                    on light. The card runs off the panel's bottom edge so the cut edge
-                    of the crop disappears under the rounded corner instead of drawing a
-                    line across the label. */}
+                {/* The pack photograph fills the panel edge to edge. The pack shots are
+                    flattened onto the white they were photographed on, so any panel
+                    colour behind them would show as a pasted rectangle; full bleed
+                    leaves no edge to see and the crop runs off the bottom corner. */}
                 <img
                   src={product.image}
                   alt={name}
-                  className="pointer-events-none absolute inset-x-6 bottom-0 w-[calc(100%-3rem)] max-w-none translate-y-[6%] select-none rounded-[16px] bg-white object-contain shadow-[0_22px_44px_rgba(8,16,36,0.35)]"
+                  className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
                 />
               </div>
             </Reveal>

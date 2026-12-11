@@ -36,6 +36,14 @@ const ProductSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    shortDescription: {
+      type: String,
+      default: '',
+    },
+    shortDescriptionAr: {
+      type: String,
+      default: '',
+    },
     features: {
       type: [String],
       default: [],
@@ -76,7 +84,7 @@ const ProductSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957462/sk63un8mcwng2scsnjtj.png',
+      default: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796958840/essamco/za3vei6lbc3ypabavbwz.jpg',
     },
     images: {
       type: [String],
