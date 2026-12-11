@@ -3,7 +3,6 @@
 import React from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
-import { CountUp } from './CountUp';
 import { Reveal } from './Reveal';
 import { SiteContent } from '../types';
 
@@ -55,7 +54,7 @@ export function ShowcaseStats({ stats, categoryCount, seals: sealContent }: Show
             {items.map((item) => (
               <div key={item.label} className="text-center sm:text-start">
                 <div className="text-[28px] font-extrabold leading-none tracking-[-0.02em] text-[#171a1e] sm:text-[42px]">
-                  {item.count ? <CountUp value={item.value as number} prefix={item.prefix || ''} /> : item.value}
+                  {(item.prefix || '') + item.value}
                 </div>
                 <div className="mt-2 text-[12px] text-[#8a929a] sm:text-[13.5px]">{item.label}</div>
               </div>
