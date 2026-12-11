@@ -3,7 +3,6 @@
 import React from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
-import { CountUp } from './CountUp';
 import { Reveal } from './Reveal';
 import { SiteContent } from '../types';
 
@@ -49,13 +48,13 @@ export function ShowcaseStats({ stats, categoryCount, seals: sealContent }: Show
 
   return (
     <section className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-16">
-      <Reveal>
+      <Reveal distance={280}>
         <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <div className="grid flex-1 grid-cols-3 items-center gap-4 sm:gap-10">
             {items.map((item) => (
               <div key={item.label} className="text-center sm:text-start">
                 <div className="text-[28px] font-extrabold leading-none tracking-[-0.02em] text-[#171a1e] sm:text-[42px]">
-                  {item.count ? <CountUp value={item.value as number} prefix={item.prefix || ''} /> : item.value}
+                  {(item.prefix || '') + item.value}
                 </div>
                 <div className="mt-2 text-[12px] text-[#8a929a] sm:text-[13.5px]">{item.label}</div>
               </div>

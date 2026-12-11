@@ -38,7 +38,7 @@ export function ShowcaseWhyUs({ content, onOpenQuote }: Props) {
           </Reveal>
           <ul className="mt-7 space-y-4">
             {points.map((point, i) => (
-              <Reveal as="li" key={point.title} delay={i * 80}>
+              <Reveal as="li" key={point.title} animate={false}>
                 <div className="flex gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eef3f2] text-[#1f3161]">
                     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -53,7 +53,7 @@ export function ShowcaseWhyUs({ content, onOpenQuote }: Props) {
               </Reveal>
             ))}
           </ul>
-          <Reveal delay={140}>
+          <Reveal animate={false}>
             <button
               type="button"
               onClick={onOpenQuote}

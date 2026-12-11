@@ -249,7 +249,7 @@ const isolateNumbers = (value: string) => value.replace(NUMERIC_RUN, (m) => `\u2
               <h2 className="text-[22px] font-extrabold sm:text-[26px]">{isAr ? 'منتجات ذات صلة' : 'Related Products'}</h2>
               <div className="mt-6 grid min-w-0 grid-cols-2 items-stretch gap-4 sm:gap-5 lg:grid-cols-4">
                 {related.map((p, i) => (
-                  <Reveal key={p.slug} delay={i * 70} className="min-w-0">
+                  <Reveal key={p.slug} animate={false} className="min-w-0">
                     <ProductCard product={p} lang={lang} />
                   </Reveal>
                 ))}

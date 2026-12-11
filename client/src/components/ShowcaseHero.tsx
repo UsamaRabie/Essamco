@@ -85,7 +85,7 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
 
   return (
     <section className="px-3 pt-3 sm:px-6 sm:pt-5">
-      <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[22px] sm:rounded-[30px] bg-[#eef3f2]">
+      <div className="hero-card-enter relative mx-auto max-w-[1240px] overflow-hidden rounded-[22px] sm:rounded-[30px] bg-[#eef3f2]">
         <div className="relative h-[440px] sm:h-[520px] lg:h-[590px]">
           {items.map((item, i) => (
             <img
