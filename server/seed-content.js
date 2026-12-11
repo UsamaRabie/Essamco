@@ -533,6 +533,29 @@ async function writeSiteContent(brandItems) {
   };
   content.markModified('branding');
 
+  content.navSettings = {
+    ...(content.navSettings?.toObject?.() || {}),
+    home: 'Home',
+    homeAr: 'الرئيسية',
+    products: 'Products',
+    productsAr: 'المنتجات',
+    about: 'About Us',
+    aboutAr: 'من نحن',
+    contact: 'Contact Us',
+    contactAr: 'اتصل بنا',
+    more: 'More',
+    moreAr: 'المزيد',
+    careers: 'Careers',
+    careersAr: 'الوظائف',
+    faq: 'FAQ',
+    faqAr: 'الأسئلة الشائعة',
+    blog: 'Blog',
+    blogAr: 'المدونة',
+    quote: 'Request a Quote',
+    quoteAr: 'اطلب عرض سعر',
+  };
+  content.markModified('navSettings');
+
   content.footerSettings = {
     ...(content.footerSettings?.toObject?.() || {}),
     tagline: 'Manufacturing trusted chemical solutions since 1997.',

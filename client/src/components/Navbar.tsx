@@ -10,9 +10,10 @@ import { SiteContent } from '../types';
 interface NavbarProps {
   onOpenQuote: () => void;
   branding?: SiteContent['branding'];
+  navSettings?: SiteContent['navSettings'];
 }
 
-export function Navbar({ onOpenQuote, branding }: NavbarProps) {
+export function Navbar({ onOpenQuote, branding, navSettings }: NavbarProps) {
   const { language, setLanguage } = useLanguage();
   const isAr = language === 'ar';
   const pathname = usePathname() || '/';
@@ -40,17 +41,23 @@ export function Navbar({ onOpenQuote, branding }: NavbarProps) {
   const rest = pathname.replace(/^\/(en|ar)/, '');
   const otherLang = isAr ? 'en' : 'ar';
 
+  // every nav label comes from SiteContent.navSettings; the literals are only a fallback
+  const label = (key: string, fallback: string) => {
+    const raw = (navSettings as unknown as Record<string, string | undefined>)?.[isAr ? `${key}Ar` : key];
+    return raw?.trim() || fallback;
+  };
+
   const links = [
-    { label: isAr ? 'الرئيسية' : 'Home', href: `/${language}` },
-    { label: isAr ? 'المنتجات' : 'Products', href: `/${language}/products` },
-    { label: isAr ? 'من نحن' : 'About Us', href: `/${language}/about` },
-    { label: isAr ? 'اتصل بنا' : 'Contact Us', href: `/${language}/contact` },
+    { label: label('home', isAr ? 'الرئيسية' : 'Home'), href: `/${language}` },
+    { label: label('products', isAr ? 'المنتجات' : 'Products'), href: `/${language}/products` },
+    { label: label('about', isAr ? 'من نحن' : 'About Us'), href: `/${language}/about` },
+    { label: label('contact', isAr ? 'اتصل بنا' : 'Contact Us'), href: `/${language}/contact` },
   ];
 
   const moreLinks = [
-    { label: isAr ? 'الوظائف' : 'Careers', href: `/${language}/careers` },
-    { label: isAr ? 'الأسئلة الشائعة' : 'FAQ', href: `/${language}/faq` },
-    { label: isAr ? 'المدونة' : 'Blog', href: `/${language}/blog` },
+    { label: label('careers', isAr ? 'الوظائف' : 'Careers'), href: `/${language}/careers` },
+    { label: label('faq', isAr ? 'الأسئلة الشائعة' : 'FAQ'), href: `/${language}/faq` },
+    { label: label('blog', isAr ? 'المدونة' : 'Blog'), href: `/${language}/blog` },
   ];
 
   const isActive = (href: string) => pathname === href || (href !== `/${language}` && pathname.startsWith(href));
@@ -96,7 +103,7 @@ export function Navbar({ onOpenQuote, branding }: NavbarProps) {
               aria-haspopup="true"
               className="group flex items-center gap-1.5 py-2 text-[14px] font-medium text-[#3c4653] transition-colors hover:text-[#1f3161]"
             >
-              {isAr ? 'المزيد' : 'More'}
+              {label('more', isAr ? 'المزيد' : 'More')}
               <svg className={`h-3.5 w-3.5 transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -136,7 +143,7 @@ export function Navbar({ onOpenQuote, branding }: NavbarProps) {
             onClick={onOpenQuote}
             className="hidden rounded-full bg-[#1f3161] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17264c] hover:shadow-[0_8px_20px_rgba(31,49,97,0.28)] sm:block"
           >
-            {isAr ? 'اطلب عرض سعر' : 'Request a Quote'}
+            {label('quote', isAr ? 'اطلب عرض سعر' : 'Request a Quote')}
           </button>
           <button
             type="button"
@@ -175,7 +182,7 @@ export function Navbar({ onOpenQuote, branding }: NavbarProps) {
             onClick={onOpenQuote}
             className="mt-2 w-full rounded-full bg-[#1f3161] py-3 text-[14px] font-semibold text-white"
           >
-            {isAr ? 'اطلب عرض سعر' : 'Request a Quote'}
+            {label('quote', isAr ? 'اطلب عرض سعر' : 'Request a Quote')}
           </button>
         </div>
       </div>

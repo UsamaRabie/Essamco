@@ -883,6 +883,59 @@ export default function SiteContentTab({
         </div>
       </div>
 
+      {/* 5b-2. NAVIGATION LABELS */}
+      {siteContentData.navSettings && (
+        <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-4">
+          <h3 className="text-sm font-bold text-[#171a1e] uppercase tracking-wider border-b border-[#eef0f2] pb-3">
+            نصوص شريط التنقل
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { key: 'home' as const, label: 'الرئيسية' },
+              { key: 'products' as const, label: 'المنتجات' },
+              { key: 'about' as const, label: 'من نحن' },
+              { key: 'contact' as const, label: 'اتصل بنا' },
+              { key: 'more' as const, label: 'المزيد' },
+              { key: 'careers' as const, label: 'الوظائف' },
+              { key: 'faq' as const, label: 'الأسئلة الشائعة' },
+              { key: 'blog' as const, label: 'المدونة' },
+              { key: 'quote' as const, label: 'زر طلب عرض السعر' },
+            ].map((row) => (
+              <div key={row.key} className="contents">
+                <div>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">{row.label} (English)</label>
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={(siteContentData.navSettings as unknown as Record<string, string | undefined>)?.[row.key] || ''}
+                    onChange={(e) =>
+                      setSiteContentData((prev) =>
+                        prev ? { ...prev, navSettings: { ...prev.navSettings, [row.key]: e.target.value } } : prev
+                      )
+                    }
+                    className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">{row.label} (عربي)</label>
+                  <input
+                    type="text"
+                    dir="rtl"
+                    value={(siteContentData.navSettings as unknown as Record<string, string | undefined>)?.[`${row.key}Ar`] || ''}
+                    onChange={(e) =>
+                      setSiteContentData((prev) =>
+                        prev ? { ...prev, navSettings: { ...prev.navSettings, [`${row.key}Ar`]: e.target.value } } : prev
+                      )
+                    }
+                    className="w-full px-3 py-1.5 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* 5c. FOOTER LINKS + NEWSLETTER STRINGS */}
       {siteContentData.footerSettings && (
         <div className="bg-white p-6 rounded-2xl border border-[#e7e8eb] shadow-sm space-y-4">
