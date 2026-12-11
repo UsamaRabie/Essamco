@@ -103,12 +103,12 @@ export default function ProductsPage() {
               </span>
             </nav>
           ) : (
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid min-w-0 gap-4 sm:grid-cols-3">
               {categories.slice(0, 3).map((cat, i) => (
-                <Reveal key={cat.slug} delay={i * 80}>
+                <Reveal key={cat.slug} delay={i * 80} className="min-w-0">
                   <Link
                     href={`/${lang}/products?category=${cat.slug}`}
-                    className="group relative block overflow-hidden rounded-[18px] bg-[#eef3f2]"
+                    className="group relative block min-w-0 overflow-hidden rounded-[18px] bg-[#eef3f2]"
                   >
                     <img
                       src={cat.image || '/images/ref/categories/home-care.jpg'}
@@ -132,7 +132,18 @@ export default function ProductsPage() {
             </div>
           )}
 
-          <h1 className="mt-10 text-[26px] font-extrabold tracking-[-0.01em] sm:text-[32px]">{heading}</h1>
+          {activeCategory && (
+            <div className="mt-4 overflow-hidden rounded-[20px] bg-[#1f3161] px-6 py-8 text-white sm:px-9 sm:py-10">
+              <h1 className="text-[24px] font-extrabold sm:text-[30px]">
+                {isAr ? activeCategory.nameAr || activeCategory.name : activeCategory.name}
+              </h1>
+              <p className="mt-2 max-w-[620px] text-[13.5px] leading-relaxed text-white/75">
+                {isAr ? activeCategory.descriptionAr || activeCategory.description : activeCategory.description}
+              </p>
+            </div>
+          )}
+
+          <h1 className={`text-[26px] font-extrabold tracking-[-0.01em] sm:text-[32px] ${activeCategory ? 'mt-9' : 'mt-10'}`}>{heading}</h1>
 
           <div className="mt-5 flex items-center gap-3 border-b border-[#e7e8eb] pb-2">
             <input
@@ -148,9 +159,9 @@ export default function ProductsPage() {
             </svg>
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          <div className="mt-7 grid min-w-0 grid-cols-2 items-stretch gap-4 sm:gap-5 lg:grid-cols-4">
             {current.map((product, i) => (
-              <Reveal key={product.slug} delay={(i % 4) * 60}>
+              <Reveal key={product.slug} delay={(i % 4) * 60} className="min-w-0">
                 <ProductCard product={product} lang={lang} />
               </Reveal>
             ))}

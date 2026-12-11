@@ -518,6 +518,37 @@ export default function ProductCrudModal({
           {/* TAB 3: FEATURES */}
           {activeTab === 'features' && (
             <div className="space-y-4 animate-in fade-in duration-150">
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 mb-1.5">الأنواع المتوفرة (مفصولة بفاصلة)</label>
+                  <input
+                    value={(formData.variants || []).join(', ')}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        variants: e.target.value.split(',').map((v) => v.trim()).filter(Boolean),
+                      }))
+                    }
+                    placeholder="Tropical Fruits, Orchid Bloom, Sea Breeze"
+                    className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 mb-1.5">الأنواع بالعربية</label>
+                  <input
+                    value={(formData.variantsAr || []).join('، ')}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        variantsAr: e.target.value.split(/[,،]/).map((v) => v.trim()).filter(Boolean),
+                      }))
+                    }
+                    placeholder="فواكه استوائية، زهرة الأوركيد، نسيم البحر"
+                    className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
+                  />
+                </div>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Arabic Features */}
                 <div className="p-4 rounded-xl bg-[#fafaf8] border border-[#e7e8eb] space-y-3">

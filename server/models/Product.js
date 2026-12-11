@@ -51,6 +51,14 @@ const ProductSchema = new mongoose.Schema(
       fragrance: { type: String, default: 'Fresh Pine / Lemon / Unscented' },
       density: { type: String, default: '1.02 - 1.05 g/cm³' },
     },
+    variants: {
+      type: [String],
+      default: [],
+    },
+    variantsAr: {
+      type: [String],
+      default: [],
+    },
     packSizes: {
       type: [String],
       default: ['1L Bottle', '4L Canister', '20L Jerrycan', '200L Drum'],

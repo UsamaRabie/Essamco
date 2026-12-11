@@ -107,7 +107,8 @@ export default function ProductDetailPage() {
 
   const name = isAr ? product.nameAr || product.name : product.name;
   const description = isAr ? product.descriptionAr || product.description : product.description;
-  const types = (isAr ? product.featuresAr || product.features : product.features) || [];
+  const variants = (isAr ? product.variantsAr || product.variants : product.variants) || [];
+  const types = variants.length ? variants : (isAr ? product.featuresAr || product.features : product.features) || [];
   const sizes = product.packSizes || [];
   const brandLogo = BRAND_LOGOS[String(product.brand || '').toLowerCase().trim()];
   const categoryName = category ? (isAr ? category.nameAr || category.name : category.name) : '';
@@ -217,9 +218,9 @@ export default function ProductDetailPage() {
           {related.length > 0 && (
             <section className="mt-14">
               <h2 className="text-[22px] font-extrabold sm:text-[26px]">{isAr ? 'منتجات ذات صلة' : 'Related Products'}</h2>
-              <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+              <div className="mt-6 grid min-w-0 grid-cols-2 items-stretch gap-4 sm:gap-5 lg:grid-cols-4">
                 {related.map((p, i) => (
-                  <Reveal key={p.slug} delay={i * 70}>
+                  <Reveal key={p.slug} delay={i * 70} className="min-w-0">
                     <ProductCard product={p} lang={lang} />
                   </Reveal>
                 ))}

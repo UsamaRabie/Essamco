@@ -45,6 +45,18 @@ function filterProductPayload(body) {
       .map((f) => sanitizeText(f, 300))
       .slice(0, 20);
   }
+  if (Array.isArray(body.variants)) {
+    allowed.variants = body.variants
+      .filter((v) => typeof v === 'string')
+      .map((v) => sanitizeText(v, 60))
+      .slice(0, 12);
+  }
+  if (Array.isArray(body.variantsAr)) {
+    allowed.variantsAr = body.variantsAr
+      .filter((v) => typeof v === 'string')
+      .map((v) => sanitizeText(v, 60))
+      .slice(0, 12);
+  }
   if (Array.isArray(body.packSizes)) {
     allowed.packSizes = body.packSizes
       .filter((p) => typeof p === 'string')

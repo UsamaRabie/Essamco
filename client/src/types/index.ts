@@ -18,6 +18,8 @@ export interface Product {
   features: string[];
   featuresAr: string[];
   specifications: Specifications;
+  variants?: string[];
+  variantsAr?: string[];
   packSizes: string[];
   image: string;
   images?: string[];
