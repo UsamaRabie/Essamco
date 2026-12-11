@@ -55,3 +55,10 @@ client/*.mjs
 !client/eslint.config.mjs
 !client/postcss.config.mjs
 !client/next.config.mjs
+server/start-mongo.mjs
+client/audit.mjs
+client/navar.mjs
+client/shoot-tour.mjs
+client/shoot-*.mjs
+client/check-*.mjs
+client/list-ranges.mjs
