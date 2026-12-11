@@ -147,6 +147,42 @@ export interface SiteSeo {
   robotsFollow: boolean;
 }
 
+export interface AboutPrinciple {
+  title: string;
+  titleAr: string;
+  desc: string;
+  descAr: string;
+}
+
+export interface AboutContent {
+  title: string;
+  titleAr: string;
+  intro: string;
+  introAr: string;
+  image: string;
+  visionEyebrow: string;
+  visionEyebrowAr: string;
+  visionTitle: string;
+  visionTitleAr: string;
+  visionText: string;
+  visionTextAr: string;
+  missionEyebrow: string;
+  missionEyebrowAr: string;
+  missionTitle: string;
+  missionTitleAr: string;
+  missionText: string;
+  missionTextAr: string;
+  standardsTitle: string;
+  standardsTitleAr: string;
+  standardsSubtitle: string;
+  standardsSubtitleAr: string;
+  principlesTitle: string;
+  principlesTitleAr: string;
+  principlesSubtitle: string;
+  principlesSubtitleAr: string;
+  principles: AboutPrinciple[];
+}
+
 export interface SiteContent {
   _id?: string;
   key: string;
@@ -162,6 +198,7 @@ export interface SiteContent {
     secondaryBtnTextAr: string;
   };
   heroSlides?: HeroSlide[];
+  about?: AboutContent;
   stats: {
     founded: string;
     foundedLabel: string;

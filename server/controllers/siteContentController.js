@@ -220,7 +220,7 @@ exports.getSiteContent = async (req, res, next) => {
  */
 exports.updateSiteContent = async (req, res, next) => {
   try {
-    const { hero, heroSlides, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, productDetail, footerSettings, contactInfo, socialLinks, seo } = req.body;
+    const { hero, heroSlides, about, stats, institutional, privateLabel, retail, whyChooseUs, brands, partnershipCta, productDetail, footerSettings, contactInfo, socialLinks, seo } = req.body;
 
     let content = await SiteContent.findOne({ key: 'homepage' });
 
@@ -236,6 +236,12 @@ exports.updateSiteContent = async (req, res, next) => {
     if (Array.isArray(heroSlides)) {
       content.heroSlides = heroSlides;
       content.markModified('heroSlides');
+    }
+
+    if (about) {
+      content.about = { ...(content.about?.toObject?.() || {}), ...about };
+      if (Array.isArray(about.principles)) content.about.principles = about.principles;
+      content.markModified('about');
     }
 
     if (stats) {

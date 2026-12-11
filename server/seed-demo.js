@@ -176,6 +176,50 @@ async function seedDemo() {
 
   const content = (await SiteContent.findOne({ key: 'homepage' })) || new SiteContent({ key: 'homepage' });
 
+  content.about = {
+    ...(content.about?.toObject?.() || {}),
+    title: 'Who We Are',
+    titleAr: 'من نحن',
+    intro:
+      'Essamco — The International Company for Chemicals — is a multi-activity industrial manufacturer specializing in advanced chemical products, detergents, and industrial disinfectants. The company was founded in 1997 under Investment Incentives Law No. 8 of 1997. As the business grew, Essamco established a new production branch for powder laundry detergents, shower gel, and select personal care products. High-quality products delivered on schedule and at competitive prices remain the key factors behind the company\'s continuous growth.',
+    introAr:
+      'عصامكو — الشركة الدولية للكيماويات — شركة صناعية متعددة الأنشطة متخصصة في تصنيع المنتجات الكيميائية المتقدمة والمنظفات والمطهرات الصناعية. تأسست الشركة عام 1997 وفقًا لقانون الحوافز الاستثمارية رقم 8 لسنة 1997. ومع نمو الأعمال أنشأت عصامكو فرعًا إنتاجيًا جديدًا للمنظفات البودرة وغسول الجسم وبعض منتجات العناية الشخصية. وتبقى المنتجات عالية الجودة التي تُسلَّم في موعدها وبأسعار تنافسية هي العوامل الأساسية وراء النمو المستمر للشركة.',
+    image: '/images/facilities/factory-tanks.jpg',
+    visionEyebrow: 'our',
+    visionEyebrowAr: 'رؤيتنا',
+    visionTitle: 'Vision',
+    visionTitleAr: 'الرؤية',
+    visionText: "Continuous growth and expansion across our fields of activity remain the company's core objective.",
+    visionTextAr: 'النمو والتوسع المستمر في مجالات نشاطنا يبقيان الهدف الأساسي للشركة.',
+    missionEyebrow: 'our',
+    missionEyebrowAr: 'رسالتنا',
+    missionTitle: 'Mission',
+    missionTitleAr: 'الرسالة',
+    missionText: 'To be a leading company in the chemical manufacturing industry, producing innovative, advanced products of the highest quality.',
+    missionTextAr: 'أن نكون شركة رائدة في صناعة الكيماويات، ننتج منتجات مبتكرة ومتقدمة بأعلى جودة.',
+    standardsTitle: 'Certified Standards',
+    standardsTitleAr: 'معايير معتمدة',
+    standardsSubtitle: 'ISO 9001 · ISO 14001 · ISO 45001',
+    standardsSubtitleAr: 'أيزو 9001 · أيزو 14001 · أيزو 45001',
+    principlesTitle: 'Our Principles',
+    principlesTitleAr: 'مبادئنا',
+    principlesSubtitle: 'The principles that guide everything we manufacture.',
+    principlesSubtitleAr: 'المبادئ التي توجه كل ما ننتجه.',
+    principles: [
+      { title: 'Value of the Individual', titleAr: 'قيمة الفرد', desc: 'Success happens at every level — starting with the individual, our customers, suppliers, and teams.', descAr: 'النجاح يبدأ من الفرد: موظفينا، عملائنا، موردينا وفرق العمل، في كل مستوى.' },
+      { title: 'Innovation & Progress', titleAr: 'الابتكار والتقدم', desc: 'We stay ahead through flexibility and continuous modernization in how we work.', descAr: 'نتقدم بالمرونة والتحديث المستمر في طريقة عملنا.' },
+      { title: 'Product Quality', titleAr: 'جودة المنتج', desc: 'Commitment to quality through function, value, durability, and availability.', descAr: 'التزام بالجودة من خلال الفعالية والقيمة والمتانة والتوافر.' },
+      { title: 'Efficiency & Practicality', titleAr: 'الكفاءة والعملية', desc: 'We deliver the best solutions as a core principle and service.', descAr: 'نقدم أفضل الحلول كمبدأ أساسي وخدمة.' },
+      { title: 'Ethics & Equality', titleAr: 'الأخلاق والمساواة', desc: 'We hold ourselves to ethical standards with our employees, customers, and the wider community.', descAr: 'نلتزم بالمعايير الأخلاقية مع موظفينا وعملائنا والمجتمع.' },
+      { title: 'Practical, Fast Solutions', titleAr: 'حلول عملية وسريعة', desc: 'Speed and practicality guide how we move and solve problems.', descAr: 'السرعة والعملية هما دليلنا في الحركة وحل المشكلات.' },
+      { title: 'Leadership', titleAr: 'الريادة', desc: 'Making our company a leader in its field.', descAr: 'أن نجعل شركتنا رائدة في مجالها.' },
+      { title: 'Precision', titleAr: 'الدقة', desc: 'Discipline and accuracy in every detail, delivered exactly on time.', descAr: 'انضباط ودقة في كل تفصيل، وفي الموعد تمامًا.' },
+      { title: 'Achievement & Success', titleAr: 'الإنجاز والنجاح', desc: "We've built our success on professionalism and satisfaction at every level of our work.", descAr: 'بنينا نجاحنا على الاحترافية والرضا في كل مستوى من عملنا.' },
+      { title: 'Work & Dedication', titleAr: 'العمل والتفاني', desc: 'We believe the key to success is hard work and genuine effort.', descAr: 'نؤمن أن مفتاح النجاح هو العمل الجاد والجهد الصادق.' },
+    ],
+  };
+  content.markModified('about');
+
   content.stats = {
     ...(content.stats?.toObject?.() || {}),
     founded: '1997',

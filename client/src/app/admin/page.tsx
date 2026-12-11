@@ -12,6 +12,7 @@ import {
   MessageSquare,
   Globe,
   FolderTree,
+  FileText,
 } from 'lucide-react';
 import {
   Product,
@@ -57,6 +58,7 @@ import OverviewTab from '../../components/admin/tabs/OverviewTab';
 import HeroTab from '../../components/admin/tabs/HeroTab';
 import InstitutionalTab from '../../components/admin/tabs/InstitutionalTab';
 import PrivateLabelTab from '../../components/admin/tabs/PrivateLabelTab';
+import AboutTab from '../../components/admin/tabs/AboutTab';
 import RetailTab from '../../components/admin/tabs/RetailTab';
 import CategoriesTab from '../../components/admin/tabs/CategoriesTab';
 import ProductsTab from '../../components/admin/tabs/ProductsTab';
@@ -1034,6 +1036,13 @@ export default function AdminPage() {
       count: siteContentData?.privateLabel?.cards?.length || 0,
     },
     {
+      id: 'about',
+      label: 'صفحة من نحن',
+      icon: FileText,
+      desc: 'نصوص الرؤية والرسالة والمبادئ',
+      count: siteContentData?.about?.principles?.length || 0,
+    },
+    {
       id: 'retail',
       label: 'منتجات التجزئة',
       icon: ShoppingBag,
@@ -1158,6 +1167,10 @@ export default function AdminPage() {
               onCardImageUpload={(idx, file) => handleCardImageUpload('privateLabel', idx, file)}
               uploadingItem={uploadingItem}
             />
+          )}
+
+          {activeTab === 'about' && siteContentData && (
+            <AboutTab siteContentData={siteContentData} setSiteContentData={setSiteContentData} />
           )}
 
           {activeTab === 'retail' && siteContentData && (

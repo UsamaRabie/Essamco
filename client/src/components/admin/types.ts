@@ -9,6 +9,7 @@ export type AdminTab =
   | 'retail'
   | 'institutional'
   | 'privateLabel'
+  | 'about'
   | 'siteContent'
   | 'seo'
   | 'inquiries';
