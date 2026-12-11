@@ -3,26 +3,45 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Sections fade and rise as they scroll into view. Content stays in the DOM and
- * is visible when JavaScript or IntersectionObserver is unavailable.
+ * Blocks arrive the way the approved reference does: they slide in sideways
+ * into place and do not fade. In English (LTR) a block starts to the left of
+ * where it lands and travels right; in Arabic (RTL) it mirrors and starts to
+ * the right, travelling left.
+ *
+ * Card grids are not animated at all in the reference, so callers pass
+ * `animate={false}` for them and the wrapper renders as a plain element.
+ *
+ * Content stays in the DOM and is visible when JavaScript or
+ * IntersectionObserver is unavailable.
  */
 export function Reveal({
   children,
   delay = 0,
+  distance = 120,
   className = '',
   as = 'div',
+  animate = true,
 }: {
   children: React.ReactNode;
+  /** Milliseconds before this block starts moving. */
   delay?: number;
+  /** How far the block travels, in pixels. */
+  distance?: number;
   className?: string;
   as?: 'div' | 'li' | 'section';
+  animate?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  const [rtl, setRtl] = useState(false);
+
+  useEffect(() => {
+    setRtl(document.documentElement.dir === 'rtl');
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !animate) return;
     if (typeof IntersectionObserver === 'undefined') {
       setShown(true);
       return;
@@ -39,25 +58,35 @@ export function Reveal({
       { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
     );
     io.observe(el);
-    // Safety net: content must never stay invisible because an observer did not
+    // Safety net: content must never stay displaced because an observer did not
     // fire (print, snapshot tools, a browser that reflows late).
     const fallback = window.setTimeout(() => setShown(true), 1200);
     return () => {
       window.clearTimeout(fallback);
       io.disconnect();
     };
-  }, []);
+  }, [animate]);
 
   const Tag = as as 'div';
+
+  if (!animate) {
+    return (
+      <Tag ref={ref} className={className}>
+        {children}
+      </Tag>
+    );
+  }
+
+  const offset = rtl ? distance : -distance;
+
   return (
     <Tag
       ref={ref}
       className={className}
       style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? 'none' : 'translateY(20px)',
-        transition: `opacity .7s cubic-bezier(.22,.61,.36,1) ${delay}ms, transform .7s cubic-bezier(.22,.61,.36,1) ${delay}ms`,
-        willChange: 'opacity, transform',
+        transform: shown ? 'none' : `translate3d(${offset}px, 0, 0)`,
+        transition: `transform .55s cubic-bezier(.16, 1, .3, 1) ${delay}ms`,
+        willChange: 'transform',
       }}
     >
       {children}

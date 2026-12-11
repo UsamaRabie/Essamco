@@ -30,7 +30,7 @@ export function ShowcaseBrands({ content }: Props) {
             {isAr ? 'علاماتنا التجارية' : 'Our brands'}
           </h2>
         </Reveal>
-        <Reveal delay={100}>
+        <Reveal animate={false}>
           <div className="mt-8 grid grid-cols-2 items-center gap-6 sm:grid-cols-4 sm:gap-10">
             {brands.map((brand) => (
               <div key={brand.name} className="flex items-center justify-center">

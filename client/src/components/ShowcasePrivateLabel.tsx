@@ -32,7 +32,7 @@ export function ShowcasePrivateLabel({ content }: Props) {
 
         <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card, i) => (
-            <Reveal key={card.slug || card.title} delay={i * 90}>
+            <Reveal key={card.slug || card.title} animate={false}>
               <Link
                 href={card.slug ? `/${language}/private-label/${card.slug}` : `/${language}/private-label`}
                 className="group block overflow-hidden rounded-[22px] bg-white p-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,24,40,0.12)]"
@@ -59,7 +59,7 @@ export function ShowcasePrivateLabel({ content }: Props) {
           ))}
         </div>
 
-        <Reveal delay={120}>
+        <Reveal animate={false}>
           <div className="mt-9 flex justify-center">
             <Link
               href={`/${language}/private-label`}

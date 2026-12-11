@@ -102,7 +102,7 @@ export function ShowcaseRetail({ content, onOpenQuote }: Props) {
           </div>
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal animate={false}>
           <div
             ref={trackRef}
             onScroll={onScroll}

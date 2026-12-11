@@ -49,7 +49,7 @@ export function ShowcaseStats({ stats, categoryCount, seals: sealContent }: Show
 
   return (
     <section className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-16">
-      <Reveal>
+      <Reveal distance={280}>
         <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <div className="grid flex-1 grid-cols-3 items-center gap-4 sm:gap-10">
             {items.map((item) => (
