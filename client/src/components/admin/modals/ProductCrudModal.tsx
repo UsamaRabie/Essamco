@@ -50,6 +50,14 @@ export default function ProductCrudModal({
       density: '1.02 g/cm³',
     },
     packSizes: ['1 Liter Bottle', '4 Liters Canister', '20 Liters Jerrycan'],
+    packSizesAr: ['عبوة 1 لتر', 'عبوة 4 لتر', 'جالون 20 لتر'],
+    specificationsAr: {
+      phLevel: 'متعادل (7.0 - 8.0)',
+      dilution: 'جاهز للاستخدام',
+      color: 'شفاف',
+      fragrance: 'منعش',
+      density: '1.02 جم/سم³',
+    },
     image: '/images/products/disinfectant-jerrycan.jpg',
     images: [],
     isFeatured: false,
@@ -74,6 +82,10 @@ export default function ProductCrudModal({
           density: '1.0 g/cm³',
         },
         packSizes: product.packSizes || [],
+        packSizesAr: product.packSizesAr || [],
+        specificationsAr: product.specificationsAr || {
+          phLevel: '', dilution: '', color: '', fragrance: '', density: '',
+        },
       });
     } else {
       setFormData({
@@ -369,6 +381,40 @@ export default function ProductCrudModal({
                 <h4 className="text-xs font-bold text-[#171a1e] border-b border-[#e7e8eb] pb-2">
                   المواصفات الكيميائية والمخبرية (Laboratory Specifications)
                 </h4>
+                <div className="rounded-xl border border-[#eef0f2] p-3 mb-3">
+                  <p className="text-[11px] font-bold text-[#1f3161] mb-2">
+                    المواصفات بالعربية (تظهر في الصفحة العربية)
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {([
+                      ['phLevel', 'الأس الهيدروجيني'],
+                      ['dilution', 'التخفيف'],
+                      ['color', 'اللون'],
+                      ['fragrance', 'العطر'],
+                      ['density', 'الكثافة'],
+                    ] as const).map(([key, label]) => (
+                      <div key={key}>
+                        <label className="block text-[11px] font-bold text-[#3c4653] mb-1">{label}</label>
+                        <input
+                          type="text"
+                          dir="rtl"
+                          value={(formData.specificationsAr as any)?.[key] || ''}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              specificationsAr: {
+                                ...(formData.specificationsAr || {}),
+                                [key]: e.target.value,
+                              } as any,
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs bg-white border border-[#e7e8eb] rounded-xl"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-[11px] font-bold text-[#3c4653] mb-1">الرقم الهيدروجيني (pH Level)</label>
@@ -510,6 +556,24 @@ export default function ProductCrudModal({
                       </button>
                     </span>
                   ))}
+                </div>
+
+                <div className="pt-2">
+                  <label className="block text-xs font-bold text-[#3c4653] mb-1">
+                    الأحجام بالعربية (سطر لكل حجم، بنفس ترتيب الأحجام الإنجليزية)
+                  </label>
+                  <textarea
+                    rows={3}
+                    dir="rtl"
+                    value={(formData.packSizesAr || []).join('\n')}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        packSizesAr: e.target.value.split('\n').map((v) => v.trim()).filter(Boolean),
+                      })
+                    }
+                    className="w-full rounded-lg border border-[#e7e8eb] px-3 py-2 text-sm focus:border-[#1f3161] focus:outline-none"
+                  />
                 </div>
               </div>
             </div>

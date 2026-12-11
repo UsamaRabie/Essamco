@@ -51,6 +51,13 @@ const ProductSchema = new mongoose.Schema(
       fragrance: { type: String, default: 'Fresh Pine / Lemon / Unscented' },
       density: { type: String, default: '1.02 - 1.05 g/cm³' },
     },
+    specificationsAr: {
+      phLevel: { type: String, default: 'متعادل (7.0 - 8.0)' },
+      dilution: { type: String, default: 'جاهز للاستخدام / 1:10 إلى 1:50' },
+      color: { type: String, default: 'أزرق / أخضر / كهرماني' },
+      fragrance: { type: String, default: 'صنوبر / ليمون / بدون عطر' },
+      density: { type: String, default: '1.02 - 1.05 جم/سم³' },
+    },
     variants: {
       type: [String],
       default: [],
@@ -62,6 +69,10 @@ const ProductSchema = new mongoose.Schema(
     packSizes: {
       type: [String],
       default: ['1L Bottle', '4L Canister', '20L Jerrycan', '200L Drum'],
+    },
+    packSizesAr: {
+      type: [String],
+      default: ['عبوة 1 لتر', 'عبوة 4 لتر', 'جالون 20 لتر', 'برميل 200 لتر'],
     },
     image: {
       type: String,

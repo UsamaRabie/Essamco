@@ -16,6 +16,16 @@ const PACK = {
   p10: '/images/ref/products/p10.png',
   p11: '/images/ref/products/p11.png',
   handwash: '/images/ref/products/handwash.png',
+  // Real product photographs already in the repo, used where the reference has no
+  // crop for that product. One product per photograph unless it is the same family.
+  glass: '/images/products/glass-cleaner.jpg',
+  air: '/images/products/air-freshener.jpg',
+  jerrycan: '/images/products/disinfectant-jerrycan.jpg',
+  car: '/images/products/car-shampoo.jpg',
+  wheel: '/images/products/wheel-cleaner.jpg',
+  laundry: '/images/products/laundry-detergent.jpg',
+  descaler: '/images/products/descaler.jpg',
+  degreaser: '/images/products/industrial-degreaser.jpg',
 };
 
 const base = {
@@ -32,7 +42,78 @@ const base = {
   isFeatured: false,
 };
 
-const make = (o) => ({ ...base, ...o });
+// Arabic pack sizes are derived from the English ones so the two lists can never
+// drift apart, and the dashboard can still override them product by product.
+const sizeWords = [
+  [/^(\d+(?:\.\d+)?)\s*L$/i, (n) => `${n} لتر`],
+  [/^(\d+(?:\.\d+)?)\s*kg$/i, (n) => `${n} كجم`],
+  [/^(\d+(?:\.\d+)?)\s*L\s*trigger spray$/i, (n) => `بخاخ ${n} لتر`],
+  [/^(\d+(?:\.\d+)?)\s*L\s*bottle$/i, (n) => `عبوة ${n} لتر`],
+  [/^(\d+(?:\.\d+)?)\s*L\s*canister$/i, (n) => `عبوة ${n} لتر`],
+  [/^(\d+(?:\.\d+)?)\s*L\s*jerrycan$/i, (n) => `جالون ${n} لتر`],
+  [/^(\d+(?:\.\d+)?)\s*kg\s*sack$/i, (n) => `شيكارة ${n} كجم`],
+  [/^1\s*tonne$/i, () => 'طن'],
+];
+
+const toArabicSize = (size) => {
+  const text = String(size).trim();
+  for (const [pattern, render] of sizeWords) {
+    const match = text.match(pattern);
+    if (match) return render(match[1]);
+  }
+  return text;
+};
+
+// Arabic for the specification values. Numbers, ratios and units stay as they are;
+// the words around them are translated so the Arabic page reads as Arabic.
+const specPhrases = [
+  ['Ready to use / 1:10 to 1:50', 'جاهز للاستخدام / 1:10 إلى 1:50'],
+  ['Ready to use', 'جاهز للاستخدام'],
+  ['in a foam lance', 'بماكينة الرغوة'],
+  ['for floors', 'للأرضيات'],
+  ['in the drum', 'في حلة الغسالة'],
+  ['Neutral', 'متعادل'],
+  ['Alkaline', 'قلوي'],
+  ['Acidic', 'حمضي'],
+  ['Clear', 'شفاف'],
+  ['Amber', 'كهرماني'],
+  ['Yellow', 'أصفر'],
+  ['Green', 'أخضر'],
+  ['Blue', 'أزرق'],
+  ['White', 'أبيض'],
+  ['Lemon', 'ليمون'],
+  ['Citrus', 'حمضيات'],
+  ['Fresh', 'منعش'],
+  ['Floral', 'زهري'],
+  ['Pine', 'صنوبر'],
+  ['Low', 'خفيف'],
+  ['None', 'بدون'],
+  ['Unscented', 'بدون عطر'],
+  ['g/cm³', 'جم/سم³'],
+  [' / ', ' / '],
+  [' - ', ' - '],
+];
+
+const toArabicSpec = (value) => {
+  let out = String(value);
+  for (const [en, ar] of specPhrases) {
+    out = out.split(en).join(ar);
+  }
+  return out;
+};
+
+const make = (o) => {
+  const merged = { ...base, ...o };
+  if (!Array.isArray(merged.packSizesAr)) {
+    merged.packSizesAr = (merged.packSizes || []).map(toArabicSize);
+  }
+  if (!merged.specificationsAr) {
+    merged.specificationsAr = Object.fromEntries(
+      Object.entries(merged.specifications || {}).map(([k, v]) => [k, toArabicSpec(v)])
+    );
+  }
+  return merged;
+};
 
 const products = [
   // HOME CARE
@@ -112,20 +193,18 @@ const products = [
     featuresAr: ['يعمل يدوياً أو في الغسالة', 'يحافظ على نعومة القطن دون منعّم منفصل', 'يُشطف بالكامل في الماء العسر', 'تدوم الرائحة بعد التجفيف'],
     specifications: { phLevel: '7.5 - 8.5', dilution: 'Ready to use', color: 'White', fragrance: 'Cotton Fresh', density: '1.03 g/cm³' },
     variants: ['Cotton Fresh', 'Rose', 'Unscented'], variantsAr: ['انتعاش القطن', 'ورد', 'بدون عطر'],
-    image: PACK.p1,
+    image: PACK.laundry,
   }),
   make({
-    name: 'Power 3 Laundry Liquid Soap Yellow', nameAr: 'صابون سائل Power 3 الأصفر للغسيل',
-    slug: 'power-3-laundry-liquid-yellow', category: 'laundry-care', brand: 'power',
-    description: 'The yellow laundry pack for households that wash by hand, a thicker formula that clings to the fabric and lifts grease at the collar and cuffs.',
-    descriptionAr: 'العبوة الصفراء للغسيل اليدوي، تركيبة أثقل تلتصق بالقماش وترفع الدهون عند الياقة والأكمام.',
-    features: ['Thicker formula clings to collars and cuffs', 'Hand wash and soak use', 'Lifts kitchen and workshop grease', 'Economical for daily family washing'],
-    featuresAr: ['تركيبة كثيفة تلتصق بالياقة والأكمام', 'للغسيل اليدوي والنقع', 'يزيل دهون المطبخ والورشة', 'اقتصادي لغسيل الأسرة اليومي'],
-    specifications: { phLevel: '7.5 - 8.5', dilution: 'Ready to use', color: 'Yellow', fragrance: 'Lemon', density: '1.04 g/cm³' },
-    image: PACK.p4,
+    name: 'Brillant Descaler', nameAr: 'بريليانت مزيل الترسبات',
+    slug: 'brillant-descaler', category: 'laundry-care', brand: 'brillant',
+    description: 'Acid descaler for washing machines, kettles and water lines, dissolving the limescale that dulls fabric and blocks heating elements.',
+    descriptionAr: 'مزيل ترسبات حمضي للغسالات والغلايات وخطوط المياه، يذيب الكلس الذي يبهت القماش ويسد سخانات المياه.',
+    features: ['Dissolves limescale in one cycle', 'Protects the heating element', 'Rinses clean, no residue on fabric', 'Also for kettles and water lines'],
+    featuresAr: ['يذيب الكلس في دورة واحدة', 'يحمي سخان الغسالة', 'يُشطف دون بقايا على القماش', 'للغلايات وخطوط المياه أيضاً'],
+    specifications: { phLevel: '1.5 - 2.5', dilution: '1:10 in the drum', color: 'Clear', fragrance: 'None', density: '1.08 g/cm³' },
+    image: PACK.descaler,
   }),
-
-  // SURFACE CARE
   make({
     name: 'Power 3 Floor Freshener', nameAr: 'معطر أرضيات Power 3',
     slug: 'power-3-floor-freshener', category: 'surface-care', brand: 'power',
@@ -145,7 +224,7 @@ const products = [
     features: ['Streak free on glass and mirrors', 'Cuts fingerprints and light grease', 'No ammonia smell', 'Safe on tinted and coated glass'],
     featuresAr: ['دون خطوط على الزجاج والمرايا', 'يزيل آثار الأصابع والدهون الخفيفة', 'بدون رائحة أمونيا', 'آمن على الزجاج الملون والمطلي'],
     specifications: { phLevel: '8.0 - 9.0', dilution: 'Ready to use', color: 'Blue', fragrance: 'Fresh', density: '1.00 g/cm³' },
-    image: PACK.p10,
+    image: PACK.glass,
   }),
   make({
     name: 'Power 3 Air Freshener Spray', nameAr: 'معطر جو Power 3',
@@ -156,7 +235,7 @@ const products = [
     featuresAr: ['رذاذ ناعم دون بلل الأسطح', 'عدة روائح لتناسب كل مكان', 'ثبات طويل في الأماكن المغلقة', 'عبوة ببخاخ للاستخدام الموضعي'],
     specifications: { phLevel: '6.5 - 7.5', dilution: 'Ready to use', color: 'Clear', fragrance: 'Multiple', density: '0.99 g/cm³' },
     variants: ['Royal Orchid', 'Sea Breeze', 'Citrus'], variantsAr: ['أوركيد ملكي', 'نسيم البحر', 'حمضيات'],
-    image: PACK.p6,
+    image: PACK.air,
   }),
   make({
     name: 'Power 3 Clor', nameAr: 'كلور Power 3',
@@ -178,18 +257,7 @@ const products = [
     features: ['Hospital grade at the diluted rate', 'For floors, drains and washroom surfaces', 'Clear dilution chart on the label', 'Bulk pack for facility teams'],
     featuresAr: ['بمستوى المستشفيات عند التخفيف', 'للأرضيات والبالوعات وأسطح الحمامات', 'جدول تخفيف واضح على العبوة', 'عبوة كبيرة لفرق المنشآت'],
     specifications: { phLevel: '12.0 - 13.0', dilution: '1:10 to 1:50', color: 'Clear', fragrance: 'Chlorine', density: '1.10 g/cm³' },
-    image: PACK.p8,
-  }),
-  make({
-    name: 'Power 3 Air Sanitiser Spray', nameAr: 'معطر ومطهر جو Power 3',
-    slug: 'power-3-air-sanitiser-spray', category: 'disinfection-hygiene', brand: 'power',
-    description: 'Air sanitiser spray for clinics, waiting rooms and offices, reducing airborne odour and surface bacteria in one pass.',
-    descriptionAr: 'بخاخ تطهير جو للعيادات وقاعات الانتظار والمكاتب، يقلل روائح الهواء وبكتيريا الأسطح في مرة واحدة.',
-    features: ['Sanitises air and nearby surfaces', 'No wet residue on furniture', 'Quiet enough for occupied rooms', 'Trigger pack for routine rounds'],
-    featuresAr: ['يطهر الهواء والأسطح القريبة', 'لا يترك بللاً على الأثاث', 'مناسب للاستخدام في غرف مأهولة', 'عبوة ببخاخ لجولات التطهير'],
-    specifications: { phLevel: '6.5 - 7.5', dilution: 'Ready to use', color: 'Clear', fragrance: 'Light Floral', density: '0.99 g/cm³' },
-    variants: ['Light Floral', 'Citrus'], variantsAr: ['زهري خفيف', 'حمضيات'],
-    image: PACK.p6,
+    image: PACK.jerrycan,
   }),
   make({
     name: 'Brillant Glass and Surface Sanitiser', nameAr: 'بريليانت مطهر الزجاج والأسطح',
@@ -210,7 +278,7 @@ const products = [
     featuresAr: ['جرعة منخفضة للمطابخ عالية الحجم', 'يزيل الدهون في درجات حرارة أقل', 'عبوة بغطاء واسع لتسهيل الجرعات', 'يُشطف بالكامل للتجفيف بالمنشفة'],
     specifications: { phLevel: '8.0 - 9.0', dilution: '1:5 to 1:20', color: 'Green', fragrance: 'Lime', density: '1.05 g/cm³' },
     packSizes: ['4 kg', '20 kg'],
-    image: PACK.p7,
+    image: PACK.p5,
   }),
 
   // SOAP NOODLES & SEMI FINISHED
@@ -234,7 +302,7 @@ const products = [
     featuresAr: ['يُخفف حسب القوة المطلوبة', 'لون متعادل ليتحكم صبغك في النتيجة', 'ثابت في التخزين لاثني عشر شهراً', 'توريد ٢٠ لتر و٢٠٠ لتر'],
     specifications: { phLevel: '7.5 - 8.5', dilution: '1:5 to 1:15', color: 'Pale', fragrance: 'Unscented', density: '1.04 g/cm³' },
     packSizes: ['20 L', '200 L'],
-    image: PACK.p11,
+    image: PACK.handwash,
   }),
   make({
     name: 'Floor Care Concentrate', nameAr: 'مركز العناية بالأرضيات',
@@ -261,6 +329,17 @@ const products = [
 
   // CAR CARE
   make({
+    name: 'Power 3 Industrial Degreaser', nameAr: 'باور 3 مزيل شحوم صناعي',
+    slug: 'power-3-industrial-degreaser', category: 'disinfection-hygiene', brand: 'power',
+    description: 'Heavy duty alkaline degreaser for workshop floors, engine bays and kitchen canopies, cutting baked-on oil at low dilution.',
+    descriptionAr: 'مزيل شحوم قلوي شديد القوة لأرضيات الورش وحجرات المحركات وشفاطات المطابخ، يذيب الزيوت المحروقة بتركيز منخفض.',
+    features: ['Cuts baked-on oil at 1:20', 'Works in hard water', 'Safe on concrete and steel', 'Low foam for scrubber driers'],
+    featuresAr: ['يذيب الزيت المحروق عند ١:٢٠', 'يعمل في الماء العسر', 'آمن على الخرسانة والصلب', 'رغوة منخفضة لماكينات التنظيف'],
+    specifications: { phLevel: '12.0 - 13.0', dilution: '1:20 for floors', color: 'Amber', fragrance: 'Low', density: '1.10 g/cm³' },
+    packSizes: ['4 L', '20 L', '200 L'],
+    image: PACK.degreaser,
+  }),
+  make({
     name: 'Power 3 Car Shampoo', nameAr: 'شامبو سيارات Power 3',
     slug: 'power-3-car-shampoo', category: 'car-care', brand: 'power',
     description: 'High foam car shampoo that lifts road film without stripping wax, leaving a slick finish that makes the next wash easier.',
@@ -268,7 +347,7 @@ const products = [
     features: ['Thick clinging foam lifts dirt before the mitt', 'Wax and sealant safe', 'Works in hard water', 'Rinses clear without spots'],
     featuresAr: ['رغوة كثيفة تفكك الأتربة قبل الإسفنجة', 'آمن على الشمع وطبقات الحماية', 'يعمل في المياه العسرة', 'يُشطف دون آثار مياه'],
     specifications: { phLevel: '7.5 - 8.5', dilution: '1:50 hand wash / 1:100 foam lance', color: 'Green', fragrance: 'Fresh Citrus', density: '1.03 g/cm³' },
-    image: PACK.p2, isFeatured: true,
+    image: PACK.car, isFeatured: true,
   }),
   make({
     name: 'Power 3 Tyre and Trim Dressing', nameAr: 'باور 3 ملمع الإطارات والبلاستيك',
@@ -288,7 +367,7 @@ const products = [
     features: ['Softens brake dust in a minute', 'Dissolves bug residue from the bumper', 'Trigger pack for spot work', 'Rinses without staining'],
     featuresAr: ['يلين غبار الفرامل في دقيقة', 'يذيب بقايا الحشرات عن الصادم', 'عبوة ببخاخ للعمل الموضعي', 'يُشطف دون تلطيخ'],
     specifications: { phLevel: '8.0 - 9.0', dilution: 'Ready to use', color: 'Green', fragrance: 'Citrus', density: '1.01 g/cm³' },
-    image: PACK.p5,
+    image: PACK.wheel,
   }),
   make({
     name: 'Power 3 Concentrated Car Wash', nameAr: 'باور 3 شامبو سيارات مركز',
@@ -299,7 +378,7 @@ const products = [
     featuresAr: ['يُجرع عبر ماكينة الرغوة', 'برميل واحد يكفي وردية كاملة', 'يزيل طبقات الطريق عند ١:١٠٠', 'بقايا رغوة منخفضة في الحوض'],
     specifications: { phLevel: '7.5 - 8.5', dilution: '1:100 in a foam lance', color: 'Green', fragrance: 'Fresh', density: '1.04 g/cm³' },
     packSizes: ['20 L', '200 L'],
-    image: PACK.p7,
+    image: PACK.car,
   }),
 ];
 

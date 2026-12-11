@@ -112,6 +112,15 @@ export default function ProductDetailPage() {
   const variants = (isAr ? product.variantsAr || product.variants : product.variants) || [];
   const types = variants.length ? variants : (isAr ? product.featuresAr || product.features : product.features) || [];
   const sizes = product.packSizes || [];
+  const sizesAr = product.packSizesAr || [];
+  const sizeLabel = (i: number) => (isAr ? sizesAr[i] || sizes[i] : sizes[i]);
+  const specLabels: Record<string, string> = {
+    phLevel: 'الأس الهيدروجيني',
+    dilution: 'التخفيف',
+    color: 'اللون',
+    fragrance: 'العطر',
+    density: 'الكثافة',
+  };
   const brandLogo = BRAND_LOGOS[String(product.brand || '').toLowerCase().trim()];
   const categoryName = category ? (isAr ? category.nameAr || category.name : category.name) : '';
 
@@ -198,7 +207,7 @@ export default function ProductDetailPage() {
                             : 'border border-[#d7dbdf] text-[#3c4653] hover:border-[#1f3161]'
                         }`}
                       >
-                        {s}
+                        {sizeLabel(i)}
                       </button>
                     ))}
                   </div>
@@ -248,8 +257,8 @@ export default function ProductDetailPage() {
             <section className="mt-10 rounded-[20px] border border-[#e7e8eb] p-6">
               <h2 className="text-[20px] font-bold">{isAr ? 'أشكال التعبئة' : 'Packaging formats'}</h2>
               <div className="mt-4 flex flex-wrap gap-2.5">
-                {sizes.map((s) => (
-                  <span key={s} className="rounded-full border border-[#d7dbdf] px-4 py-2 text-[13px] text-[#3c4653]">{s}</span>
+                {sizes.map((s, i) => (
+                  <span key={s} className="rounded-full border border-[#d7dbdf] px-4 py-2 text-[13px] text-[#3c4653]">{sizeLabel(i)}</span>
                 ))}
               </div>
             </section>
@@ -259,10 +268,10 @@ export default function ProductDetailPage() {
             <section className="mt-14 rounded-[20px] border border-[#e7e8eb] p-6">
               <h2 className="text-[20px] font-bold">{isAr ? 'المواصفات' : 'Specifications'}</h2>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                {Object.entries(product.specifications || {}).map(([k, v]) =>
+                {Object.entries((isAr ? product.specificationsAr : product.specifications) || {}).map(([k, v]) =>
                   v ? (
                     <div key={k} className="flex justify-between gap-4 border-b border-[#f0f1f3] pb-2 text-[13.5px]">
-                      <dt className="text-[#8a929a]">{k}</dt>
+                      <dt className="text-[#8a929a]">{isAr ? specLabels[k] || k : k}</dt>
                       <dd className="font-medium text-[#171a1e]">{String(v)}</dd>
                     </div>
                   ) : null

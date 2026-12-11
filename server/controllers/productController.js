@@ -57,6 +57,23 @@ function filterProductPayload(body) {
       .map((v) => sanitizeText(v, 60))
       .slice(0, 12);
   }
+  if (body.specificationsAr && typeof body.specificationsAr === 'object') {
+    const specAr = {};
+    for (const key of ['phLevel', 'dilution', 'color', 'fragrance', 'density']) {
+      if (typeof body.specificationsAr[key] === 'string') {
+        specAr[key] = sanitizeText(body.specificationsAr[key]).slice(0, 120);
+      }
+    }
+    if (Object.keys(specAr).length) allowed.specificationsAr = specAr;
+  }
+
+  if (Array.isArray(body.packSizesAr)) {
+    allowed.packSizesAr = body.packSizesAr
+      .map((v) => sanitizeText(v))
+      .filter((v) => v.length > 0)
+      .slice(0, 12);
+  }
+
   if (Array.isArray(body.packSizes)) {
     allowed.packSizes = body.packSizes
       .filter((p) => typeof p === 'string')

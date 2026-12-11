@@ -1,41 +1,34 @@
-# Next run: About / Contact / Private Label content control
+# Essamco — state and next steps
 
-Branch `design/figma-restyle`, clean at 091552e (pushed). Local stack: Mongo 27017
-(`node server/mongo-dev.js`, `/tmp/mongo-data`), API 5000 with
-`API_RATE_LIMIT_MAX=100000 AUTH_RATE_LIMIT_MAX=1000`, Next 3000 (`npx next start`).
-Note: the bash runtime kills detached processes when a call returns, so start the
-server and take captures inside the same call.
+Branch `design/figma-restyle`, pushed to main. Latest: `ea22d96`.
+Local stack: Mongo 27017 (`node server/mongo-dev.js`, `/tmp/mongo-data`), API 5000
+(`cd server && API_RATE_LIMIT_MAX=100000 AUTH_RATE_LIMIT_MAX=1000 node index.js`),
+Next 3000 (`npx next start`). The bash runtime kills detached processes when a call
+returns, so start the servers and take captures inside the same call.
+Seeded admin `admin@essamco.com` / `Essamco@2026`. Capture helper `client/one.mjs`
+(`node one.mjs <url> <file> <width> <height>`), downscale before reading.
 
-## Why
-About, Contact and Private Label are laid out right but their copy lives in the
-page components as constants. The client's rule is that every string and image is
-edited from the dashboard. So: content model -> dashboard tab -> page reads it.
+## Done
+- Security block, Home rebuild, products index + detail, variants, product extras
+  toggles, seed rewrite (24 products on 12 pack crops), About bound to the dashboard
+  with an About tab, tester items 1, 3, 5, 6, 7, 8.
 
-## Pattern to follow (already in the repo)
-- `server/models/SiteContent.js` — nested objects (`hero`, `stats`, `privateLabel`, ...).
-- `client/src/components/admin/tabs/PrivateLabelTab.tsx` — the template for a tab:
-  reads `siteContentData.privateLabel`, writes back a copy through `onUpdate`.
-- `client/src/app/admin/page.tsx` — import the tab, add a `sidebarItems` entry and an
-  `activeTab === '...'` branch (see lines ~1151 for privateLabel).
-- `server/seed-demo.js` — seeds the same object so a fresh install is complete.
-
-## Steps
-1. About: add `about: { title, titleAr, intro, introAr, vision, visionAr, mission,
-   missionAr, principles: [{ title, titleAr, desc, descAr }] }` to the model, seed the
-   ten principles currently in `client/src/app/[lang]/about/page.tsx`, build
-   `AboutTab`, and make the page read it (no literals left in the page).
-2. Contact: same for `contact` page copy (form labels, hours, map caption). Contact
-   details themselves already come from `contactInfo`.
-3. Private Label: same for its intro/sections (the tab exists; check whether the page
-   still hardcodes any string).
-4. Re-capture each at 1920 + 390 in EN and AR.
-
-## Then
-Packaging, FAQ, Blog, Careers (reconstructed — must be labelled as such in the
-report), More menu entries, then the full screenshot set and an animation capture.
+## Next, in order
+1. Tester 4: `sizeLabelAr` / packaging Arabic labels on the product detail page,
+   model + seed + dashboard editor.
+2. Tester 2: seed photography. 24 products on 12 packs means every pack appears
+   twice. Either cut more packs from the reference frames (`/tmp/v1`, `/tmp/v2`,
+   `/downloads/v1_*.png`, `v2_*.png`) or trim the catalogue to the packs that exist.
+3. Contact and Private Label: bind their copy to site content the way About now is
+   (`server/models/SiteContent.js` `about` block, `AboutTab.tsx`,
+   `controllers/siteContentController.js` `about` branch, `seed-demo.js`).
+4. Reconstructed pages: Packaging, FAQ, Blog, Careers (labelled as reconstructed in
+   the report), plus the More menu entries. The tester already hit /en/faq, /en/blog,
+   /en/careers as 404s.
+5. Full screenshot set 1920 + 390, EN + AR, plus an animation capture.
 
 ## Known deviations to keep in the final report
-- Product cards: panel crops, lift+scale hover, no navy panel swap (alpha matting
-  leaves a visible rectangle).
-- Hero photograph is a 591x590 crop from the reference still, soft when full width.
+- Product cards: panel crops, lift+scale hover, no navy panel swap.
+- Hero photograph is a 591x590 crop from the reference still, soft at full width.
 - `/ar/products/<unknown-slug>` returns 200 (catalogue fetched in the browser).
+- Home Care retail tile is a weak crop; worth re-cutting from a frame.

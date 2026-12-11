@@ -18,9 +18,11 @@ export interface Product {
   features: string[];
   featuresAr: string[];
   specifications: Specifications;
+  specificationsAr?: Specifications;
   variants?: string[];
   variantsAr?: string[];
   packSizes: string[];
+  packSizesAr?: string[];
   image: string;
   images?: string[];
   isFeatured: boolean;
