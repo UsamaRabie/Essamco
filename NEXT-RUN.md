@@ -8,7 +8,12 @@ folder "Demo Videos" 1K2ILUULltSpJLaVGQZ1sjtcA19yTLGxj. Site work continues belo
 Pushed: 53cd871 (bidi), 27ea82c (sector listbox), 5968ee6 (nav labels schema + card),
 5ac2e1e (navSettings persisted + loaded by the navbar; inquiry sector stored and shown; quantity column dropped).
 
-## Open: the dashboard card audit (main's rule: a card works only if the value persists AND the public site shows it)
+## Dashboard audit: DONE (67c68a4)
+Every card saves and renders. The one broken card was stats.metrics (dashboard edits metrics[],
+the band read flat founded/years/categories) - fixed in ShowcaseStats. hero.image and
+quoteForm.nameLabel both pass. See the report to main for the full table.
+
+## Old audit notes (kept for the method)
 Proven WORKS (save + read back from the API): footerSettings.tagline, contactInfo.phone,
 socialLinks.facebook, seo.metaTitle, quoteForm.nameLabel, contactPage.title.
 Proven through the navbar end to end: navSettings.home (set "Home Page", saw it on /en, restored).
