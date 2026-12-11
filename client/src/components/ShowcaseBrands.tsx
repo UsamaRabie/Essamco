@@ -37,7 +37,7 @@ export function ShowcaseBrands({ content }: Props) {
                 <img
                   src={brand.image}
                   alt={isAr ? brand.nameAr || brand.name : brand.name}
-                  className="h-12 w-auto object-contain opacity-90 transition-all duration-500 hover:opacity-100 hover:scale-105 sm:h-16"
+                  className="h-14 w-auto max-w-[190px] object-contain opacity-95 transition-all duration-500 hover:opacity-100 hover:scale-105 sm:h-24"
                 />
               </div>
             ))}

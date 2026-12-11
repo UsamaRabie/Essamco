@@ -112,12 +112,12 @@ export function ShowcaseRetail({ content, onOpenQuote }: Props) {
               <Link
                 key={tile.slug || tile.title}
                 href={`/${language}/products${tile.slug ? `?category=${tile.slug}` : ''}`}
-                className="group relative block w-[260px] shrink-0 snap-start overflow-hidden rounded-[18px] sm:w-[290px]"
+                className="group relative block w-[calc(50%-8px)] shrink-0 snap-start overflow-hidden rounded-[18px] sm:w-[calc(25%-12px)]"
               >
                 <img
                   src={tile.image}
                   alt={isAr ? tile.titleAr || tile.title : tile.title}
-                  className="h-[190px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
+                  className="h-[150px] w-full object-cover sm:h-[210px] transition-transform duration-700 group-hover:scale-[1.07]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#101828]/70 via-[#101828]/10 to-transparent" />
                 <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">

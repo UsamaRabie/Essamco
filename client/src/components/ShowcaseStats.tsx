@@ -18,7 +18,12 @@ export function ShowcaseStats({ stats, categoryCount }: ShowcaseStatsProps) {
 
   const founded = stats?.founded || '1997';
   const years = parseInt(String(stats?.years || '25').replace(/[^0-9]/g, ''), 10) || 25;
-  const cats = categoryCount && categoryCount > 0 ? categoryCount : parseInt(String(stats?.categories || '7').replace(/[^0-9]/g, ''), 10) || 7;
+  // The categories figure is the live count from the catalogue; the seeded stat is only
+  // a fallback for the first paint, before the catalogue has loaded.
+  const cats =
+    categoryCount && categoryCount > 0
+      ? categoryCount
+      : parseInt(String(stats?.categories || '0').replace(/[^0-9]/g, ''), 10) || 0;
 
   const items = [
     { value: founded, label: isAr ? stats?.foundedLabelAr || 'سنة التأسيس' : stats?.foundedLabel || 'Founded', count: false },

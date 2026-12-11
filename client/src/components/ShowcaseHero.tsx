@@ -109,13 +109,13 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
           />
 
           <div className="relative z-10 flex h-full flex-col justify-center px-6 sm:px-12 lg:px-16">
-            <div className="max-w-[560px]">
+            <div className="max-w-[620px]">
               {active.badge || active.badgeAr ? (
                 <span className="mb-4 inline-flex rounded-full bg-white/85 px-3 py-1 text-[12px] font-semibold text-[#1f3161]">
                   {isAr ? active.badgeAr || active.badge : active.badge}
                 </span>
               ) : null}
-              <h1 className="whitespace-pre-line text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#171a1e] sm:text-[40px] lg:text-[46px]">
+              <h1 className="whitespace-pre-line text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#171a1e] sm:text-[38px] lg:text-[42px]">
                 {title}
               </h1>
               <p className="mt-4 max-w-[430px] text-[14.5px] leading-relaxed text-[#3c4653] sm:text-[15.5px]">{subtitle}</p>
