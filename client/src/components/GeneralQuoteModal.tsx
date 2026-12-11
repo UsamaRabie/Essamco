@@ -173,7 +173,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
 
               <div>
                 <label className="block text-xs font-bold text-[#3c4653] mb-1">
-                  {t('contact.name')} *
+                  {q(content?.nameLabel || t('contact.name'), content?.nameLabelAr || '')} *
                 </label>
                 <div className="relative">
                   <User className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
@@ -193,7 +193,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#3c4653] mb-1">
-                    {t('contact.email')} *
+                    {q(content?.emailLabel || t('contact.email'), content?.emailLabelAr || '')} *
                   </label>
                   <div className="relative">
                     <Mail className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
@@ -212,7 +212,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
 
                 <div>
                   <label className="block text-xs font-bold text-[#3c4653] mb-1">
-                    {t('contact.phone')} *
+                    {q(content?.phoneLabel || t('contact.phone'), content?.phoneLabelAr || '')} *
                   </label>
                   <div className="relative">
                     <Phone className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />
@@ -234,7 +234,7 @@ export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, on
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#3c4653] mb-1">
-                    {t('contact.company')}
+                    {q(content?.companyLabel || t('contact.company'), content?.companyLabelAr || '')}
                   </label>
                   <div className="relative">
                     <Building className={`w-4 h-4 text-[#9ba0a6] absolute top-1/2 -translate-y-1/2 ${direction === 'rtl' ? 'right-3' : 'left-3'}`} />

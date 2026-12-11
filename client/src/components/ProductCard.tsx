@@ -27,7 +27,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: string 
       {/* The pack fills the whole image area: the pack shots are flattened onto
           white, and any tinted box behind them shows its own edge as a pale
           rectangle inside a whiter card. */}
-      <div className="relative h-[180px] w-full overflow-hidden bg-white">
+      <div className="relative h-[180px] w-full overflow-hidden rounded-[12px] bg-[#f7f7f6]">
         <img
           src={product.image}
           alt={name}

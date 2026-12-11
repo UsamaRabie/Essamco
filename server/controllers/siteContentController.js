@@ -144,7 +144,7 @@ exports.getSiteContent = async (req, res, next) => {
             needsEnrich = true;
           }
           if (!c.images || c.images.length === 0) {
-            c.images = [c.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959212/essamco/sieio53gvgjzkve4nrle.jpg'].filter(Boolean);
+            c.images = [c.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959386/essamco/sevzgcv9avx2cnm3rrgh.jpg'].filter(Boolean);
             needsEnrich = true;
           }
         });

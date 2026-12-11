@@ -84,7 +84,7 @@ const ProductSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959212/essamco/sieio53gvgjzkve4nrle.jpg',
+      default: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796959386/essamco/sevzgcv9avx2cnm3rrgh.jpg',
     },
     images: {
       type: [String],

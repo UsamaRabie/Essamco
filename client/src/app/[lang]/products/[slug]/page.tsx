@@ -150,14 +150,14 @@ export default function ProductDetailPage() {
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
             <Reveal>
-              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[24px] bg-white p-8 ring-1 ring-[#e7e8eb]">
+              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[24px] bg-[#f7f7f6] p-10 ring-1 ring-[#e7e8eb]">
                 {/* Shown at close to its own pixel size so it stays sharp, with the
                     whole pack in frame and air around it. The source is 322x243, so
                     scaling it to fill a large panel only produced a blurred crop. */}
                 <img
                   src={product.image}
                   alt={name}
-                  className="max-h-[240px] w-auto max-w-full select-none object-contain"
+                  className="max-h-[230px] w-auto max-w-full select-none object-contain"
                 />
               </div>
             </Reveal>
