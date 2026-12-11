@@ -62,3 +62,6 @@ client/shoot-tour.mjs
 client/shoot-*.mjs
 client/check-*.mjs
 client/list-ranges.mjs
+client/audit*.mjs
+client/navar.mjs
+server/start-mongo.mjs

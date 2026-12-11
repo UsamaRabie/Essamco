@@ -17,19 +17,22 @@ export function ShowcaseStats({ stats, categoryCount, seals: sealContent }: Show
   const { language } = useLanguage();
   const isAr = language === 'ar';
 
-  const founded = stats?.founded || '1997';
-  const years = parseInt(String(stats?.years || '25').replace(/[^0-9]/g, ''), 10) || 25;
+  // The dashboard edits stats.metrics[]; the flat founded/years fields are the
+  // older shape and stay as a fallback so an unedited seed still renders.
+  const m = stats?.metrics || [];
+  const founded = m[0]?.value || stats?.founded || '1997';
+  const years = parseInt(String(m[1]?.value || stats?.years || '25').replace(/[^0-9]/g, ''), 10) || 25;
   // The categories figure is the live count from the catalogue; the seeded stat is only
   // a fallback for the first paint, before the catalogue has loaded.
   const cats =
     categoryCount && categoryCount > 0
       ? categoryCount
-      : parseInt(String(stats?.categories || '0').replace(/[^0-9]/g, ''), 10) || 0;
+      : parseInt(String(m[2]?.value || stats?.categories || '0').replace(/[^0-9]/g, ''), 10) || 0;
 
   const items = [
-    { value: founded, label: isAr ? stats?.foundedLabelAr || 'سنة التأسيس' : stats?.foundedLabel || 'Founded', count: false },
-    { value: years, prefix: '+', label: isAr ? stats?.yearsLabelAr || 'سنة خبرة' : stats?.yearsLabel || 'Years of experience', count: true },
-    { value: cats, label: isAr ? stats?.categoriesLabelAr || 'تصنيفات' : stats?.categoriesLabel || 'Categories', count: true },
+    { value: founded, label: isAr ? m[0]?.labelAr || stats?.foundedLabelAr || 'سنة التأسيس' : m[0]?.label || stats?.foundedLabel || 'Founded', count: false },
+    { value: years, prefix: '+', label: isAr ? m[1]?.labelAr || stats?.yearsLabelAr || 'سنة خبرة' : m[1]?.label || stats?.yearsLabel || 'Years of experience', count: true },
+    { value: cats, label: isAr ? m[2]?.labelAr || stats?.categoriesLabelAr || 'تصنيفات' : m[2]?.label || stats?.categoriesLabel || 'Categories', count: true },
   ];
 
   // Certification seals are uploaded from the dashboard; these are only the last-resort
