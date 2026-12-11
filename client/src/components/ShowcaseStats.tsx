@@ -32,9 +32,9 @@ export function ShowcaseStats({ stats, categoryCount }: ShowcaseStatsProps) {
   ];
 
   const seals = [
-    { src: '/images/showcase/iso_9001.png', alt: 'ISO 9001' },
-    { src: '/images/showcase/iso_14001.png', alt: 'ISO 14001' },
-    { src: '/images/showcase/iso_45001.png', alt: 'ISO 45001' },
+    { src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957485/pca4jfks6x5ev4opz3ud.png', alt: 'ISO 9001' },
+    { src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/cmjcsaxawol4li7wtdjv.png', alt: 'ISO 14001' },
+    { src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957479/rphc1uajlybkybgpc9ci.png', alt: 'ISO 45001' },
   ];
 
   return (

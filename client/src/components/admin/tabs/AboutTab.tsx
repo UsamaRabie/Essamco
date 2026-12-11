@@ -83,7 +83,7 @@ export default function AboutTab({ siteContentData, setSiteContentData }: AboutT
           label="صورة صفحة من نحن"
           value={about.image || ''}
           onChange={(v) => set({ image: v })}
-          fallback="/images/facilities/factory-tanks.jpg"
+          fallback="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957659/kmjqrpo0fewvyzomjkk8.jpg"
           hint="تُستخدم في رأس صفحة من نحن على الموقع بالعربية والإنجليزية."
         />
 

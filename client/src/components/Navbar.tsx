@@ -57,7 +57,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
         <Link href={`/${language}`} className="flex shrink-0 items-center gap-2" aria-label={isAr ? 'عصامكو' : 'Essamco'}>
           <Image
-            src="/images/logo-essamco.png"
+            src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png"
             alt={isAr ? 'شعار عصامكو' : 'Essamco logo'}
             width={140}
             height={73}

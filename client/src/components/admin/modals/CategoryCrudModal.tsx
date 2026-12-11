@@ -42,7 +42,7 @@ export default function CategoryCrudModal({
     description: '',
     descriptionAr: '',
     icon: 'Building2',
-    image: '/images/categories/housekeeping.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957441/keqysyd4bigbo9tstvbm.jpg',
     order: 1,
   });
 
@@ -61,7 +61,7 @@ export default function CategoryCrudModal({
         description: '',
         descriptionAr: '',
         icon: 'Building2',
-        image: '/images/categories/housekeeping.jpg',
+        image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957441/keqysyd4bigbo9tstvbm.jpg',
         order: 1,
       });
     }
@@ -222,7 +222,7 @@ export default function CategoryCrudModal({
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-xl bg-white border border-[#e7e8eb] overflow-hidden relative shrink-0">
                 <Image
-                  src={formData.image || '/images/categories/housekeeping.jpg'}
+                  src={formData.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957441/keqysyd4bigbo9tstvbm.jpg'}
                   alt="Category preview"
                   fill
                   className="object-cover"

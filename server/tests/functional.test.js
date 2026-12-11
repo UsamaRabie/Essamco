@@ -167,7 +167,7 @@ async function run() {
       brand: (brands.json?.data || [])[0]?.slug || 'essamco',
       description: 'Created by the functional test suite.',
       descriptionAr: 'أُنشئ بواسطة اختبار وظيفي.',
-      image: '/images/products/air-freshener.jpg',
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957445/nzkq8onzhe8l4l3fxeje.jpg',
       packSizes: ['20 Liters Jerrycan'],
     },
   });

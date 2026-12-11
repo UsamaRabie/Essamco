@@ -121,7 +121,7 @@ export default function CategoriesTab({
                       <td className="py-3.5 px-4">
                         <div className="relative w-14 h-14 rounded-xl bg-[#f4f5f6] border border-[#e7e8eb] overflow-hidden shrink-0 shadow-2xs">
                           <Image
-                            src={c.image || '/images/categories/housekeeping.jpg'}
+                            src={c.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957441/keqysyd4bigbo9tstvbm.jpg'}
                             alt={c.name}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform"

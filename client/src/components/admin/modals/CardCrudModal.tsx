@@ -221,7 +221,7 @@ export default function CardCrudModal({
             <div className="flex items-center gap-4">
               <div className="relative h-20 w-32 rounded-xl overflow-hidden bg-slate-200 shrink-0">
                 <Image
-                  src={form.image || '/images/showcase/bulk_contracts.png'}
+                  src={form.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png'}
                   alt="Card Cover"
                   fill
                   className="object-cover"

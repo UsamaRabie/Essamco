@@ -49,8 +49,8 @@ export default function InstitutionalListingPage({ params }: PageProps) {
       shortDescriptionAr: 'اتفاقيات توريد بالجملة مجدولة وموثوقة للمستشفيات، الفنادق، المصانع، والمؤسسات الكبرى.',
       description: 'Essamco provides comprehensive institutional supply contracts designed for high-consumption entities including university hospitals, luxury resort chains, public transport fleets, and industrial manufacturers.',
       descriptionAr: 'تقدم عصامكو عقود توريد مؤسسية شاملة مصممة خصيصاً للجهات ذات الاستهلاك الضخم مع استقرار كامل في الإمداد وأسعار تفضيلية.',
-      image: '/images/showcase/bulk_contracts.png',
-      images: ['/images/showcase/bulk_contracts.png', '/images/facilities/warehouse.jpg'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg'],
       badge: 'High Capacity',
       badgeAr: 'طاقة كبرى',
       features: [
@@ -74,8 +74,8 @@ export default function InstitutionalListingPage({ params }: PageProps) {
       shortDescriptionAr: 'أحجام وعبوات متعددة تبدأ من عبوات 1 لتر وحتى جراكن 20 لتر، براميل 200 لتر، وخزانات IBC سعة 1000 لتر.',
       description: 'Every facility has unique dispensing and storage requirements. Essamco delivers full packaging customization options tailored to automated dilution stations and commercial kitchens.',
       descriptionAr: 'تختلف متطلبات التخزين والاستخدام من منشأة لأخرى. لذلك توفر عصامكو خيارات تعبئة مرنة متوافقة مع محطات التخفيف والورش والمطابخ.',
-      image: '/images/showcase/custom_packaging.png',
-      images: ['/images/showcase/custom_packaging.png', '/images/facilities/factory-tanks.jpg'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/uupsioyfjfpyh44s0pyv.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/uupsioyfjfpyh44s0pyv.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg'],
       badge: 'Flexible Sizes',
       badgeAr: 'أحجام مرنة',
       features: [
@@ -99,8 +99,8 @@ export default function InstitutionalListingPage({ params }: PageProps) {
       shortDescriptionAr: 'ملفات فنية كاملة، اعتمادات وزارة الصحة، وصحائف بيانات سلامة المواد المتوافقة مع النظام العالمي المتوافق (GHS).',
       description: 'Institutional compliance requires rigorous documentation. Essamco equips all corporate clients with accredited Material Safety Data Sheets (MSDS), certificates of analysis (CoA), and ISO standards.',
       descriptionAr: 'تتطلب معايير الجودة والرقابة المؤسسية توثيقاً صارماً. توفر عصامكو ملفات بيانات سلامة المواد (MSDS) المعتمدة وشهادات التحليل والآيزو.',
-      image: '/images/showcase/safety_sheets.png',
-      images: ['/images/showcase/safety_sheets.png', '/images/facilities/lab-beakers.jpg'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957493/c9tuckljxzssxsdn67a1.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957493/c9tuckljxzssxsdn67a1.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/keudbayj1iv1ldvagri4.jpg'],
       badge: 'Certified',
       badgeAr: 'معتمد رسمياً',
       features: [

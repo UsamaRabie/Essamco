@@ -52,8 +52,8 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
       shortDescriptionAr: 'هندسة كيميائية متقدمة، مطابقة العطور، ضبط درجات اللزوجة وتركيز المواد الفعالة بدقة.',
       description: 'Our in-house laboratory chemists work with your brand to formulate bespoke chemical cleaning, detailing, and disinfection products that outperform market benchmarks.',
       descriptionAr: 'يعمل فريق الكيميائيين في مختبرات عصامكو المتطورة لتطوير تركيبات كيميائية ومنظفات فريدة تفوق المنتجات المنافسة بأعلى جودة.',
-      image: '/images/showcase/custom_formulation.png',
-      images: ['/images/showcase/custom_formulation.png', '/images/facilities/lab-beakers.jpg'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/ik7bffraodgy8yqreert.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/ik7bffraodgy8yqreert.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/keudbayj1iv1ldvagri4.jpg'],
       badge: 'R&D Lab',
       badgeAr: 'مختبر أبحاث',
       features: [
@@ -77,8 +77,8 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
       shortDescriptionAr: 'تصنيع شامل من الألف إلى الياء: تصميم القوالب، طباعة الملصقات، وتعبئة وتغليف آلي.',
       description: 'Bring your product vision to life with Essamco contract manufacturing infrastructure. We handle raw material sourcing, automated blending in pharmaceutical-grade reactors, precision bottling, and packaging.',
       descriptionAr: 'حول فكرة منتجك إلى واقع ملموس مع البنية الصناعية الضخمة لعصامكو ومفاعلات الستانلس ستيل الآلية وخطوط التعبئة فائقة السرعة.',
-      image: '/images/showcase/branding_manufacturing.png',
-      images: ['/images/showcase/branding_manufacturing.png', '/images/facilities/factory-tanks.jpg'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957470/jyzr1wxirq1csbajv0ec.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957470/jyzr1wxirq1csbajv0ec.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg'],
       badge: 'Turnkey OEM',
       badgeAr: 'تصنيع متكامل',
       features: [
@@ -102,8 +102,8 @@ export default function PrivateLabelListingPage({ params }: PageProps) {
       shortDescriptionAr: 'دفعات إنتاج مرنة تمكن العلامات الجديدة من الانطلاق وتتيح للشركات القائمة التوسع بسلاسة.',
       description: 'We believe in fostering entrepreneurship and agile brand development with tiered minimum order quantities (MOQs) allowing startup brands to test market demand and scale seamlessly.',
       descriptionAr: 'نؤمن بدعم رواد الأعمال وتوسيع العلامات التجارية الطموحة. نوفر كميات دنيا مرنة للطلبيات (MOQs) تتيح للعلامات الجديدة اختبار السوق والتوسع.',
-      image: '/images/showcase/min_order_quantities.png',
-      images: ['/images/showcase/min_order_quantities.png', '/images/facilities/warehouse.jpg'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957492/e4bymxxpb7xdjfk7f420.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957492/e4bymxxpb7xdjfk7f420.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg'],
       badge: 'Agile Scale',
       badgeAr: 'مرونة كاملة',
       features: [

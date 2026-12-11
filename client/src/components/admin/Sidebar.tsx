@@ -36,7 +36,7 @@ export default function Sidebar({
           <Link href="/ar" className="flex items-center gap-3 group" title="الانتقال للموقع الرئيسي">
             <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md">
               <Image
-                src="/images/brands/logo-essamco.png"
+                src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957439/gv1hiymzabdprz7akdpb.png"
                 alt="ESSAMCO"
                 width={36}
                 height={36}

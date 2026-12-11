@@ -79,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: 'عصامكو مصر | ESSAMCO',
       images: [
         {
-          url: '/images/logo-essamco.png',
+          url: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png',
           width: 699,
           height: 363,
           alt: 'عصامكو للحلول الكيميائية والمنظفات الصناعية',
@@ -93,7 +93,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/logo-essamco.png'],
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png'],
     },
     robots: {
       index: true,
@@ -107,8 +107,8 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     icons: {
-      icon: '/images/logo-essamco.png',
-      apple: '/images/logo-essamco.png',
+      icon: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png',
+      apple: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png',
     },
     other: {
       'contact:phone_number': contact.phone,

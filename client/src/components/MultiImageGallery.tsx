@@ -10,7 +10,7 @@ interface MultiImageGalleryProps {
 }
 
 export const MultiImageGallery: React.FC<MultiImageGalleryProps> = ({ images, alt }) => {
-  const safeImages = images && images.length > 0 ? images : ['/images/ref/hero/plant.jpg'];
+  const safeImages = images && images.length > 0 ? images : ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg'];
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 

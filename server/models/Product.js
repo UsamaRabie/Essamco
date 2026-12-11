@@ -76,7 +76,7 @@ const ProductSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: '/images/products/product-placeholder.png',
+      default: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957462/sk63un8mcwng2scsnjtj.png',
     },
     images: {
       type: [String],

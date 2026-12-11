@@ -21,7 +21,7 @@ export function ShowcaseWhyUs({ content, onOpenQuote }: Props) {
         <Reveal>
           <div className="overflow-hidden rounded-[24px]">
             <img
-              src={content?.image || '/images/ref/institutional/safety-docs.jpg'}
+              src={content?.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957458/jwinkxnkbd1qqwna75pd.jpg'}
               alt=""
               className="h-[320px] w-full object-cover sm:h-[420px]"
             />

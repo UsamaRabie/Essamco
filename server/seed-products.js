@@ -7,18 +7,18 @@
  * someone else's bottle, or a placeholder bottle, is worse than a shorter grid.
  */
 const PACK = {
-  p1: '/images/ref/products/p1.png',
-  p2: '/images/ref/products/p2.png',
-  p3: '/images/ref/products/p3.png',
-  p4: '/images/ref/products/p4.png',
-  p5: '/images/ref/products/p5.png',
-  p6: '/images/ref/products/p6.png',
-  p7: '/images/ref/products/p7.png',
-  p8: '/images/ref/products/p8.png',
-  p9: '/images/ref/products/p9.png',
-  p10: '/images/ref/products/p10.png',
-  p11: '/images/ref/products/p11.png',
-  handwash: '/images/ref/products/handwash.png',
+  p1: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957462/sk63un8mcwng2scsnjtj.png',
+  p2: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957464/eplqbpbaxeqhfwsdar3l.png',
+  p3: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957465/qyxxgrk4zoujpram7shz.png',
+  p4: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957465/fo4solwrucp4rhgg9fsv.png',
+  p5: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957466/qfvx3ligo38pqfmtebzo.png',
+  p6: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957467/edmvoqqh269rx6shtwgp.png',
+  p7: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957467/mrw1faitorfomk1zw65x.png',
+  p8: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957468/wxyzrsiom8os1swngfxw.png',
+  p9: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957469/mhfg4xcyhdm1tkdweom7.png',
+  p10: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957463/venqvmgdgdsouc8itekm.png',
+  p11: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957463/tym8p5lahoiysuwkz43t.png',
+  handwash: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957461/lsj6wfilajhyyv41iiwx.png',
 };
 
 const base = {

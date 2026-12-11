@@ -11,10 +11,10 @@ interface Props {
 }
 
 const FALLBACK: BrandItem[] = [
-  { name: 'Brillant', nameAr: 'بريليانت', image: '/images/ref/brands/brillant.jpg' },
-  { name: 'SaVon', nameAr: 'سافون', image: '/images/ref/brands/savon.jpg' },
-  { name: 'Whiff', nameAr: 'ويف', image: '/images/ref/brands/whiff.jpg' },
-  { name: 'Power 3', nameAr: 'باور ٣', image: '/images/ref/brands/power3.jpg' },
+  { name: 'Brillant', nameAr: 'بريليانت', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/rymthyi4ab7webrgrc4s.jpg' },
+  { name: 'SaVon', nameAr: 'سافون', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/crucn98tkl1dhl1lkgp0.jpg' },
+  { name: 'Whiff', nameAr: 'ويف', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/eevypzrq8wok3rnenfj4.jpg' },
+  { name: 'Power 3', nameAr: 'باور ٣', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/im76pledzvvctx93d5xi.jpg' },
 ];
 
 export function ShowcaseBrands({ content }: Props) {

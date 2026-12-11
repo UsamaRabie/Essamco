@@ -27,7 +27,7 @@ exports.getSiteContent = async (req, res, next) => {
             titleAr: content.hero?.titleAr || 'جودة يمكنك توثيقها.\nإمداد يمكنك الاعتماد عليه.',
             subtitle: content.hero?.subtitle || 'Industrial detergents and disinfectants, engineered to ISO standards — from formulation to production line.',
             subtitleAr: content.hero?.subtitleAr || 'المنظفات والمطهرات الصناعية، مصممة وفقاً لمعايير الآيزو - من التركيبة إلى خط الإنتاج.',
-            image: content.hero?.image || '/images/ref/hero/plant.jpg',
+            image: content.hero?.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg',
             primaryBtnText: content.hero?.primaryBtnText || 'Explore Our Products',
             primaryBtnTextAr: content.hero?.primaryBtnTextAr || 'استكشف منتجاتنا',
             primaryBtnLink: 'products',
@@ -43,7 +43,7 @@ exports.getSiteContent = async (req, res, next) => {
             titleAr: 'تطهير طبي معتمد.\nأعلى درجات الأمان الحيوي.',
             subtitle: 'Certified quaternary and hospital disinfectants trusted by top healthcare facilities and institutions across Egypt.',
             subtitleAr: 'مطهرات كواترناري ومحاليل تعقيم طبية معتمدة تثق بها كبرى المستشفيات والمنشآت الصحية في مصر.',
-            image: '/images/categories/hospital.jpg',
+            image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957440/bd1olyv7nfnd3j0ahfhm.jpg',
             primaryBtnText: 'Institutional Solutions',
             primaryBtnTextAr: 'الحلول المؤسسية',
             primaryBtnLink: 'institutional',
@@ -59,7 +59,7 @@ exports.getSiteContent = async (req, res, next) => {
             titleAr: 'قوة كيميائية فائقة للصناعات الشاقة.\nأداء بلا مساومة.',
             subtitle: 'Specialized engine degreasers, high-foam snow car shampoos, and industrial scale removers for heavy operations.',
             subtitleAr: 'مزيلات شحوم المحركات، شامبوهات رغوية فائقة للسيارات، ومذيبات ترسبات صناعية للمصانع والورش الكبرى.',
-            image: '/images/categories/car-care.jpg',
+            image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957439/ohkhyvkjmrehlqcazk3w.jpg',
             primaryBtnText: 'Explore Heavy Formulations',
             primaryBtnTextAr: 'استكشف المنظفات الشاقة',
             primaryBtnLink: 'products',
@@ -75,7 +75,7 @@ exports.getSiteContent = async (req, res, next) => {
             titleAr: 'علامتك التجارية بقوة\nالهندسة الكيميائية من عصامكو.',
             subtitle: 'Turnkey private-label manufacturing, custom formulation, ISO-certified bottling, and regulatory licensing support.',
             subtitleAr: 'تصنيع شامل لحساب الغير، تركيبات كيميائية مخصصة، تعبئة بمعايير الآيزو ودعم كامل للتراخيص والمطابقة.',
-            image: '/images/showcase/branding_manufacturing.png',
+            image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957470/jyzr1wxirq1csbajv0ec.png',
             primaryBtnText: 'Private Label Services',
             primaryBtnTextAr: 'خدمات التصنيع للغير',
             primaryBtnLink: 'private-label',
@@ -96,7 +96,7 @@ exports.getSiteContent = async (req, res, next) => {
             needsEnrich = true;
           }
           if (!c.images || c.images.length === 0) {
-            c.images = [c.image, '/images/facilities/warehouse.jpg', '/images/facilities/factory-tanks.jpg'].filter(Boolean);
+            c.images = [c.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957472/fkvnl0jc01bggsrqn1f0.jpg'].filter(Boolean);
             needsEnrich = true;
           }
           if (!c.description) {
@@ -120,7 +120,7 @@ exports.getSiteContent = async (req, res, next) => {
             needsEnrich = true;
           }
           if (!c.images || c.images.length === 0) {
-            c.images = [c.image, '/images/facilities/lab-beakers.jpg', '/images/facilities/factory-tanks.jpg'].filter(Boolean);
+            c.images = [c.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957493/c9tuckljxzssxsdn67a1.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957472/fkvnl0jc01bggsrqn1f0.jpg'].filter(Boolean);
             needsEnrich = true;
           }
           if (!c.description) {
@@ -144,7 +144,7 @@ exports.getSiteContent = async (req, res, next) => {
             needsEnrich = true;
           }
           if (!c.images || c.images.length === 0) {
-            c.images = [c.image, '/images/products/laundry-detergent.jpg'].filter(Boolean);
+            c.images = [c.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957462/sk63un8mcwng2scsnjtj.png'].filter(Boolean);
             needsEnrich = true;
           }
         });

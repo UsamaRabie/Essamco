@@ -55,7 +55,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
         <div className="text-center space-y-2">
           <div className="w-16 h-16 rounded-2xl bg-white p-2.5 mx-auto flex items-center justify-center shadow-md">
             <Image
-              src="/images/brands/logo-essamco.png"
+              src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957439/gv1hiymzabdprz7akdpb.png"
               alt="شعار عصامكو"
               width={48}
               height={48}

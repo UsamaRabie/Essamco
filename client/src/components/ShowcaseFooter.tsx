@@ -91,7 +91,7 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
             <div className="md:col-span-5 text-start">
               <div className="relative w-[168px] h-[64px]">
                 <Image
-                  src="/images/logo-essamco.png"
+                  src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png"
                   alt="ESSAMCO International Chemicals Co."
                   fill
                   className="object-contain object-left rtl:object-right"

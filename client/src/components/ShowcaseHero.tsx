@@ -90,7 +90,7 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
           {items.map((item, i) => (
             <img
               key={item.id || item.image || i}
-              src={item.image || '/images/ref/hero/plant.jpg'}
+              src={item.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg'}
               alt=""
               aria-hidden={i !== index}
               className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[900ms]"
@@ -103,8 +103,8 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
             className="absolute inset-0"
             style={{
               background: isAr
-                ? 'linear-gradient(270deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.9) 36%, rgba(250,250,248,0.15) 66%, rgba(250,250,248,0) 82%)'
-                : 'linear-gradient(90deg, rgba(250,250,248,0.97) 0%, rgba(250,250,248,0.9) 36%, rgba(250,250,248,0.15) 66%, rgba(250,250,248,0) 82%)',
+                ? 'linear-gradient(270deg, rgba(250,250,248,0.93) 0%, rgba(250,250,248,0.82) 40%, rgba(250,250,248,0.12) 72%, rgba(250,250,248,0) 88%)'
+                : 'linear-gradient(90deg, rgba(250,250,248,0.93) 0%, rgba(250,250,248,0.82) 40%, rgba(250,250,248,0.12) 72%, rgba(250,250,248,0) 88%)',
             }}
           />
 

@@ -207,7 +207,7 @@ export default function SiteContentTab({
               <span className="text-xs font-bold text-[#3c4653] block">صورة كيميائي المختبر</span>
               <div className="relative h-64 w-full rounded-2xl overflow-hidden bg-[#f4f5f6] border border-[#e7e8eb]">
                 <Image
-                  src={siteContentData.whyChooseUs.image || '/images/showcase/why_us_scientist_hd.png'}
+                  src={siteContentData.whyChooseUs.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957494/dsda5qdcschbu2ng8bcr.png'}
                   alt="Why Choose Us Preview"
                   fill
                   className="object-cover object-center"
@@ -373,7 +373,7 @@ export default function SiteContentTab({
 
               <div className="relative h-20 w-full rounded-xl bg-white border border-[#e7e8eb] flex items-center justify-center p-2">
                 <Image
-                  src={brand.logo || brand.image || '/images/ref/brands/brillant.jpg'}
+                  src={brand.logo || brand.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/rymthyi4ab7webrgrc4s.jpg'}
                   alt={brand.name}
                   width={120}
                   height={40}

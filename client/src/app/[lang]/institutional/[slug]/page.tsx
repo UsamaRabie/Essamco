@@ -36,11 +36,11 @@ const defaultInstitutionalDetails: Record<string, ShowcaseCard> = {
     shortDescriptionAr: 'اتفاقيات توريد بالجملة مجدولة وموثوقة للمستشفيات، الفنادق، المصانع، والمؤسسات الكبرى.',
     description: `Essamco provides comprehensive institutional supply contracts designed for high-consumption entities including university hospitals, luxury resort chains, public transport fleets, and industrial manufacturers. We ensure guaranteed supply stability, dedicated account managers, priority batch manufacturing, and customized payment terms with tiered volume discounts. Every batch is rigorously tested in our analytical laboratories, and delivery is managed via certified chemical distribution logistics.`,
     descriptionAr: `تقدم عصامكو عقود توريد مؤسسية شاملة ومصممة خصيصاً لتلبية متطلبات الجهات ذات الاستهلاك الضخم مثل المستشفيات الجامعية، سلاسل الفنادق والمنتجعات، أساطيل النقل، والمجمعات الصناعية. نضمن استقرار الإمداد على مدار العام، وتعيين مدير حساب فني متخصص، وأولوية في خطوط الإنتاج وجداول تسليم مرنة بأسعار تنافسية مخفضة. يتم فحص كل تشغيلة مخبرياً بدقة وتسليمها بأسطول شحن كيميائي مجهز ومطابق لمعايير السلامة.`,
-    image: '/images/showcase/bulk_contracts.png',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
     images: [
-      '/images/showcase/bulk_contracts.png',
-      '/images/facilities/warehouse.jpg',
-      '/images/facilities/factory-tanks.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg',
     ],
     features: [
       'Scheduled monthly and quarterly deliveries ensuring zero operational downtime',
@@ -67,11 +67,11 @@ const defaultInstitutionalDetails: Record<string, ShowcaseCard> = {
     shortDescriptionAr: 'أحجام وعبوات متعددة تبدأ من عبوات 1 لتر وحتى جراكن 20 لتر، براميل 200 لتر، وخزانات IBC سعة 1000 لتر.',
     description: `Every facility has unique dispensing and storage requirements. Essamco delivers full packaging customization options tailored to automated dilution stations, industrial workshops, and commercial kitchens. All containers comply with international hazardous materials transport regulations (UN Certified) and feature ergonomic handles, tamper-evident vented caps, and durable high-density polyethylene (HDPE) construction resistant to aggressive surfactants and oxidizers.`,
     descriptionAr: `تختلف متطلبات التخزين والاستخدام من منشأة لأخرى. لذلك توفر عصامكو خيارات تعبئة مرنة متوافقة مع محطات التخفيف الآلية، الورش الصناعية، والمطابخ التجارية. جميع العبوات مصنعة من بولي إيثيلين عالي الكثافة (HDPE) فائق المقاومة للمركبات الكيميائية، ومزودة بأغطية أمان بصمام تنفيس ومقابض مريحة مطابقة للمواصفات الدولية لنقل وتخزين المواد الكيميائية بأمان تام.`,
-    image: '/images/showcase/custom_packaging.png',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/uupsioyfjfpyh44s0pyv.png',
     images: [
-      '/images/showcase/custom_packaging.png',
-      '/images/facilities/factory-tanks.jpg',
-      '/images/facilities/warehouse.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957473/uupsioyfjfpyh44s0pyv.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg',
     ],
     features: [
       'Heavy-duty HDPE containers resistant to chemical degradation and drop impact',
@@ -98,11 +98,11 @@ const defaultInstitutionalDetails: Record<string, ShowcaseCard> = {
     shortDescriptionAr: 'ملفات فنية كاملة، اعتمادات وزارة الصحة، وصحائف بيانات سلامة المواد المتوافقة مع النظام العالمي المتوافق (GHS).',
     description: `Institutional compliance requires rigorous documentation and full transparency. Essamco equips all corporate partners with accredited Material Safety Data Sheets (MSDS), certificates of analysis (CoA) for each production lot, official Egyptian Ministry of Health registrations, and comprehensive ISO audit trails. We help hospitals, food processing facilities, and multinational operations breeze through JCI, HACCP, and environmental audits with complete chemical traceability.`,
     descriptionAr: `تتطلب معايير الجودة والرقابة المؤسسية توثيقاً صارماً وشفافية كاملة. توفر عصامكو لكافة عملائها ملفات بيانات سلامة المواد (MSDS) المعتمدة، وشهادات التحليل المخبري (CoA) لكل تشغيلة، واعتمادات وزارة الصحة المصرية، وشهادات الآيزو (ISO 9001:2015, ISO 14001:2015, ISO 45001:2018). نساعد المستشفيات والمصانع على اجتياز تفتيشات الجودة والاعتماد الدولي (مثل JCI وHACCP) بكل سهولة وموثوقية.`,
-    image: '/images/showcase/safety_sheets.png',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957493/c9tuckljxzssxsdn67a1.png',
     images: [
-      '/images/showcase/safety_sheets.png',
-      '/images/facilities/lab-beakers.jpg',
-      '/images/facilities/lab-scientist.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957493/c9tuckljxzssxsdn67a1.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/keudbayj1iv1ldvagri4.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/izhzfthc6ygomkuxtxou.jpg',
     ],
     features: [
       'Standard 16-section GHS Material Safety Data Sheets available in English and Arabic',
@@ -155,8 +155,8 @@ export default function InstitutionalDetailPage({ params }: PageProps) {
     titleAr: 'حلول مؤسسية متقدمة',
     description: 'Custom institutional cleaning and chemical supply solution.',
     descriptionAr: 'حلول كيميائية ومنظفات صناعية متطورة تلبي احتياجات المنشآت الكبرى.',
-    image: '/images/showcase/bulk_contracts.png',
-    images: ['/images/showcase/bulk_contracts.png', '/images/facilities/warehouse.jpg'],
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
+    images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg'],
     badge: 'Institutional',
     badgeAr: 'مؤسسي',
     features: ['Custom institutional supply', 'ISO certified standards', 'Batch testing certificates'],
@@ -172,7 +172,7 @@ export default function InstitutionalDetailPage({ params }: PageProps) {
   const galleryImages =
     solution.images && solution.images.length > 0
       ? solution.images
-      : [solution.image, '/images/facilities/warehouse.jpg', '/images/facilities/factory-tanks.jpg'];
+      : [solution.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg'];
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">

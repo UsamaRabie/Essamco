@@ -165,7 +165,7 @@ export default function ProductsTab({
                       <td className="py-3.5 px-4">
                         <div className="relative w-14 h-14 rounded-xl bg-[#f4f5f6] border border-[#e7e8eb] overflow-hidden shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                           <Image
-                            src={p.image || '/images/products/disinfectant-jerrycan.jpg'}
+                            src={p.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957447/u05vo5iuumy6uxqdaorv.jpg'}
                             alt={p.name}
                             fill
                             className="object-contain p-1"

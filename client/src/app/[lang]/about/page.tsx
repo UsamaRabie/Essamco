@@ -14,9 +14,9 @@ interface PageProps {
 }
 
 const isoBadges = [
-  { name: 'ISO 9001', src: '/images/showcase/iso_9001.svg' },
-  { name: 'ISO 14001:2015', src: '/images/showcase/iso_14001.svg' },
-  { name: 'ISO 45001:2018', src: '/images/showcase/iso_45001.svg' },
+  { name: 'ISO 9001', src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957486/xxzlgsq0zwdnjz80wcg6.svg' },
+  { name: 'ISO 14001:2015', src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957474/nriaeznnijgzpsts3etj.svg' },
+  { name: 'ISO 45001:2018', src: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957480/idylpupxyrispamggox0.svg' },
 ];
 
 export default function LocalizedAbout({ params }: PageProps) {
@@ -56,7 +56,7 @@ export default function LocalizedAbout({ params }: PageProps) {
                 {/* A plain img, so a URL the admin pasted or uploaded from the
                     dashboard renders whatever host it lives on. */}
                 <img
-                  src={about?.image || '/images/facilities/factory-tanks.jpg'}
+                  src={about?.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957659/kmjqrpo0fewvyzomjkk8.jpg'}
                   alt={t(about?.title, about?.titleAr)}
                   className="h-full w-full object-cover object-center"
                 />

@@ -34,11 +34,11 @@ const defaultPrivateLabelDetails: Record<string, ShowcaseCard> = {
     shortDescriptionAr: 'هندسة كيميائية متقدمة، مطابقة العطور، ضبط درجات اللزوجة وتركيز المواد الفعالة بدقة.',
     description: `Our in-house analytical testing laboratory and chemical formulation engineers work hand-in-hand with your brand to create custom detergency, automotive, and biocidal chemical formulations that outperform competing consumer benchmarks. Whether you are aiming for an ultra-concentrated commercial laundry liquid, a pH-neutral high-lubricity car detailing snow foam, or a hospital-grade quaternary biocide, our chemists customize active ingredient percentages, color shades, foam profiles, and European fragrance notes to your exact target specifications.`,
     descriptionAr: `يعمل فريق الكيميائيين ومهندسو البحث والتطوير في مختبرات عصامكو جنباً إلى جنب مع علامتك التجارية لتطوير تركيبات ومنظفات مبتكرة تتفوق على المنتجات المنافسة في السوق. سواء كنت تستهدف إنتاج سوائل غسيل ملابس فائقة التركيز، أو شامبو سيارات رغوي متعادل الحموضة بتقنية النانو، أو مطهرات طبية معتمدة، نقوم بضبط نسب المادة الفعالة، واللون، ودرجة اللزوجة، والرائحة العطرية الأوروبية بدقة لتطابق رؤيتك وسعر التكلفة المستهدف لمنتجك.`,
-    image: '/images/showcase/custom_formulation.png',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/ik7bffraodgy8yqreert.png',
     images: [
-      '/images/showcase/custom_formulation.png',
-      '/images/facilities/lab-beakers.jpg',
-      '/images/facilities/lab-scientist.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/ik7bffraodgy8yqreert.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/keudbayj1iv1ldvagri4.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/izhzfthc6ygomkuxtxou.jpg',
     ],
     features: [
       'Dedicated laboratory bench formulation and spectrophotometric validation',
@@ -65,11 +65,11 @@ const defaultPrivateLabelDetails: Record<string, ShowcaseCard> = {
     shortDescriptionAr: 'تصنيع شامل من الألف إلى الياء: تصميم القوالب، طباعة الملصقات، وتعبئة وتغليف آلي.',
     description: `Transform your chemical brand concept into production reality through Essamco turnkey OEM contract manufacturing infrastructure. We take care of raw material supply chains, automated blending inside high-capacity 316 stainless-steel reactors, high-speed rotary and inline bottling, induction heat-foil cap sealing, automated front/back labeling, inkjet lot code and expiry printing, and automated shrink-wrap carton packaging under your brand visual identity.`,
     descriptionAr: `حول فكرة علامتك التجارية إلى واقع إنتاجي ملموس عبر البنية التحتية المتطورة لمصانع عصامكو. نتولى شراء واستيراد أنقى المواد الخام، والخلط الآلي في مفاعلات ستانلس ستيل 316 عملاقة، والتعبئة السريعة، واللحام الحثي للأغطية، والتوسيم الأوتوماتيكي بالملصقات، وطباعة أرقام التشغيلات وتواريخ الصلاحية، والتغليف الكرتوني الآلي بالكامل تحت هويتك التجارية.`,
-    image: '/images/showcase/branding_manufacturing.png',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957470/jyzr1wxirq1csbajv0ec.png',
     images: [
-      '/images/showcase/branding_manufacturing.png',
-      '/images/facilities/factory-tanks.jpg',
-      '/images/facilities/warehouse.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957470/jyzr1wxirq1csbajv0ec.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg',
     ],
     features: [
       'High-speed automated bottling and labeling lines handling multiple bottle shapes',
@@ -96,11 +96,11 @@ const defaultPrivateLabelDetails: Record<string, ShowcaseCard> = {
     shortDescriptionAr: 'دفعات إنتاج مرنة تمكن العلامات الجديدة من الانطلاق وتتيح للشركات القائمة التوسع بسلاسة.',
     description: `We believe in empowering emerging entrepreneurs and expanding brands without imposing prohibitive barrier-to-entry costs. Unlike traditional mega-plants that demand astronomical first-batch order quantities, Essamco offers scalable tiered Minimum Order Quantities (MOQs). This enables startup brands, e-commerce retailers, and detailing franchises to test market response, refine packaging, validate pricing, and scale up batch sizes smoothly as distribution channels grow.`,
     descriptionAr: `نؤمن بتمكين رواد الأعمال وأصحاب المشاريع والعلامات التجارية الطموحة دون فرض اشتراطات تعجيزية. على عكس المصانع الكبرى التي تطلب كميات تشغيل ضخمة، توفر عصامكو كميات دنيا مرنة للطلبيات (MOQs) تمكن العلامات الناشئة ومتاجر التجارة الإلكترونية ومراكز العناية بالسيارات من اختبار السوق، وتطوير المنتجات، ثم زيادة الإنتاج تدريجياً مع اتساع رقعة التوزيع.`,
-    image: '/images/showcase/min_order_quantities.png',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957492/e4bymxxpb7xdjfk7f420.png',
     images: [
-      '/images/showcase/min_order_quantities.png',
-      '/images/facilities/warehouse.jpg',
-      '/images/showcase/bulk_contracts.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957492/e4bymxxpb7xdjfk7f420.png',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/jdkdwisumcxdyvr3hsuo.jpg',
+      'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
     ],
     features: [
       'Accessible entry-tier production batch sizes designed for product launches',
@@ -153,8 +153,8 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
     titleAr: 'خدمة تصنيع مخصصة للغير',
     description: 'Custom contract manufacturing and private label chemical formulation service.',
     descriptionAr: 'خدمات تصنيع كيميائي وتعبئة وتغليف مخصصة لحساب الغير بأعلى المعايير.',
-    image: '/images/showcase/custom_formulation.png',
-    images: ['/images/showcase/custom_formulation.png', '/images/facilities/lab-beakers.jpg'],
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/ik7bffraodgy8yqreert.png',
+    images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/ik7bffraodgy8yqreert.png', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/keudbayj1iv1ldvagri4.jpg'],
     badge: 'OEM Service',
     badgeAr: 'خدمة OEM',
     features: ['Custom chemical formulation', 'Automated bottling lines', 'Strict quality control'],
@@ -169,7 +169,7 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
   const galleryImages =
     service.images && service.images.length > 0
       ? service.images
-      : [service.image, '/images/facilities/lab-beakers.jpg', '/images/facilities/factory-tanks.jpg'];
+      : [service.image, 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957443/keudbayj1iv1ldvagri4.jpg', 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957442/jwi0jo0vooxoxgxs6brl.jpg'];
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#171a1e] selection:bg-[#1f3161] selection:text-white">

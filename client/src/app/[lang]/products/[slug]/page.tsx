@@ -13,16 +13,16 @@ import { fetchProductBySlug, fetchProducts, fetchCategories, fetchSiteContent } 
 import { Category, Product, SiteContent } from '../../../../types';
 
 const BRAND_LOGOS: Record<string, string> = {
-  brilliant: '/images/ref/brands/brillant.jpg',
-  brillant: '/images/ref/brands/brillant.jpg',
-  savon: '/images/ref/brands/savon.jpg',
-  savon_sa: '/images/ref/brands/savon.jpg',
-  whiff: '/images/ref/brands/whiff.jpg',
-  power: '/images/ref/brands/power3.jpg',
-  essamco: '/images/logo-essamco.png',
-  'power 3': '/images/ref/brands/power3.jpg',
-  power3: '/images/ref/brands/power3.jpg',
-  'power-3': '/images/ref/brands/power3.jpg',
+  brilliant: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/rymthyi4ab7webrgrc4s.jpg',
+  brillant: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/rymthyi4ab7webrgrc4s.jpg',
+  savon: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/crucn98tkl1dhl1lkgp0.jpg',
+  savon_sa: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/crucn98tkl1dhl1lkgp0.jpg',
+  whiff: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/eevypzrq8wok3rnenfj4.jpg',
+  power: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/im76pledzvvctx93d5xi.jpg',
+  essamco: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957444/npnsojojbdx9vfkkuchg.png',
+  'power 3': 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/im76pledzvvctx93d5xi.jpg',
+  power3: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/im76pledzvvctx93d5xi.jpg',
+  'power-3': 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/im76pledzvvctx93d5xi.jpg',
 };
 
 export default function ProductDetailPage() {

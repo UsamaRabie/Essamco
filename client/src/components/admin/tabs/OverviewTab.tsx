@@ -65,7 +65,7 @@ export default function OverviewTab({
           </div>
         </div>
         <div className="absolute left-6 bottom-0 opacity-10 hidden md:block">
-          <Image src="/images/brands/logo-essamco.png" alt="Essamco" width={220} height={220} />
+          <Image src="https://res.cloudinary.com/tyxw5abu/image/upload/v1796957439/gv1hiymzabdprz7akdpb.png" alt="Essamco" width={220} height={220} />
         </div>
       </div>
 

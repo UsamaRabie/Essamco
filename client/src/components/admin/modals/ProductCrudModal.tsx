@@ -58,7 +58,7 @@ export default function ProductCrudModal({
       fragrance: 'منعش',
       density: '1.02 جم/سم³',
     },
-    image: '/images/products/disinfectant-jerrycan.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957447/u05vo5iuumy6uxqdaorv.jpg',
     images: [],
     isFeatured: false,
     inStock: true,
@@ -106,7 +106,7 @@ export default function ProductCrudModal({
           density: '1.02 g/cm³',
         },
         packSizes: ['4 Liters Canister', '20 Liters Jerrycan'],
-        image: '/images/products/disinfectant-jerrycan.jpg',
+        image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957447/u05vo5iuumy6uxqdaorv.jpg',
         images: [],
         isFeatured: false,
         inStock: true,
@@ -694,7 +694,7 @@ export default function ProductCrudModal({
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                   <div className="w-24 h-24 rounded-xl bg-white border border-[#e7e8eb] overflow-hidden relative shrink-0 shadow-sm">
                     <Image
-                      src={formData.image || '/images/products/disinfectant-jerrycan.jpg'}
+                      src={formData.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957447/u05vo5iuumy6uxqdaorv.jpg'}
                       alt="Product preview"
                       fill
                       className="object-contain p-1"

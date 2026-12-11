@@ -111,7 +111,7 @@ export default function ProductsPage() {
                     className="group relative block min-w-0 overflow-hidden rounded-[18px] bg-[#eef3f2]"
                   >
                     <img
-                      src={cat.image || '/images/ref/categories/home-care.jpg'}
+                      src={cat.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957454/xvwtijrmhhtlgbgo62nl.jpg'}
                       alt={isAr ? cat.nameAr || cat.name : cat.name}
                       className="h-[170px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

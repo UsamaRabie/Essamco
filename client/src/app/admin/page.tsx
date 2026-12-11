@@ -175,7 +175,7 @@ export default function AdminPage() {
     subtitleAr: '',
     badge: '',
     badgeAr: '',
-    image: '/images/ref/hero/plant.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg',
     primaryBtnText: 'Explore Our Products',
     primaryBtnTextAr: 'استكشف منتجاتنا',
     primaryBtnLink: 'products',
@@ -502,7 +502,7 @@ export default function AdminPage() {
       onConfirm: async () => {
         const updated = {
           ...siteContentData,
-          hero: { ...siteContentData.hero, image: '/images/ref/hero/plant.jpg' },
+          hero: { ...siteContentData.hero, image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg' },
         };
         setSiteContentData(updated);
         await saveContentDirectly(updated);
@@ -565,7 +565,7 @@ export default function AdminPage() {
           ...siteContentData,
           whyChooseUs: {
             ...siteContentData.whyChooseUs,
-            image: '/images/showcase/why_us_scientist_hd.png',
+            image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957494/dsda5qdcschbu2ng8bcr.png',
           },
         };
         setSiteContentData(updated);
@@ -643,7 +643,7 @@ export default function AdminPage() {
               'industrial detergents, disinfectants, ISO 9001, hospital hygiene, private label manufacturing, Egypt chemicals, bulk cleaning supply',
             keywordsAr:
               'منظفات صناعية، مطهرات، شهادة الآيزو، تعقيم مستشفيات، تصنيع للغير، كيماويات مصر، توريد منظفات بالجملة',
-            ogImage: '/images/ref/hero/plant.jpg',
+            ogImage: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg',
             canonicalUrl: 'https://essamco.com',
             robotsIndex: true,
             robotsFollow: true,
@@ -665,7 +665,7 @@ export default function AdminPage() {
       subtitleAr: '',
       badge: '',
       badgeAr: '',
-      image: '/images/ref/hero/plant.jpg',
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg',
       primaryBtnText: 'Explore Our Products',
       primaryBtnTextAr: 'استكشف منتجاتنا',
       primaryBtnLink: 'products',
@@ -738,8 +738,8 @@ export default function AdminPage() {
       shortDescriptionAr: '',
       description: '',
       descriptionAr: '',
-      image: '/images/showcase/bulk_contracts.png',
-      images: ['/images/showcase/bulk_contracts.png'],
+      image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
+      images: ['https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png'],
       badge: '',
       badgeAr: '',
       features: [],
@@ -760,7 +760,7 @@ export default function AdminPage() {
       shortDescriptionAr: card.shortDescriptionAr || '',
       description: card.description || '',
       descriptionAr: card.descriptionAr || '',
-      image: card.image || '/images/showcase/bulk_contracts.png',
+      image: card.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
       images: card.images && card.images.length > 0 ? card.images : [card.image],
       badge: card.badge || '',
       badgeAr: card.badgeAr || '',
@@ -788,11 +788,11 @@ export default function AdminPage() {
     const cardToSave: ShowcaseCard = {
       ...cardForm,
       slug: generatedSlug,
-      image: cardForm.image?.trim() || '/images/showcase/bulk_contracts.png',
+      image: cardForm.image?.trim() || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png',
       images:
         cardForm.images && cardForm.images.length > 0
           ? cardForm.images
-          : [cardForm.image?.trim() || '/images/showcase/bulk_contracts.png'],
+          : [cardForm.image?.trim() || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957471/wq6tphsbapzjgcn9oqnu.png'],
     };
 
     if (editingCardIndex !== null) {

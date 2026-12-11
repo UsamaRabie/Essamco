@@ -14,7 +14,7 @@ const categories = [
     description: 'Everyday soaps, dishwashing liquids and floor care for the home.',
     descriptionAr: 'صابون سائل يومي وسوائل غسيل الأطباق والعناية بالأرضيات للمنزل.',
     icon: 'Home',
-    image: '/images/ref/categories/home-care.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957454/xvwtijrmhhtlgbgo62nl.jpg',
     order: 1,
   },
   {
@@ -24,7 +24,7 @@ const categories = [
     description: 'Detergents, stain removers and softeners for hand and machine washing.',
     descriptionAr: 'منظفات ومزيلات بقع ومنعمات للغسيل اليدوي والآلي.',
     icon: 'Shirt',
-    image: '/images/ref/categories/laundry.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957455/sfvmjgn4n5gzutemea5x.jpg',
     order: 2,
   },
   {
@@ -34,7 +34,7 @@ const categories = [
     description: 'Floor fresheners, glass cleaners and air fresheners for every room.',
     descriptionAr: 'معطرات أرضيات ومنظفات زجاج ومعطرات جو لكل غرفة.',
     icon: 'Spray',
-    image: '/images/ref/categories/surface.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957456/vejzigdylosxyvqiqhur.jpg',
     order: 3,
   },
   {
@@ -44,7 +44,7 @@ const categories = [
     description: 'Chlorine and quaternary disinfectants for clinics, kitchens and washrooms.',
     descriptionAr: 'مطهرات كلور وأمونيوم رباعي للعيادات والمطابخ والحمامات.',
     icon: 'Shield',
-    image: '/images/ref/categories/disinfection.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957454/xfdsecsusxjwxkbu7bbh.jpg',
     order: 4,
   },
   {
@@ -54,7 +54,7 @@ const categories = [
     description: 'Bases and concentrates for private label production and repackaging.',
     descriptionAr: 'قواعد ومركزات لإنتاج العلامة الخاصة وإعادة التعبئة.',
     icon: 'Layers',
-    image: '/images/ref/categories/soap-noodles.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957455/ktdeaqr1wymxb4lr8dmr.jpg',
     order: 5,
   },
   {
@@ -64,7 +64,7 @@ const categories = [
     description: 'Car shampoos, dressings and wheel cleaners for wash bays and workshops.',
     descriptionAr: 'شامبوهات سيارات وملمعات ومنظفات عجلات لصالات الغسيل والورش.',
     icon: 'Car',
-    image: '/images/ref/categories/car-care.jpg',
+    image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957453/xy2u5mxgejtrv2cz7upw.jpg',
     order: 6,
   },
 ];
@@ -76,7 +76,7 @@ const brands = [
     slug: 'brillant',
     tagline: 'Colour safe cleaning for clothes and surfaces',
     taglineAr: 'تنظيف آمن على الألوان للملابس والأسطح',
-    logo: '/images/ref/brands/brillant.jpg',
+    logo: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/rymthyi4ab7webrgrc4s.jpg',
     description: 'Brillant covers stain removers, glass cleaners, multipurpose liquids and perfumed hand wash.',
     descriptionAr: 'بريليانت تشمل مزيلات البقع ومنظفات الزجاج والسوائل متعددة الاستخدامات وصابون الأيدي المعطر.',
     color: '#1f3161',
@@ -88,7 +88,7 @@ const brands = [
     slug: 'savon',
     tagline: 'Gentle hand care for every washroom',
     taglineAr: 'عناية لطيفة باليدين لكل حمام',
-    logo: '/images/ref/brands/savon.jpg',
+    logo: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/crucn98tkl1dhl1lkgp0.jpg',
     description: 'SaVon makes foaming hand soaps and refills for hotels, offices and hospitals.',
     descriptionAr: 'سافون تنتج صابون الأيدي الرغوي وعبوات إعادة التعبئة للفنادق والمكاتب والمستشفيات.',
     color: '#4b5563',
@@ -100,7 +100,7 @@ const brands = [
     slug: 'whiff',
     tagline: 'Scents that stay in the room',
     taglineAr: 'عطور تدوم في المكان',
-    logo: '/images/ref/brands/whiff.jpg',
+    logo: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957452/eevypzrq8wok3rnenfj4.jpg',
     description: 'Whiff produces air fresheners, fabric fresheners and scented conditioners.',
     descriptionAr: 'ويف تنتج معطرات الجو ومعطرات الأقمشة ومنعمات بروائح تدوم.',
     color: '#6b7280',
@@ -112,7 +112,7 @@ const brands = [
     slug: 'power',
     tagline: 'The everyday workhorse for home and workshop',
     taglineAr: 'العلامة اليومية للمنزل والورشة',
-    logo: '/images/ref/brands/power3.jpg',
+    logo: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957451/im76pledzvvctx93d5xi.jpg',
     description: 'Power 3 covers liquid soaps, dishwashing, floor fresheners, chlorine and car care.',
     descriptionAr: 'باور 3 تشمل الصابون السائل وغسيل الأطباق ومعطرات الأرضيات والكلور والعناية بالسيارات.',
     color: '#1f3161',
@@ -195,6 +195,15 @@ async function seedDatabase() {
     console.log('[Seed] Inserting brands...');
     const insertedBrands = await Brand.insertMany(brands);
     console.log(`[Seed] Inserted ${insertedBrands.length} brands.`);
+
+    // Site content: every string and image the public pages render, so a fresh
+    // install is editable from the dashboard without running the demo seed.
+    console.log('[Seed] Writing site content...');
+    const { writeSiteContent } = require('./seed-content');
+    await writeSiteContent(
+      insertedBrands.map((b) => ({ name: b.name, nameAr: b.nameAr, slug: b.slug, image: b.logo || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957439/gv1hiymzabdprz7akdpb.png' }))
+    );
+    console.log('[Seed] Site content written.');
 
     // Insert Products
     console.log('[Seed] Inserting products...');

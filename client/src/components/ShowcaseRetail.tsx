@@ -14,12 +14,12 @@ interface Props {
 }
 
 const FALLBACK_TILES = [
-  { slug: 'home-care', image: '/images/ref/categories/home-care.jpg', title: 'Home Care', titleAr: 'العناية المنزلية' },
-  { slug: 'laundry-care', image: '/images/ref/categories/laundry.jpg', title: 'Laundry Care', titleAr: 'العناية بالغسيل' },
-  { slug: 'surface-care', image: '/images/ref/categories/surface.jpg', title: 'Surface Care', titleAr: 'العناية بالأسطح' },
-  { slug: 'disinfection', image: '/images/ref/categories/disinfection.jpg', title: 'Disinfection & Hygiene', titleAr: 'التطهير والنظافة' },
-  { slug: 'soap-noodles', image: '/images/ref/categories/soap-noodles.jpg', title: 'Soap Noodles & Semi-Finished', titleAr: 'نودلز الصابون والمنتجات نصف المصنعة' },
-  { slug: 'car-care', image: '/images/ref/categories/car-care.jpg', title: 'Car Care', titleAr: 'العناية بالسيارات' },
+  { slug: 'home-care', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957454/xvwtijrmhhtlgbgo62nl.jpg', title: 'Home Care', titleAr: 'العناية المنزلية' },
+  { slug: 'laundry-care', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957455/sfvmjgn4n5gzutemea5x.jpg', title: 'Laundry Care', titleAr: 'العناية بالغسيل' },
+  { slug: 'surface-care', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957456/vejzigdylosxyvqiqhur.jpg', title: 'Surface Care', titleAr: 'العناية بالأسطح' },
+  { slug: 'disinfection', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957454/xfdsecsusxjwxkbu7bbh.jpg', title: 'Disinfection & Hygiene', titleAr: 'التطهير والنظافة' },
+  { slug: 'soap-noodles', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957455/ktdeaqr1wymxb4lr8dmr.jpg', title: 'Soap Noodles & Semi-Finished', titleAr: 'نودلز الصابون والمنتجات نصف المصنعة' },
+  { slug: 'car-care', image: 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957453/xy2u5mxgejtrv2cz7upw.jpg', title: 'Car Care', titleAr: 'العناية بالسيارات' },
 ];
 
 export function ShowcaseRetail({ content, onOpenQuote }: Props) {
