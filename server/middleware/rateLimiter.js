@@ -6,6 +6,16 @@ const apiLimiter = rateLimit({
   max: Number(process.env.API_RATE_LIMIT_MAX) || 300, // 300 per 15 minutes by default
   standardHeaders: true,
   legacyHeaders: false,
+  // The public site content read is fetched by every page view, so it must never be
+  // the request that rate-limits a visitor out of the quote form. It has its own
+  // limit below instead.
+  skip: (req) => {
+    if (req.method !== 'GET') return false;
+    const path = req.originalUrl.split('?')[0].replace(/\/$/, '');
+    // Public catalogue and content reads are what a page view costs; they get the
+    // generous publicReadLimiter instead so a visitor is never locked out of the site.
+    return ['/site-content', '/products', '/categories', '/brands'].some((p) => path.endsWith(`/api${p}`) || path.endsWith(p));
+  },
   message: {
     success: false,
     message: 'Too many requests from this IP address, please try again after 15 minutes.',
@@ -57,8 +67,21 @@ const uploadLimiter = rateLimit({
   },
 });
 
+// Generous limiter for the public read payloads (site content, catalogue). Read-only.
+const contentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.CONTENT_RATE_LIMIT_MAX) || 6000, // 6000 per 15 minutes
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many requests from this IP address, please try again after 15 minutes.',
+  },
+});
+
 module.exports = {
   apiLimiter,
+  contentLimiter,
   authLimiter,
   inquiryLimiter,
   uploadLimiter,

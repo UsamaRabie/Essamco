@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
-import { submitInquiry, fetchSiteContent } from '../lib/api';
+import { submitInquiry } from '../lib/api';
+import { getSiteContentOnce } from '../lib/siteContentOnce';
 import { SiteContent } from '../types';
 import { X, Send, CheckCircle2, ShieldAlert, Beaker, Building, Mail, Phone, User, ChevronDown } from 'lucide-react';
 
@@ -30,13 +32,14 @@ const FALLBACK_SECTORS = [
 
 export const GeneralQuoteModal: React.FC<GeneralQuoteModalProps> = ({ isOpen, onClose, product = null }) => {
   const { t, language, direction } = useLanguage();
+  const pathname = usePathname() || '/';
   // Every string in this form comes from the dashboard, so a fresh install has
   // no English baked into the component and Arabic is not a second code path.
   const [content, setContent] = useState<SiteContent['quoteForm'] | null>(null);
   useEffect(() => {
     if (!isOpen || content) return;
-    fetchSiteContent().then((c) => setContent((c?.quoteForm as SiteContent['quoteForm']) || null));
-  }, [isOpen, content]);
+    getSiteContentOnce(pathname).then((c) => setContent((c?.quoteForm as SiteContent['quoteForm']) || null));
+  }, [isOpen, content, pathname]);
   const isAr = language === 'ar';
   const q = (en: string, ar: string) => (isAr ? ar || en : en || ar);
   const sectors = content?.sectors?.length ? content.sectors : FALLBACK_SECTORS;

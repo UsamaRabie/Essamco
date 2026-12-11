@@ -27,13 +27,13 @@ export function Navbar({ onOpenQuote, branding, navSettings }: NavbarProps) {
   useEffect(() => {
     if (navSettings) return;
     let alive = true;
-    getSiteContentOnce().then((c) => {
+    getSiteContentOnce(pathname).then((c) => {
       if (alive) setLoadedNav(c?.navSettings);
     });
     return () => {
       alive = false;
     };
-  }, [navSettings]);
+  }, [navSettings, pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

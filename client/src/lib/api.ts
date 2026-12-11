@@ -331,15 +331,31 @@ export async function deleteInquiry(id: string, token: string): Promise<{ succes
 }
 
 // SITE CONTENT & HOMEPAGE SECTIONS
-export async function fetchSiteContent(): Promise<any> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/site-content`, { cache: 'no-store' });
-    const json = await res.json();
-    return json.success ? json.data : null;
-  } catch (err) {
-    console.error('Failed to fetch site content:', err);
-    return null;
+// Every page view asks for the site content from several places (the page itself, the
+// navbar, the quote modal). They share one request per page: the cache is keyed by the
+// current path, so simultaneous callers on the same page cost one GET, and a
+// navigation asks for a fresh copy - an admin who saves a label sees it on the next
+// click rather than in twenty seconds.
+let siteContentCache: { key: string; value: Promise<any> } | null = null;
+
+export function fetchSiteContent(): Promise<any> {
+  const key = typeof window !== 'undefined' ? window.location.pathname : 'server';
+  if (!siteContentCache || siteContentCache.key !== key) {
+    siteContentCache = {
+      key,
+      value: (async () => {
+        try {
+          const res = await fetch(`${API_BASE_URL}/site-content`, { cache: 'no-store' });
+          const json = await res.json();
+          return json.success ? json.data : null;
+        } catch (err) {
+          console.error('Failed to fetch site content:', err);
+          return null;
+        }
+      })(),
+    };
   }
+  return siteContentCache.value;
 }
 
 export async function updateSiteContent(data: any, token: string): Promise<{ success: boolean; message?: string; data?: any }> {
