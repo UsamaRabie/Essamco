@@ -7,6 +7,7 @@ const {
   deleteInquiry,
   createContact,
   getContacts,
+  updateContactStatus,
   deleteContact,
 } = require('../controllers/inquiryController');
 const { protect, authorize } = require('../middleware/auth');
@@ -36,5 +37,9 @@ router
 router
   .route('/contact/:id')
   .delete(protect, authorize('superadmin'), deleteContact);
+
+router
+  .route('/contact/:id/status')
+  .put(protect, authorize('superadmin', 'admin'), updateContactStatus);
 
 module.exports = router;

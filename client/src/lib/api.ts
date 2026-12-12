@@ -1,4 +1,4 @@
-import { Product, Category, Brand, InquirySubmission, InquiryRecord, ContactSubmission } from '../types';
+import { Product, Category, Brand, InquirySubmission, InquiryRecord, ContactSubmission, ContactRecord } from '../types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
@@ -166,6 +166,69 @@ export async function fetchInquiriesResult(token?: string): Promise<InquiriesRes
 
 export async function fetchInquiries(token?: string): Promise<InquiryRecord[]> {
   return (await fetchInquiriesResult(token)).data;
+}
+
+export async function fetchContacts(token?: string): Promise<ContactRecord[]> {
+  try {
+    if (!token) return [];
+    const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
+    const PAGE_SIZE = 100;
+    const MAX_PAGES = 50;
+    const collected: ContactRecord[] = [];
+
+    for (let page = 1; page <= MAX_PAGES; page += 1) {
+      const res = await fetch(`${API_BASE_URL}/inquiries/contact?page=${page}&limit=${PAGE_SIZE}`, {
+        headers,
+        cache: 'no-store',
+      });
+      if (res.status === 401) {
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem('essamco_admin_token');
+          localStorage.removeItem('essamco_admin_user');
+        }
+        return collected;
+      }
+      if (!res.ok) return collected;
+      const data = await res.json();
+      const batch: ContactRecord[] = data.data || [];
+      collected.push(...batch);
+      const pages = data.pagination?.pages ?? 1;
+      if (batch.length < PAGE_SIZE || page >= pages) break;
+    }
+    return collected;
+  } catch (err) {
+    console.warn('[API Client] failed to fetch contact messages', err);
+    return [];
+  }
+}
+
+export async function updateContactStatus(
+  id: string,
+  status: ContactRecord['status'],
+  token: string
+): Promise<{ success: boolean; message?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/inquiries/contact/${id}/status`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status }),
+    });
+    return await res.json();
+  } catch (err) {
+    return { success: false, message: 'Failed to update the message status' };
+  }
+}
+
+export async function deleteContact(id: string, token: string): Promise<{ success: boolean; message?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/inquiries/contact/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return await res.json();
+  } catch (err) {
+    return { success: false, message: 'Failed to delete the message' };
+  }
 }
 
 // ADMIN & AUTHENTICATION API

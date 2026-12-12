@@ -87,6 +87,12 @@ export interface ContactSubmission {
   message: string;
 }
 
+export interface ContactRecord extends ContactSubmission {
+  _id: string;
+  status: 'unread' | 'read' | 'replied';
+  createdAt: string;
+}
+
 export interface HeroSlide {
   id?: string;
   badge?: string;

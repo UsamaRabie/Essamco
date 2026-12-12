@@ -243,7 +243,11 @@ exports.createContact = async (req, res) => {
 // @route   GET /api/inquiries/contact
 exports.getContacts = async (req, res) => {
   try {
-    const { page: reqPage, limit: reqLimit } = req.query;
+    const { status, page: reqPage, limit: reqLimit } = req.query;
+    const query = {};
+    if (typeof status === 'string' && ['unread', 'read', 'replied'].includes(status)) {
+      query.status = status;
+    }
     const rawPage = parseInt(reqPage, 10) || 1;
     const page = Math.min(Math.max(1, rawPage), 1000);
     const rawLimit = parseInt(reqLimit, 10) || 50;
@@ -251,8 +255,8 @@ exports.getContacts = async (req, res) => {
     const skip = (page - 1) * limit;
 
     const [total, contacts] = await Promise.all([
-      Contact.countDocuments(),
-      Contact.find().sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      Contact.countDocuments(query),
+      Contact.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
     ]);
 
     res.status(200).json({
@@ -263,6 +267,45 @@ exports.getContacts = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error fetching contact messages' });
+  }
+};
+
+// @desc    Update the read state of a contact message (Protected Admin)
+// @route   PUT /api/inquiries/contact/:id/status
+exports.updateContactStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, message: 'Invalid message ID format' });
+    }
+
+    const { status } = req.body;
+    const allowedStatuses = ['unread', 'read', 'replied'];
+    if (!status || !allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: `Invalid status. Allowed values: ${allowedStatuses.join(', ')}`,
+      });
+    }
+
+    // Only the status field is written (mass-assignment protection).
+    const contact = await Contact.findByIdAndUpdate(
+      id,
+      { $set: { status } },
+      { new: true, runValidators: true }
+    );
+
+    if (!contact) {
+      return res.status(404).json({ success: false, message: 'Contact message not found' });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Message status updated successfully.',
+      data: contact,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error updating message status' });
   }
 };
 

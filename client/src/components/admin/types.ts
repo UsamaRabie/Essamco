@@ -15,7 +15,8 @@ export type AdminTab =
   | 'pages'
   | 'siteContent'
   | 'seo'
-  | 'inquiries';
+  | 'inquiries'
+  | 'messages';
 
 export interface SidebarItem {
   id: AdminTab;

@@ -15,12 +15,14 @@ import {
   FileText,
   Mail,
   FileStack,
+  MailOpen,
 } from 'lucide-react';
 import {
   Product,
   Category,
   Brand,
   InquiryRecord,
+  ContactRecord,
   SiteContent,
   ShowcaseCard,
   HeroSlide,
@@ -33,6 +35,9 @@ import {
   fetchInquiries,
   updateInquiryStatus,
   deleteInquiry,
+  fetchContacts,
+  updateContactStatus,
+  deleteContact,
   fetchSiteContent,
   updateSiteContent,
   fetchProducts,
@@ -73,6 +78,7 @@ import ProductsTab from '../../components/admin/tabs/ProductsTab';
 import SiteContentTab from '../../components/admin/tabs/SiteContentTab';
 import SeoTab from '../../components/admin/tabs/SeoTab';
 import InquiriesTab from '../../components/admin/tabs/InquiriesTab';
+import MessagesTab from '../../components/admin/tabs/MessagesTab';
 
 // Admin Modals
 import CardCrudModal from '../../components/admin/modals/CardCrudModal';
@@ -94,6 +100,7 @@ export default function AdminPage() {
 
   // Data States
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
+  const [messages, setMessages] = useState<ContactRecord[]>([]);
   const [siteContentData, setSiteContentData] = useState<SiteContent | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -233,14 +240,16 @@ export default function AdminPage() {
     if (!token) return;
     setLoadingData(true);
     try {
-      const [inqs, content, prods, cats, brandList] = await Promise.all([
+      const [inqs, content, prods, cats, brandList, msgs] = await Promise.all([
         fetchInquiries(token),
         fetchSiteContent(),
         fetchProducts(),
         fetchCategories(),
         fetchBrands(),
+        fetchContacts(token),
       ]);
       setInquiries(inqs || []);
+      setMessages(msgs || []);
       if (content) setSiteContentData(content);
       setProducts(prods || []);
       setCategories(cats || []);
@@ -1020,6 +1029,36 @@ export default function AdminPage() {
     });
   };
 
+  // --- Contact messages ---
+  const handleMessageStatus = async (id: string, status: ContactRecord['status']) => {
+    if (!token) return;
+    const res = await updateContactStatus(id, status, token);
+    if (res.success) {
+      setMessages((prev) => prev.map((m) => (m._id === id ? { ...m, status } : m)));
+      showToast('تم تحديث حالة الرسالة');
+    } else {
+      showToast(arMessage(res.message) || 'فشل تحديث حالة الرسالة', 'error');
+    }
+  };
+
+  const handleDeleteMessage = (id: string) => {
+    if (!token) return;
+    openConfirm({
+      title: 'حذف رسالة',
+      message: 'هل أنت متأكد من حذف هذه الرسالة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.',
+      confirmText: 'نعم، احذف الرسالة',
+      onConfirm: async () => {
+        const res = await deleteContact(id, token);
+        if (res.success) {
+          setMessages((prev) => prev.filter((m) => m._id !== id));
+          showToast('تم حذف الرسالة بنجاح');
+        } else {
+          showToast(arMessage(res.message) || 'فشل حذف الرسالة', 'error');
+        }
+      },
+    });
+  };
+
   // -------------------------------------------------------------
   // 5. UNCOMMITTED / NOT LOGGED IN VIEW
   // -------------------------------------------------------------
@@ -1121,6 +1160,14 @@ export default function AdminPage() {
       desc: 'متابعة وفلترة العملاء',
       count: inquiries.length,
       badgeColor: 'bg-emerald-500',
+    },
+    {
+      id: 'messages',
+      label: 'الرسائل الواردة',
+      icon: MailOpen,
+      desc: 'رسائل صفحة اتصل بنا',
+      count: messages.filter((m) => m.status === 'unread').length,
+      badgeColor: 'bg-amber-500',
     },
     {
       id: 'seo',
@@ -1303,6 +1350,16 @@ export default function AdminPage() {
               onDeleteInquiry={handleDeleteInquiry}
             />
           )}
+
+          {activeTab === 'messages' && (
+            <MessagesTab
+              messages={messages}
+              onStatusChange={handleMessageStatus}
+              onDeleteMessage={handleDeleteMessage}
+              canDelete={adminUser?.role === 'superadmin'}
+            />
+          )}
+
         </main>
       </div>
 
