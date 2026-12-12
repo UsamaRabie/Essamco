@@ -115,21 +115,38 @@ export async function fetchInquiries(token?: string): Promise<InquiryRecord[]> {
       Authorization: `Bearer ${token}`,
     };
 
-    const res = await fetch(`${API_BASE_URL}/inquiries`, { headers, cache: 'no-store' });
-    if (res.status === 401) {
-      console.warn('[API Client] Unauthorized to fetch inquiries (token invalid or expired)');
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('essamco_admin_token');
-        localStorage.removeItem('essamco_admin_user');
+    // The API answers one page at a time (50 by default), so a single request
+    // hid every lead past the newest page from the dashboard and capped its
+    // counter. Page through the whole inbox instead.
+    const PAGE_SIZE = 100;
+    const MAX_PAGES = 50;
+    const collected: InquiryRecord[] = [];
+
+    for (let page = 1; page <= MAX_PAGES; page += 1) {
+      const res = await fetch(`${API_BASE_URL}/inquiries?page=${page}&limit=${PAGE_SIZE}`, {
+        headers,
+        cache: 'no-store',
+      });
+      if (res.status === 401) {
+        console.warn('[API Client] Unauthorized to fetch inquiries (token invalid or expired)');
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem('essamco_admin_token');
+          localStorage.removeItem('essamco_admin_user');
+        }
+        return collected;
       }
-      return [];
+      if (!res.ok) {
+        console.warn('[API Client] fetchInquiries returned status:', res.status);
+        return collected;
+      }
+      const data = await res.json();
+      const batch: InquiryRecord[] = data.data || [];
+      collected.push(...batch);
+      const pages = data.pagination?.pages ?? 1;
+      if (batch.length < PAGE_SIZE || page >= pages) break;
     }
-    if (!res.ok) {
-      console.warn('[API Client] fetchInquiries returned status:', res.status);
-      return [];
-    }
-    const data = await res.json();
-    return data.data || [];
+
+    return collected;
   } catch (err) {
     console.warn('[API Client fetch inquiries error]', err);
     return [];
