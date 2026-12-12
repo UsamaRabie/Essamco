@@ -10,6 +10,7 @@ import { MultiImageGallery } from '../../../../components/MultiImageGallery';
 import { ServiceQuoteForm } from '../../../../components/ServiceQuoteForm';
 import { GeneralQuoteModal } from '../../../../components/GeneralQuoteModal';
 import { fetchSiteContent } from '../../../../lib/api';
+import { whatsappHref } from '../../../../lib/whatsapp';
 import { SiteContent, ShowcaseCard } from '../../../../types';
 import {
   ShieldCheck,
@@ -146,15 +147,9 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
   }, []);
 
   // Find service from MongoDB or fallback
-    // The WhatsApp button used to point at a placeholder number baked into the page,
-  // so every visitor who pressed it messaged a stranger. It now follows the number
-  // the dashboard holds, and disappears when there is none to dial.
-  const waNumber = (siteContent?.contactInfo?.whatsapp || siteContent?.contactInfo?.phone || '').trim();
-  const whatsappHref = waNumber
-    ? waNumber.startsWith('http')
-      ? waNumber
-      : `https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`
-    : '';
+    // The WhatsApp button follows the number the dashboard holds (lib/whatsapp) and
+  // disappears when there is none to dial.
+  const waLink = whatsappHref(siteContent);
 
 const dbService = siteContent?.privateLabel?.cards?.find((c) => c.slug === slug);
   const service: ShowcaseCard = dbService || defaultPrivateLabelDetails[slug] || {
@@ -258,9 +253,9 @@ const dbService = siteContent?.privateLabel?.cards?.find((c) => c.slug === slug)
                   {isAr ? 'طلب تسعير تصنيع خاص' : 'Request Private Label Quotation'}
                 </a>
 
-                {whatsappHref && (
+                {waLink && (
                   <a
-                    href={whatsappHref}
+                    href={waLink}
                     target="_blank"
                     rel="noreferrer"
                     className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"

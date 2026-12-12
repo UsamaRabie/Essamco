@@ -7,6 +7,7 @@ import { SiteContent, SiteSocialLinks } from '../types';
 import { subscribeNewsletter } from '../lib/api';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { SocialIcon } from './SocialIcon';
+import { whatsappHref } from '../lib/whatsapp';
 
 interface ShowcaseFooterProps {
   content?: SiteContent['footerSettings'];
@@ -45,14 +46,12 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
   const contactEmail = contact?.email?.trim() || '';
   const address = (isAr ? contact?.addressAr : contact?.address)?.trim() || '';
 
-  const waNumber = (contact?.whatsapp || socialLinks?.whatsapp || '').trim();
-  const whatsappUrl = waNumber
-    ? waNumber.startsWith('http')
-      ? waNumber
-      : `https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`
-    : '';
+  // One number decides every WhatsApp link on the site; see lib/whatsapp.
+  const whatsappUrl = whatsappHref({ contactInfo: contact });
 
   const socials = [
+    // The WhatsApp number is a site-wide setting, so it leads the row when set.
+    ...(whatsappUrl ? [{ url: whatsappUrl, label: 'WhatsApp', icon: 'whatsapp' as const }] : []),
     { url: socialLinks?.facebook, label: 'Facebook', icon: 'facebook' as const },
     { url: socialLinks?.twitter, label: 'Twitter', icon: 'twitter' as const },
     { url: socialLinks?.linkedin, label: 'LinkedIn', icon: 'linkedin' as const },
@@ -146,7 +145,7 @@ export const ShowcaseFooter: React.FC<ShowcaseFooterProps> = ({
                 )}
               </ul>
 
-              {(socials.length > 0 || whatsappUrl) && (
+              {socials.length > 0 && (
                 <div className="mt-5 flex items-center gap-2.5">
                   {socials.map(({ url, label, icon }) => (
                     <a

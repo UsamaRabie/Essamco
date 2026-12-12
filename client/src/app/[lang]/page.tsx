@@ -15,6 +15,7 @@ import { ShowcaseFooter } from '../../components/ShowcaseFooter';
 import { GeneralQuoteModal } from '../../components/GeneralQuoteModal';
 import { AdminInquiriesModal } from '../../components/AdminInquiriesModal';
 import { fetchSiteContent, fetchProducts, fetchCategories } from '../../lib/api';
+import { whatsappHref } from '../../lib/whatsapp';
 import { SiteContent, Product, Category } from '../../types';
 
 interface PageProps {
@@ -204,13 +205,9 @@ export default function LocalizedHome({ params }: PageProps) {
       />
 
       {/* Floating WhatsApp Quick Action */}
-      {siteContent?.socialLinks?.whatsapp?.trim() && (
+      {whatsappHref(siteContent) && (
         <a
-          href={
-            siteContent.socialLinks.whatsapp.trim().startsWith('http')
-              ? siteContent.socialLinks.whatsapp.trim()
-              : `https://wa.me/${siteContent.socialLinks.whatsapp.trim().replace(/[^0-9]/g, '')}`
-          }
+          href={whatsappHref(siteContent)}
           target="_blank"
           rel="noreferrer"
           aria-label="Chat on WhatsApp"

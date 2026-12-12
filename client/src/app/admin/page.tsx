@@ -16,6 +16,7 @@ import {
   Mail,
   FileStack,
   MailOpen,
+  Phone,
 } from 'lucide-react';
 import {
   Product,
@@ -79,6 +80,7 @@ import SiteContentTab from '../../components/admin/tabs/SiteContentTab';
 import SeoTab from '../../components/admin/tabs/SeoTab';
 import InquiriesTab from '../../components/admin/tabs/InquiriesTab';
 import MessagesTab from '../../components/admin/tabs/MessagesTab';
+import ContactDetailsTab from '../../components/admin/tabs/ContactDetailsTab';
 
 // Admin Modals
 import CardCrudModal from '../../components/admin/modals/CardCrudModal';
@@ -1111,6 +1113,12 @@ export default function AdminPage() {
       desc: 'نصوص النموذج والرسائل',
     },
     {
+      id: 'contactInfo',
+      label: 'بيانات التواصل',
+      icon: Phone,
+      desc: 'الهاتف والبريد والعنوان وواتساب',
+    },
+    {
       id: 'quote',
       label: 'نموذج عرض السعر',
       icon: Mail,
@@ -1360,6 +1368,12 @@ export default function AdminPage() {
             />
           )}
 
+          {activeTab === 'contactInfo' && siteContentData && (
+            <ContactDetailsTab
+              siteContentData={siteContentData}
+              setSiteContentData={setSiteContentData}
+            />
+          )}
         </main>
       </div>
 
