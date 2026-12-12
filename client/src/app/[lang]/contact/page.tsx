@@ -54,19 +54,26 @@ export default function ContactPage({ params }: PageProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.fullName.trim() || !form.email.trim() || !form.message.trim()) {
-      setError(isAr ? cp?.requiredTextAr || '' : cp?.requiredText || '');
+      setError(
+        isAr
+          ? cp?.requiredTextAr || 'يرجى إكمال الحقول المطلوبة.'
+          : cp?.requiredText || 'Please fill in the required fields.'
+      );
       return;
     }
     setSending(true);
     setError('');
+    // The API stores the visitor under `name` and expects a subject; the page has
+    // one field for the name and no subject box, so the subject names the page.
     const res = await submitContact({
-      fullName: form.fullName,
+      name: form.fullName,
       email: form.email,
       phone: form.phone,
       company: form.company,
-      message: form.message,
+      subject: isAr ? 'رسالة من صفحة التواصل' : 'Contact page message',
       source: 'contact-page',
-    } as any);
+      message: form.message,
+    });
     setSending(false);
     if (res.success) {
       setSent(true);

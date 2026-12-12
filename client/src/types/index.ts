@@ -81,7 +81,9 @@ export interface ContactSubmission {
   name: string;
   email: string;
   phone?: string;
-  subject: string;
+  company?: string;
+  subject?: string;
+  source?: string;
   message: string;
 }
 

@@ -180,21 +180,23 @@ exports.deleteInquiry = async (req, res) => {
 // @route   POST /api/inquiries/contact
 exports.createContact = async (req, res) => {
   try {
-    const { name, email, phone, subject, message } = req.body;
+    const { email, phone, subject, company, source, message } = req.body;
+    // The public contact form labels the field "full name" and posts it as
+    // fullName, the same name the quote form uses. Accepting only `name` rejected
+    // every message the page sent, so both spellings are read here.
+    const name = typeof req.body.name === 'string' ? req.body.name : req.body.fullName;
 
     if (
       typeof name !== 'string' ||
       typeof email !== 'string' ||
-      typeof subject !== 'string' ||
       typeof message !== 'string' ||
       !name.trim() ||
       !email.trim() ||
-      !subject.trim() ||
       !message.trim()
     ) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide valid text for name, email, subject, and message.',
+        message: 'Please provide valid text for your name, email and message.',
       });
     }
 
@@ -212,7 +214,14 @@ exports.createContact = async (req, res) => {
       name: sanitizeText(name, 100),
       email: cleanEmail,
       phone: cleanPhone,
-      subject: sanitizeText(subject, 200),
+      // The page has no subject field of its own, so the subject is optional and
+      // falls back to a line the dashboard can read at a glance.
+      subject:
+        typeof subject === 'string' && subject.trim()
+          ? sanitizeText(subject, 200)
+          : 'Contact page message',
+      company: typeof company === 'string' ? sanitizeText(company, 150) : '',
+      source: typeof source === 'string' && source.trim() ? sanitizeText(source, 40) : 'contact-page',
       message: sanitizeText(message, 3000),
       status: 'unread',
     });

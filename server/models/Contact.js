@@ -20,7 +20,20 @@ const ContactSchema = new mongoose.Schema(
     },
     subject: {
       type: String,
-      required: [true, 'Please provide message subject'],
+      default: 'Contact page message',
+      trim: true,
+    },
+    company: {
+      // The contact page asks for the visitor's company; it used to be dropped
+      // on the floor because the schema had no field for it.
+      type: String,
+      default: '',
+      trim: true,
+    },
+    source: {
+      // Which form produced the message (contact page, landing page, ...).
+      type: String,
+      default: 'contact-page',
       trim: true,
     },
     message: {
