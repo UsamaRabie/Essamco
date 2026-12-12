@@ -205,6 +205,9 @@ export default async function RootLayout({
   const requestHeaders = await headers();
   const pathname = requestHeaders.get('x-pathname') || '/';
   const isArabic = pathname === '/ar' || pathname.startsWith('/ar/');
+  // The CSP nonce the middleware minted for this response; the JSON-LD block is
+  // the one script this app writes itself and it has to carry it.
+  const nonce = requestHeaders.get('x-nonce') || undefined;
 
   return (
     <html
@@ -217,6 +220,7 @@ export default async function RootLayout({
         
         <script
           type="application/ld+json"
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdSchema) }}
         />
       </head>
