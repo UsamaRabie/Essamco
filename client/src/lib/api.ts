@@ -108,9 +108,18 @@ export async function submitContact(contact: ContactSubmission): Promise<{ succe
   }
 }
 
-export async function fetchInquiries(token?: string): Promise<InquiryRecord[]> {
+export interface InquiriesResult {
+  /** True only when the API answered and every page was read. */
+  ok: boolean;
+  data: InquiryRecord[];
+  /** The total the API reported, or null when nothing could be read. */
+  total: number | null;
+  message?: string;
+}
+
+export async function fetchInquiriesResult(token?: string): Promise<InquiriesResult> {
   try {
-    if (!token) return [];
+    if (!token) return { ok: false, data: [], total: null, message: 'No admin session.' };
     const headers: Record<string, string> = {
       Authorization: `Bearer ${token}`,
     };
@@ -121,6 +130,7 @@ export async function fetchInquiries(token?: string): Promise<InquiryRecord[]> {
     const PAGE_SIZE = 100;
     const MAX_PAGES = 50;
     const collected: InquiryRecord[] = [];
+    let total: number | null = null;
 
     for (let page = 1; page <= MAX_PAGES; page += 1) {
       const res = await fetch(`${API_BASE_URL}/inquiries?page=${page}&limit=${PAGE_SIZE}`, {
@@ -133,24 +143,29 @@ export async function fetchInquiries(token?: string): Promise<InquiryRecord[]> {
           localStorage.removeItem('essamco_admin_token');
           localStorage.removeItem('essamco_admin_user');
         }
-        return collected;
+        return { ok: false, data: collected, total: null, message: 'The admin session expired.' };
       }
       if (!res.ok) {
         console.warn('[API Client] fetchInquiries returned status:', res.status);
-        return collected;
+        return { ok: false, data: collected, total: null, message: `The API answered ${res.status}.` };
       }
       const data = await res.json();
       const batch: InquiryRecord[] = data.data || [];
       collected.push(...batch);
+      if (page === 1 && typeof data.pagination?.total === 'number') total = data.pagination.total;
       const pages = data.pagination?.pages ?? 1;
       if (batch.length < PAGE_SIZE || page >= pages) break;
     }
 
-    return collected;
+    return { ok: true, data: collected, total: total ?? collected.length };
   } catch (err) {
     console.warn('[API Client fetch inquiries error]', err);
-    return [];
+    return { ok: false, data: [], total: null, message: 'The API could not be reached.' };
   }
+}
+
+export async function fetchInquiries(token?: string): Promise<InquiryRecord[]> {
+  return (await fetchInquiriesResult(token)).data;
 }
 
 // ADMIN & AUTHENTICATION API

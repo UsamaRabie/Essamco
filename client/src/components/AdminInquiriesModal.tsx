@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { InquiryRecord } from '../types';
-import { fetchInquiries } from '../lib/api';
+import { fetchInquiriesResult } from '../lib/api';
 import { X, Database, RefreshCw, Mail, Phone, Building, Calendar, Package, Clock, ShieldCheck } from 'lucide-react';
 
 interface AdminInquiriesModalProps {
@@ -15,12 +15,26 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
   const { language } = useLanguage();
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [loading, setLoading] = useState(false);
+  // What this panel knows is only what the last read returned. It used to print a
+  // cluster name and a "connected" badge whether or not anything had been read.
+  const [check, setCheck] = useState<{
+    ok: boolean;
+    total: number | null;
+    at: string | null;
+    message: string | null;
+  }>({ ok: false, total: null, at: null, message: null });
 
   const loadInquiries = async () => {
     setLoading(true);
     const token = typeof window !== 'undefined' ? localStorage.getItem('essamco_admin_token') || undefined : undefined;
-    const data = await fetchInquiries(token);
-    setInquiries(data);
+    const result = await fetchInquiriesResult(token);
+    setInquiries(result.data);
+    setCheck({
+      ok: result.ok,
+      total: result.total,
+      at: result.ok ? new Date().toLocaleTimeString() : null,
+      message: result.ok ? null : result.message || 'The inbox could not be read.',
+    });
     setLoading(false);
   };
 
@@ -44,13 +58,19 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
             </div>
             <div>
               <h2 className="text-base font-bold flex items-center gap-2">
-                <span>MongoDB Atlas Real-Time Inquiries Portal</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-900/80 text-emerald-300 border border-emerald-700">
-                  cluster0 / essamco
+                <span>Inquiries Portal</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono border ${
+                    check.ok
+                      ? 'bg-emerald-900/80 text-emerald-300 border-emerald-700'
+                      : 'bg-amber-900/60 text-amber-200 border-amber-700'
+                  }`}
+                >
+                  {check.ok ? `read ${check.at}` : 'not checked'}
                 </span>
               </h2>
               <p className="text-[11px] text-[#9ba0a6]">
-                Live quotations and procurement requests stored in MongoDB Atlas
+                Quotations and procurement requests submitted through the site
               </p>
             </div>
           </div>
@@ -59,7 +79,7 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
             <button
               onClick={loadInquiries}
               className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-semibold"
-              title="Refresh from MongoDB Atlas"
+              title="Read the inbox again from the API"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-sky-400' : ''}`} />
               <span>Refresh</span>
@@ -79,12 +99,27 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
           
           <div className="flex justify-between items-center text-xs text-[#6b7480]">
             <span>
-              Total records in MongoDB: <strong className="text-[#171a1e]">{inquiries.length}</strong>
+              {check.ok ? (
+                <>
+                  Records read from the API:{' '}
+                  <strong className="text-[#171a1e]">{inquiries.length}</strong>
+                  {check.total !== null && check.total !== inquiries.length ? ` of ${check.total}` : ''}
+                </>
+              ) : (
+                'No records read.'
+              )}
             </span>
-            <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Connected to Atlas Shard Cluster
-            </span>
+            {check.ok ? (
+              <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                Read from the Essamco API at {check.at}
+              </span>
+            ) : (
+              <span className="text-[11px] text-amber-600 font-medium flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                {check.message || 'Nothing has been read yet.'}
+              </span>
+            )}
           </div>
 
           {loading && (
@@ -96,8 +131,14 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
 
           {!loading && inquiries.length === 0 && (
             <div className="py-16 text-center bg-[#fafaf8] rounded-2xl border border-[#e7e8eb]">
-              <p className="text-sm font-semibold text-[#3c4653]">No inquiries recorded yet.</p>
-              <p className="text-xs text-[#9ba0a6] mt-1">Submit a quote request to see it appear here instantly!</p>
+              <p className="text-sm font-semibold text-[#3c4653]">
+                {check.ok ? 'No inquiries recorded yet.' : 'The inbox could not be read.'}
+              </p>
+              <p className="text-xs text-[#9ba0a6] mt-1">
+                {check.ok
+                  ? 'A quote request submitted on the site appears here on the next read.'
+                  : check.message || 'Press Refresh to try again.'}
+              </p>
             </div>
           )}
 
@@ -171,7 +212,7 @@ export const AdminInquiriesModal: React.FC<AdminInquiriesModalProps> = ({ isOpen
 
         {/* Footer */}
         <div className="px-6 py-3 bg-[#fafaf8] border-t border-[#e7e8eb] flex justify-between items-center text-xs text-[#6b7480]">
-          <span>Live MERN Stack Database Interface</span>
+          <span>{check.ok ? `Read from the Essamco API at ${check.at}` : 'Not connected'}</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 bg-[#1f3161] text-white rounded-lg font-bold hover:bg-slate-800 text-xs"
