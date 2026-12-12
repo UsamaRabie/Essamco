@@ -146,7 +146,17 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
   }, []);
 
   // Find service from MongoDB or fallback
-  const dbService = siteContent?.privateLabel?.cards?.find((c) => c.slug === slug);
+    // The WhatsApp button used to point at a placeholder number baked into the page,
+  // so every visitor who pressed it messaged a stranger. It now follows the number
+  // the dashboard holds, and disappears when there is none to dial.
+  const waNumber = (siteContent?.contactInfo?.whatsapp || siteContent?.contactInfo?.phone || '').trim();
+  const whatsappHref = waNumber
+    ? waNumber.startsWith('http')
+      ? waNumber
+      : `https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`
+    : '';
+
+const dbService = siteContent?.privateLabel?.cards?.find((c) => c.slug === slug);
   const service: ShowcaseCard = dbService || defaultPrivateLabelDetails[slug] || {
     slug,
     title: slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
@@ -248,15 +258,17 @@ export default function PrivateLabelDetailPage({ params }: PageProps) {
                   {isAr ? 'طلب تسعير تصنيع خاص' : 'Request Private Label Quotation'}
                 </a>
 
-                <a
-                  href="https://wa.me/201001234567"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{isAr ? 'تواصل مع مهندس التركيبات' : 'Chat with Formulation Engineer'}</span>
-                </a>
+                {whatsappHref && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>{isAr ? 'تواصل مع مهندس التركيبات' : 'Chat with Formulation Engineer'}</span>
+                  </a>
+                )}
               </div>
             </div>
 

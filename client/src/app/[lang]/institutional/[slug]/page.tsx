@@ -148,7 +148,17 @@ export default function InstitutionalDetailPage({ params }: PageProps) {
   }, []);
 
   // Find solution from MongoDB siteContent or fallback to default
-  const dbSolution = siteContent?.institutional?.cards?.find((c) => c.slug === slug);
+    // The WhatsApp button used to point at a placeholder number baked into the page,
+  // so every visitor who pressed it messaged a stranger. It now follows the number
+  // the dashboard holds, and disappears when there is none to dial.
+  const waNumber = (siteContent?.contactInfo?.whatsapp || siteContent?.contactInfo?.phone || '').trim();
+  const whatsappHref = waNumber
+    ? waNumber.startsWith('http')
+      ? waNumber
+      : `https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`
+    : '';
+
+const dbSolution = siteContent?.institutional?.cards?.find((c) => c.slug === slug);
   const solution: ShowcaseCard = dbSolution || defaultInstitutionalDetails[slug] || {
     slug,
     title: slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
@@ -251,15 +261,17 @@ export default function InstitutionalDetailPage({ params }: PageProps) {
                   {isAr ? 'طلب تسعير لهذا الحل الآن' : 'Request Pricing For This Solution'}
                 </a>
 
-                <a
-                  href="https://wa.me/201001234567"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{isAr ? 'محادثة واتساب فورية' : 'Chat via WhatsApp'}</span>
-                </a>
+                {whatsappHref && (
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>{isAr ? 'محادثة واتساب فورية' : 'Chat via WhatsApp'}</span>
+                  </a>
+                )}
               </div>
             </div>
 
