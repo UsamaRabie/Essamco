@@ -19,6 +19,7 @@ import {
 import {
   Product,
   Category,
+  Brand,
   InquiryRecord,
   SiteContent,
   ShowcaseCard,
@@ -39,6 +40,7 @@ import {
   updateProduct,
   deleteProduct,
   fetchCategories,
+  fetchBrands,
   createCategory,
   updateCategory,
   deleteCategory,
@@ -95,6 +97,7 @@ export default function AdminPage() {
   const [siteContentData, setSiteContentData] = useState<SiteContent | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [brands, setBrands] = useState<Brand[]>([]);
   const [loadingData, setLoadingData] = useState(false);
   const [savingContent, setSavingContent] = useState(false);
 
@@ -230,16 +233,18 @@ export default function AdminPage() {
     if (!token) return;
     setLoadingData(true);
     try {
-      const [inqs, content, prods, cats] = await Promise.all([
+      const [inqs, content, prods, cats, brandList] = await Promise.all([
         fetchInquiries(token),
         fetchSiteContent(),
         fetchProducts(),
         fetchCategories(),
+        fetchBrands(),
       ]);
       setInquiries(inqs || []);
       if (content) setSiteContentData(content);
       setProducts(prods || []);
       setCategories(cats || []);
+      setBrands(brandList || []);
     } catch (err) {
       console.warn('Failed to load admin data:', err);
     } finally {
@@ -1354,6 +1359,7 @@ export default function AdminPage() {
         onClose={() => setProductModalOpen(false)}
         product={editingProduct}
         categories={categories}
+        brands={brands}
         onSave={handleSaveProduct}
         onUploadImage={async (file) => {
           if (!token) return null;

@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { X, Upload, Plus, Trash2, CheckCircle2 } from 'lucide-react';
-import { Product, Category } from '../../../types';
+import { Product, Category, Brand } from '../../../types';
 
 interface ProductCrudModalProps {
   isOpen: boolean;
   onClose: () => void;
   product: Product | null;
   categories: Category[];
+  brands: Brand[];
   onSave: (productData: Partial<Product>) => Promise<void>;
   onUploadImage: (file: File) => Promise<string | null>;
   isUploading: boolean;
@@ -26,6 +27,7 @@ export default function ProductCrudModal({
   onClose,
   product,
   categories,
+  brands,
   onSave,
   onUploadImage,
   isUploading,
@@ -36,8 +38,8 @@ export default function ProductCrudModal({
     name: '',
     nameAr: '',
     slug: '',
-    category: categories[0]?.slug || 'facility-housekeeping',
-    brand: 'essamco',
+    category: categories[0]?.slug || '',
+    brand: brands[0]?.slug || 'essamco',
     description: '',
     descriptionAr: '',
     shortDescription: '',
@@ -94,8 +96,8 @@ export default function ProductCrudModal({
         name: '',
         nameAr: '',
         slug: '',
-        category: 'facility-housekeeping',
-        brand: 'essamco',
+        category: categories[0]?.slug || '',
+        brand: brands[0]?.slug || 'essamco',
         description: '',
         descriptionAr: '',
         features: [''],
@@ -318,7 +320,7 @@ export default function ProductCrudModal({
                 <div>
                   <label className="block text-xs font-bold text-[#3c4653] mb-1">التصنيف الكيميائي *</label>
                   <select
-                    value={formData.category || (categories[0]?.slug || 'facility-housekeeping')}
+                    value={formData.category || categories[0]?.slug || ''}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
                   >
@@ -340,7 +342,10 @@ export default function ProductCrudModal({
                     onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                     className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
                   >
-                    {DEFAULT_BRANDS.map((b) => (
+                    {(brands.length > 0
+                      ? brands.map((b) => ({ value: b.slug, label: b.nameAr ? `${b.nameAr} (${b.name})` : b.name }))
+                      : DEFAULT_BRANDS
+                    ).map((b) => (
                       <option key={b.value} value={b.value}>
                         {b.label}
                       </option>

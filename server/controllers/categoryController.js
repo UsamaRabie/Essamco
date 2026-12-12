@@ -114,13 +114,23 @@ exports.updateCategory = async (req, res) => {
     }
 
     const payload = filterCategoryPayload(req.body);
+    const previous = await Category.findById(identifier).lean();
+    if (!previous) {
+      return res.status(404).json({ success: false, message: 'Category not found' });
+    }
+
     const category = await Category.findByIdAndUpdate(identifier, payload, {
       new: true,
       runValidators: true,
     });
 
-    if (!category) {
-      return res.status(404).json({ success: false, message: 'Category not found' });
+    // Products hold the category by slug, so renaming the slug has to carry the
+    // products with it or they drop out of every category filter.
+    if (category && category.slug !== previous.slug) {
+      await Product.updateMany(
+        { category: previous.slug },
+        { $set: { category: category.slug } }
+      );
     }
 
     res.status(200).json({
@@ -140,6 +150,17 @@ exports.deleteCategory = async (req, res) => {
     const { identifier } = req.params;
     if (!isValidObjectId(identifier)) {
       return res.status(400).json({ success: false, message: 'Invalid category ID format' });
+    }
+
+    // Deleting a category that still owns products would leave those products
+    // pointing at a slug nothing answers to, so the delete is refused while any
+    // product still uses it.
+    const inUse = await Product.countDocuments({ category: (await Category.findById(identifier))?.slug });
+    if (inUse > 0) {
+      return res.status(409).json({
+        success: false,
+        message: `This category still holds ${inUse} product${inUse === 1 ? '' : 's'}. Move or delete them before deleting the category.`,
+      });
     }
 
     const category = await Category.findByIdAndDelete(identifier);

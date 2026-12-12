@@ -1,5 +1,18 @@
 const Product = require('../models/Product');
+const Category = require('../models/Category');
 const { isValidObjectId, escapeRegex, sanitizeText } = require('../utils/sanitize');
+
+/**
+ * A product carries its category as a slug, and the catalogue filters, the
+ * product page breadcrumb and the category counters all read that slug. A
+ * product pointing at a slug no category owns is invisible to all of them, so
+ * the category is checked against the collection before a product is stored.
+ */
+async function unknownCategory(payload) {
+  if (!payload.category) return null;
+  const exists = await Category.exists({ slug: payload.category });
+  return exists ? null : payload.category;
+}
 
 // Allowed sort fields allowlist
 const ALLOWED_SORTS = {
@@ -229,6 +242,14 @@ exports.createProduct = async (req, res) => {
         .replace(/(^-|-$)+/g, '') + '-' + Date.now().toString().slice(-4);
     }
 
+    const missingCategory = await unknownCategory(payload);
+    if (missingCategory) {
+      return res.status(400).json({
+        success: false,
+        message: `No category with the slug '${missingCategory}' exists. Create the category first or pick one from the list.`,
+      });
+    }
+
     const product = await Product.create(payload);
     res.status(201).json({
       success: true,
@@ -253,6 +274,14 @@ exports.updateProduct = async (req, res) => {
     }
 
     const payload = filterProductPayload(req.body);
+
+    const missingCategory = await unknownCategory(payload);
+    if (missingCategory) {
+      return res.status(400).json({
+        success: false,
+        message: `No category with the slug '${missingCategory}' exists. Create the category first or pick one from the list.`,
+      });
+    }
 
     const product = await Product.findByIdAndUpdate(identifier, payload, {
       new: true,
