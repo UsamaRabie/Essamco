@@ -7,12 +7,16 @@ const SiteContent = require('../models/SiteContent');
  */
 exports.getSiteContent = async (req, res, next) => {
   try {
-    let content = await SiteContent.findOne({ key: 'homepage' });
+    // Creating the document on first read has to be atomic. Visitors arrive
+    // together on a cold database, and the old find-then-create let several of
+    // them insert at once, so all but one request failed on the duplicate key.
+    const content = await SiteContent.findOneAndUpdate(
+      { key: 'homepage' },
+      { $setOnInsert: { key: 'homepage' } },
+      { new: true, upsert: true, setDefaultsOnInsert: true }
+    );
 
-    if (!content) {
-      // Seed default
-      content = await SiteContent.create({ key: 'homepage' });
-    } else {
+    {
       // Ensure newly added sections exist if document was created with older schema
       let modified = false;
 
