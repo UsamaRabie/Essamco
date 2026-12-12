@@ -275,7 +275,9 @@ async function runDeepSecurityTests() {
       nameAr: 'مادة فحص أمني',
       description: 'Testing mass assignment bypass',
       descriptionAr: 'وصف الفحص الأمني',
-      category: 'heavy-industrial',
+      // A category that exists: the API now refuses a product whose category
+      // slug no category owns, and this check is about injected fields, not that.
+      category: 'home-care',
       brand: 'bauer',
       // Malicious injected fields that should NEVER be accepted:
       role: 'superadmin',
