@@ -17,11 +17,12 @@ import {
   Package,
   Layers,
 } from 'lucide-react';
-import { Product, Category } from '../../../types';
+import { Product, Category, Brand } from '../../../types';
 
 interface ProductsTabProps {
   products: Product[];
   categories: Category[];
+  brands: Brand[];
   onOpenAddProduct: () => void;
   onOpenEditProduct: (product: Product) => void;
   onDeleteProduct: (product: Product) => void;
@@ -32,6 +33,7 @@ interface ProductsTabProps {
 export default function ProductsTab({
   products,
   categories,
+  brands,
   onOpenAddProduct,
   onOpenEditProduct,
   onDeleteProduct,
@@ -41,6 +43,22 @@ export default function ProductsTab({
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
+
+  // The filter used to list a hardcoded set of brands, two of which the database
+  // does not have, so choosing them could only ever show an empty table. The list
+  // now comes from the brand collection, plus any brand already on a product so a
+  // legacy value can still be filtered out.
+  const brandOptions = useMemo(() => {
+    const fromCollection = brands.map((b) => ({
+      value: b.slug,
+      label: b.nameAr ? `${b.nameAr} (${b.name})` : b.name,
+    }));
+    const known = new Set(fromCollection.map((o) => o.value));
+    const legacy = Array.from(new Set(products.map((p) => p.brand).filter(Boolean)))
+      .filter((value) => !known.has(value as string))
+      .map((value) => ({ value: value as string, label: value as string }));
+    return [...fromCollection, ...legacy];
+  }, [brands, products]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -121,11 +139,11 @@ export default function ProductsTab({
               className="w-full px-3 py-2 text-xs bg-[#fafaf8] border border-[#e7e8eb] rounded-xl focus:border-blue-500 focus:bg-white cursor-pointer"
             >
               <option value="all">كافة العلامات التجارية (All Brands)</option>
-              <option value="essamco">عصامكو (ESSAMCO)</option>
-              <option value="power">باور 3 (Power 3)</option>
-              <option value="bauer">باور إندستريال (Bauer)</option>
-              <option value="savon">سافون (Savon)</option>
-              <option value="whiff">ويف (Whiff)</option>
+              {brandOptions.map((b) => (
+                <option key={b.value} value={b.value}>
+                  {b.label}
+                </option>
+              ))}
             </select>
           </div>
         </div>

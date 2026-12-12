@@ -1255,6 +1255,7 @@ export default function AdminPage() {
             <ProductsTab
               products={products}
               categories={categories}
+              brands={brands}
               onOpenAddProduct={handleOpenAddProduct}
               onOpenEditProduct={handleOpenEditProduct}
               onDeleteProduct={handleDeleteProduct}
