@@ -1,21 +1,10 @@
-import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
-  const { lang } = await params;
-  const isAr = lang === 'ar';
-  return {
-    title: isAr ? 'من نحن' : 'About Us',
-    description: isAr
-      ? 'تعرف على عصامكو: خبرة في تصنيع المنظفات والمطهرات الصناعية منذ 1997، رؤيتنا ورسالتنا ومعايير الجودة التي نعمل بها.'
-      : 'Who we are: ESSAMCO has manufactured industrial detergents and disinfectants since 1997. Our vision, mission and the standards we work to.',
-    alternates: { canonical: `/${isAr ? 'ar' : 'en'}/about` },
-  };
-}
-
-export default function AboutLayout({ children }: { children: React.ReactNode }) {
+/**
+ * The page's title, description, canonical URL and hreflang live in
+ * app/[lang]/layout.tsx, next to every other route's, so this segment only
+ * wraps the page.
+ */
+export default function AboutLayout({ children }: { children: ReactNode }) {
   return children;
 }
