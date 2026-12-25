@@ -22,7 +22,8 @@ export function ShowcaseWhyUs({ content, onOpenQuote }: Props) {
           <div className="overflow-hidden rounded-[24px]">
             <img
               src={content?.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957458/jwinkxnkbd1qqwna75pd.jpg'}
-              alt=""
+              alt={(isAr ? content?.titleAr : content?.title) || (isAr ? 'لماذا عصامكو' : 'Why ESSAMCO')}
+              loading="lazy"
               className="h-[320px] w-full object-cover sm:h-[420px]"
             />
           </div>

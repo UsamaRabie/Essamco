@@ -91,7 +91,8 @@ export function ShowcaseHero({ content, slides, onOpenQuote, onExploreProducts }
             <img
               key={item.id || item.image || i}
               src={item.image || 'https://res.cloudinary.com/tyxw5abu/image/upload/v1796957624/zd8l2neultgprpxh8eoh.jpg'}
-              alt=""
+              alt={(isAr ? item.titleAr : item.title) || 'عصامكو'}
+              loading={i === 0 ? 'eager' : 'lazy'}
               aria-hidden={i !== index}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[900ms] ${isAr ? 'object-[30%_center]' : '-scale-x-100 object-[30%_center]'}`}
               style={{ opacity: i === index ? 1 : 0 }}
