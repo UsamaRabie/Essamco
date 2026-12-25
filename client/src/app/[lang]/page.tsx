@@ -73,44 +73,6 @@ export default function LocalizedHome({ params }: PageProps) {
     };
   }, []);
 
-  // Dynamically update SEO tags based on route language
-  useEffect(() => {
-    if (!siteContent?.seo) return;
-
-    const seo = siteContent.seo;
-    const title = isAr && seo.metaTitleAr ? seo.metaTitleAr : seo.metaTitle;
-    const desc = isAr && seo.metaDescriptionAr ? seo.metaDescriptionAr : seo.metaDescription;
-    const kw = isAr && seo.keywordsAr ? seo.keywordsAr : seo.keywords;
-
-    if (title) document.title = title;
-
-    let descMeta = document.querySelector('meta[name="description"]');
-    if (!descMeta) {
-      descMeta = document.createElement('meta');
-      descMeta.setAttribute('name', 'description');
-      document.head.appendChild(descMeta);
-    }
-    if (desc) descMeta.setAttribute('content', desc);
-
-    let kwMeta = document.querySelector('meta[name="keywords"]');
-    if (!kwMeta) {
-      kwMeta = document.createElement('meta');
-      kwMeta.setAttribute('name', 'keywords');
-      document.head.appendChild(kwMeta);
-    }
-    if (kw) kwMeta.setAttribute('content', kw);
-
-    if (seo.ogImage) {
-      let ogImgMeta = document.querySelector('meta[property="og:image"]');
-      if (!ogImgMeta) {
-        ogImgMeta = document.createElement('meta');
-        ogImgMeta.setAttribute('property', 'og:image');
-        document.head.appendChild(ogImgMeta);
-      }
-      ogImgMeta.setAttribute('content', seo.ogImage);
-    }
-  }, [siteContent?.seo, isAr]);
-
   const handleOpenQuote = useCallback(() => {
     setQuoteModalOpen(true);
   }, []);
