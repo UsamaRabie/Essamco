@@ -134,9 +134,9 @@ export default function ProductsPage() {
 
           {activeCategory && (
             <div className="mt-4 overflow-hidden rounded-[20px] bg-[#1f3161] px-6 py-8 text-white sm:px-9 sm:py-10">
-              <h1 className="text-[24px] font-extrabold sm:text-[30px]">
+              <h2 className="text-[24px] font-extrabold sm:text-[30px]">
                 {isAr ? activeCategory.nameAr || activeCategory.name : activeCategory.name}
-              </h1>
+              </h2>
               <p className="mt-2 max-w-[620px] text-[13.5px] leading-relaxed text-white/75">
                 {isAr ? activeCategory.descriptionAr || activeCategory.description : activeCategory.description}
               </p>
